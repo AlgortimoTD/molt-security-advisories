@@ -1,0 +1,117 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0172",
+  "title": "PyTables default HDF5 attribute unpickling can execute attacker code",
+  "summary": "Reading a crafted HDF5 metadata attribute can execute code because PyTables automatically unpickles selected byte attributes. pandas.read_hdf also reaches attribute processing. Version 3.12 provides an opt-out but still enables automatic unpickling by default.",
+  "status": "published",
+  "published": "2026-12-01",
+  "updated": "2026-12-01",
+  "cve": [
+    "CVE-2026-134019"
+  ],
+  "ghsa": [
+    "GHSA-3r7g-mq96-7hhc"
+  ],
+  "severity": {
+    "level": "critical",
+    "urgency": "24h",
+    "rationale": "An agent or notebook opening attacker-supplied data can execute code during routine metadata access under the default configuration. No additional approval or explicit pickle-loading action is required, meeting the critical threshold for untrusted content processing."
+  },
+  "vendor_severity": [
+    {
+      "source": "PyTables maintainer advisory",
+      "value": "Critical (9.8)"
+    }
+  ],
+  "affected": [
+    {
+      "product": "tables (PyTables)",
+      "ecosystem": "PyPI",
+      "note": "The reviewed database metadata lists <= 3.11.1; the maintainer advisory lists <= 3.12, and 3.12 remains affected by default. Neither source names a patched version. Version 3.12 adds an explicit opt-out; upgrading to it alone does not disable unpickling."
+    }
+  ],
+  "exposure": "Applies when PyTables or pandas HDF readers process untrusted files with automatic unpickling enabled. Reading a crafted attribute is the execution trigger. HDF5 files that require pickled Python objects need special handling when opting out.",
+  "detectors": [
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Check the installed tables version and HDF5 readers. For versions through 3.12, require allow_pickle=False when reading untrusted files; version 3.12 alone is not a default-safe fix."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Disable pickle processing for untrusted HDF5",
+      "details": "Use PyTables 3.12 with allow_pickle=False per file, or tables.parameters.ALLOW_PICKLE=False for newly opened files. Pass allow_pickle=False through pandas.read_hdf or HDFStore. Earlier versions lack this opt-out.",
+      "risk": "Medium. Existing files containing pickled Python metadata may no longer load as expected."
+    }
+  ],
+  "verification": [
+    "Confirm every untrusted HDF5 read path disables pickling, including pandas wrappers. Use synthetic data to check compatibility without processing attacker-supplied samples."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/PyTables/PyTables/security/advisories/GHSA-3r7g-mq96-7hhc",
+      "publisher": "PyTables/PyTables maintainers",
+      "tier": 1,
+      "retrieved": "2026-12-01",
+      "supports": [
+        "title",
+        "summary",
+        "cve",
+        "ghsa",
+        "affected",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-3r7g-mq96-7hhc",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-01",
+      "supports": [
+        "title",
+        "summary",
+        "cve",
+        "ghsa",
+        "affected",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-3r7g-mq96-7hhc",
+      "kind": "feed",
+      "seen": "2026-12-01"
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-01",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-01",
+      "change": "Initial record drafted from directly inspected primary advisories for independent review."
+    },
+    {
+      "date": "2026-12-01",
+      "change": "Documented the reviewed database metadata range discrepancy after re-reading both sources; the maintainer includes 3.12, which still unpickles by default."
+    }
+  ]
+}
