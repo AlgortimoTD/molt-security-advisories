@@ -1,0 +1,109 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0186",
+  "title": "OpenSSL failed PEM appends can leave caller stacks holding freed entries",
+  "summary": "A failed PEM read can free entries in a caller-supplied stack without removing their pointers. Later use or freeing of that stack can crash or corrupt memory. OpenSSL internal callers pass NULL and do not use this vulnerable pattern.",
+  "status": "published",
+  "published": "2026-12-03",
+  "updated": "2026-12-03",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "The flaw requires unusual application code passing a non-NULL stack and reusing it after failure. That configuration requirement supports 30-day action rather than a blanket TLS code-execution warning."
+  },
+  "affected": [
+    {
+      "product": "OpenSSL",
+      "ecosystem": "native",
+      "note": "Upstream affected lines: 4.1,4.0,3.5,3.0,1.1.1,1.0.2. Fixes: 4.1.1,4.0.4,3.5.10; premium-support fixes: 3.0.24,1.1.1zk,1.0.2zt."
+    },
+    {
+      "product": "Ubuntu OpenSSL packages",
+      "ecosystem": "deb",
+      "note": "Ubuntu 26.04: 3.5.5-1ubuntu3.8; 24.04: 3.0.13-0ubuntu3.18; 22.04: 3.0.2-0ubuntu1.31. These are distribution fixes, not upstream thresholds."
+    }
+  ],
+  "exposure": "Applies to PEM_X509_INFO_read family consumers appending to a non-NULL stack and using it after an attacker-induced read failure.",
+  "detectors": [
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Check the OpenSSL release or Ubuntu package revision against the listed fix, and review whether PEM readers reuse a non-NULL stack after failure."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Update or contain the affected component",
+      "details": "Install the corresponding upstream fix or Ubuntu security package revision.",
+      "risk": "Medium. Updating can interrupt workflows; check compatibility."
+    }
+  ],
+  "verification": [
+    "Confirm the running component uses the fixed version and check the affected workflow with harmless inputs."
+  ],
+  "sources": [
+    {
+      "url": "https://openssl-library.org/news/secadv/20261117.txt",
+      "publisher": "OpenSSL Project",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9466-1",
+      "publisher": "Canonical Ubuntu",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "affected",
+        "cve",
+        "remediation",
+        "detectors",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-03",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-03",
+      "change": "Initial record drafted from directly inspected primary sources for independent review."
+    }
+  ],
+  "cve": [
+    "CVE-2026-107493"
+  ],
+  "discovery": [
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9466-1",
+      "kind": "feed",
+      "seen": "2026-12-03"
+    }
+  ],
+  "vendor_severity": [
+    {
+      "source": "OpenSSL Project",
+      "value": "Low"
+    }
+  ]
+}

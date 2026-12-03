@@ -1,0 +1,169 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0184",
+  "title": "Theia backend RPC flaws permit terminal execution and internal HTTP access",
+  "summary": "Fail-open WebSocket origin checks and a client-controlled origin override expose terminal RPC to foreign-origin pages. A separate request-service RPC accepts arbitrary URLs and returns internal response bodies.",
+  "status": "published",
+  "published": "2026-12-03",
+  "updated": "2026-12-03",
+  "severity": {
+    "level": "critical",
+    "urgency": "24h",
+    "rationale": "Visiting a malicious page can execute terminal commands in a reachable Theia browser deployment. That content-driven execution warrants 24-hour action in agent development environments."
+  },
+  "affected": [
+    {
+      "product": "@theia/core",
+      "ecosystem": "npm",
+      "fixed": "1.73.0",
+      "introduced": "1.8.1",
+      "note": "Origin/terminal flaw starts at 1.8.1; SSRF starts at 1.26.0."
+    },
+    {
+      "product": "@theia/terminal",
+      "ecosystem": "npm",
+      "fixed": "1.73.0",
+      "introduced": "1.8.1"
+    },
+    {
+      "product": "@theia/request",
+      "ecosystem": "npm",
+      "fixed": "1.73.0",
+      "introduced": "1.26.0"
+    }
+  ],
+  "exposure": "The terminal attack affects local and hosted browser deployments without strong external protection. SSRF requires access to the services connection and backend network reach.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "@theia/core",
+        "ranges": [
+          {
+            "fixed": "1.73.0",
+            "introduced": "1.8.1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "@theia/terminal",
+        "ranges": [
+          {
+            "fixed": "1.73.0",
+            "introduced": "1.8.1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "@theia/request",
+        "ranges": [
+          {
+            "fixed": "1.73.0",
+            "introduced": "1.26.0"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Update or contain the affected component",
+      "details": "Upgrade affected packages to 1.73.0. Restrict backend access with authentication and network isolation; THEIA_HOSTS alone does not fully stop the origin bypass.",
+      "risk": "Medium. Updating can interrupt workflows; check compatibility."
+    }
+  ],
+  "verification": [
+    "Confirm the running component uses the fixed version and check the affected workflow with harmless inputs."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-78g8-vm3p-97c6",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-2m57-xxmh-v696",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-03",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-03",
+      "change": "Initial record drafted from directly inspected primary sources for independent review."
+    }
+  ],
+  "cve": [
+    "CVE-2026-10054",
+    "CVE-2026-10055"
+  ],
+  "ghsa": [
+    "GHSA-78g8-vm3p-97c6",
+    "GHSA-2m57-xxmh-v696"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-78g8-vm3p-97c6",
+      "kind": "feed",
+      "seen": "2026-12-03"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-2m57-xxmh-v696",
+      "kind": "feed",
+      "seen": "2026-12-03"
+    }
+  ]
+}

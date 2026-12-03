@@ -1,0 +1,94 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0182",
+  "title": "http-proxy-middleware WebSocket upgrades can crash the gateway",
+  "summary": "With ws enabled, an Upgrade request outside the path filter followed by a TCP reset can cause an unhandled socket error and terminate the gateway. Proxy and server error handlers do not prevent the demonstrated crash.",
+  "status": "published",
+  "published": "2026-12-03",
+  "updated": "2026-12-03",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "A remote unauthenticated peer can disrupt a reachable development proxy. The documented effect is denial of service, meeting the 30-day rubric."
+  },
+  "affected": [
+    {
+      "product": "http-proxy-middleware",
+      "ecosystem": "npm",
+      "note": "Affected: >=0.8.0,<2.0.12; >=3.0.0-beta.0,<3.0.11; >=4.0.0-beta.0,<4.2.2."
+    }
+  ],
+  "exposure": "Requires ws:true and the gateway forwarding upgrade events through proxy.upgrade as in the cited configuration.",
+  "detectors": [
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Check http-proxy-middleware version and WebSocket upgrade wiring. Compare with fixed releases 2.0.12, 3.0.11 and 4.2.2 on the applicable line."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Update or contain the affected component",
+      "details": "Upgrade to 2.0.12, 3.0.11 or 4.2.2 on the corresponding release line.",
+      "risk": "Medium. Updating can interrupt workflows; check compatibility."
+    }
+  ],
+  "verification": [
+    "Confirm the running component uses the fixed version and check the affected workflow with harmless inputs."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-hvp5-3mrg-q5hg",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-03",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-03",
+      "change": "Initial record drafted from directly inspected primary sources for independent review."
+    }
+  ],
+  "cve": [
+    "CVE-2026-140102"
+  ],
+  "ghsa": [
+    "GHSA-hvp5-3mrg-q5hg"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-hvp5-3mrg-q5hg",
+      "kind": "feed",
+      "seen": "2026-12-03"
+    }
+  ]
+}

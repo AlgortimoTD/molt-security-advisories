@@ -2,10 +2,10 @@
   "schema": "msa/1",
   "id": "MSA-2026-0069",
   "title": "node-forge accepts forged RSA signatures with public exponent e=3 and can exhaust ASN.1 parser resources",
-  "summary": "Non-canonical DigestInfo encodings permit signature forgery for RSA keys with public exponent e=3. Separate nested BIT STRING decoding flaws bypass depth limits and consume excessive CPU or memory.",
+  "summary": "Non-canonical DigestInfo encodings and unchecked extra nested DigestAlgorithm elements permit signature forgery for RSA keys with public exponent e=3. Separate nested BIT STRING decoding flaws bypass depth limits and consume excessive CPU or memory.",
   "status": "published",
   "published": "2026-11-12",
-  "updated": "2026-11-12",
+  "updated": "2026-12-03",
   "severity": {
     "level": "medium",
     "urgency": "30d",
@@ -16,7 +16,7 @@
       "product": "node-forge",
       "ecosystem": "npm",
       "fixed": "1.4.1",
-      "note": "Both advisories list versions through 1.4.0 inclusive."
+      "note": "All three reviewed advisories list versions through 1.4.0 inclusive, fixed in 1.4.1."
     }
   ],
   "exposure": "Exposed when verifying attacker-provided signatures with RSA keys with public exponent e=3 or parsing untrusted DER/PEM. Higher-level certificate, PKCS and TLS APIs can reach the affected parser.",
@@ -50,7 +50,7 @@
       "url": "https://github.com/advisories/GHSA-6qrw-m8cv-hcxf",
       "publisher": "GitHub Reviewed Advisory Database",
       "tier": 1,
-      "retrieved": "2026-11-12",
+      "retrieved": "2026-12-03",
       "supports": [
         "summary",
         "affected",
@@ -68,8 +68,27 @@
       "url": "https://github.com/advisories/GHSA-rhr8-3pm8-cq29",
       "publisher": "GitHub Reviewed Advisory Database",
       "tier": 1,
-      "retrieved": "2026-11-12",
+      "retrieved": "2026-12-03",
       "supports": [
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-2g46-22mc-6gwp",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "title",
         "summary",
         "affected",
         "cve",
@@ -86,7 +105,7 @@
   "review": {
     "author_model": "gpt-6.1-sol",
     "reviewer_model": "claude-opus-5-5",
-    "reviewed": "2026-11-12",
+    "reviewed": "2026-12-03",
     "verdict": "approve",
     "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
   },
@@ -98,21 +117,34 @@
     {
       "date": "2026-11-12",
       "change": "Narrowed the RSA signature-forgery condition to public exponent e=3 throughout the record after re-reading the reviewed GitHub advisory."
+    },
+    {
+      "date": "2026-12-03",
+      "change": "Added the related nested DigestAlgorithm validation flaw and its CVE after re-reading all three primary advisories. The fixed release remains 1.4.1 and practical forgery still requires RSA public exponent e=3."
     }
   ],
   "cve": [
     "CVE-2026-119192",
-    "CVE-2026-119191"
+    "CVE-2026-119191",
+    "CVE-2026-85393"
   ],
   "ghsa": [
     "GHSA-6qrw-m8cv-hcxf",
-    "GHSA-rhr8-3pm8-cq29"
+    "GHSA-rhr8-3pm8-cq29",
+    "GHSA-2g46-22mc-6gwp"
   ],
   "vendor_severity": [
     {
       "source": "GitHub advisories",
       "value": "High, CVSS 3.1 7.5",
-      "applies_to": "Both CVEs"
+      "applies_to": "All three listed CVEs"
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-2g46-22mc-6gwp",
+      "kind": "feed",
+      "seen": "2026-12-03"
     }
   ]
 }

@@ -1,0 +1,101 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0180",
+  "title": "python-semver build metadata can cause excessive regular expression work",
+  "summary": "The PyPI semver library accepts long alphabetic build identifiers that trigger excessive backtracking when bump_build searches for a number. Ordinary version parsing alone is not the demonstrated trigger.",
+  "status": "published",
+  "published": "2026-12-03",
+  "updated": "2026-12-03",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "CI and release tooling can consume externally supplied version strings. Calling the affected increment path can block a worker, with availability-only impact."
+  },
+  "affected": [
+    {
+      "product": "semver",
+      "ecosystem": "PyPI",
+      "fixed": "3.1.3",
+      "note": "Affected through 3.1.2 inclusive."
+    }
+  ],
+  "exposure": "Requires untrusted version metadata reaching bump_build or another path using the same increment helper.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "PyPI",
+        "name": "semver",
+        "ranges": [
+          {
+            "fixed": "3.1.3"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Update or contain the affected component",
+      "details": "Upgrade the PyPI semver package to 3.1.3 or later.",
+      "risk": "Medium. Updating can interrupt workflows; check compatibility."
+    }
+  ],
+  "verification": [
+    "Confirm the running component uses the fixed version and check the affected workflow with harmless inputs."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-3qgw-g8j9-rcg4",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-03",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-03",
+      "change": "Initial record drafted from directly inspected primary sources for independent review."
+    }
+  ],
+  "cve": [
+    "CVE-2026-140095"
+  ],
+  "ghsa": [
+    "GHSA-3qgw-g8j9-rcg4"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-3qgw-g8j9-rcg4",
+      "kind": "feed",
+      "seen": "2026-12-03"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0178",
+  "title": "ws automatic pong responses can exhaust process memory",
+  "summary": "A malicious WebSocket peer sends Ping frames while refusing to read responses. Automatic Pong buffering can exhaust memory and terminate the process.",
+  "status": "published",
+  "published": "2026-12-03",
+  "updated": "2026-12-03",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "A reachable peer can crash tooling using this transport. No code execution or credential exposure is established, so availability-only impact warrants 30-day action."
+  },
+  "affected": [
+    {
+      "product": "ws",
+      "ecosystem": "npm",
+      "note": "Affected: <5.2.8; >=6.0.0,<6.2.7; >=7.0.0,<7.5.14; >=8.0.0,<8.23.0."
+    }
+  ],
+  "exposure": "Applies to connections with automatic pong responses when the remote peer stops reading.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "ws",
+        "ranges": [
+          {
+            "fixed": "5.2.8"
+          },
+          {
+            "introduced": "6.0.0",
+            "fixed": "6.2.7"
+          },
+          {
+            "introduced": "7.0.0",
+            "fixed": "7.5.14"
+          },
+          {
+            "introduced": "8.0.0",
+            "fixed": "8.23.0"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Update or contain the affected component",
+      "details": "Upgrade to 5.2.8, 6.2.7, 7.5.14 or 8.23.0 for the corresponding line. Temporary mitigations are rate limits with heartbeats, or autoPong=false where available.",
+      "risk": "Medium. Updating can interrupt workflows; check compatibility."
+    }
+  ],
+  "verification": [
+    "Confirm the running component uses the fixed version and check the affected workflow with harmless inputs."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-03",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-03",
+      "change": "Initial record drafted from directly inspected primary sources for independent review."
+    }
+  ],
+  "cve": [
+    "CVE-2026-140009"
+  ],
+  "ghsa": [
+    "GHSA-37g9-w4hg-h9qr"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+      "kind": "feed",
+      "seen": "2026-12-03"
+    }
+  ]
+}
