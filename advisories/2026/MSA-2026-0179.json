@@ -1,0 +1,237 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0179",
+  "title": "websocket-driver crafted frames can crash servers or exhaust memory",
+  "summary": "Pong handling and legacy handshake/message parsing can crash servers; draft parsing can also duplicate messages. Separate flaws retain data after closure or accumulate fragment buffers and references to large TCP reads.",
+  "status": "published",
+  "published": "2026-12-03",
+  "updated": "2026-12-03",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "An unauthenticated client can disrupt developer services using this WebSocket transport. The documented effects are availability loss and message corruption, without established code execution or credential exposure."
+  },
+  "affected": [
+    {
+      "product": "websocket-driver",
+      "ecosystem": "npm",
+      "fixed": "0.8.2",
+      "note": "Pong and draft-handshake/message flaws: <0.8.0. Post-close buffering and zero-length fragments: <0.8.1. Retained TCP buffer references: <0.8.2."
+    }
+  ],
+  "exposure": "Servers accepting untrusted connections are exposed. The pong and draft76 crash reports describe Node 22 and earlier; fragment retention also affects default configurations.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "websocket-driver",
+        "ranges": [
+          {
+            "fixed": "0.8.2"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Update or contain the affected component",
+      "details": "Upgrade to 0.8.2 or later. Patched releases disable draft protocols by default; enable allowDrafts only if required.",
+      "risk": "Medium. Legacy draft WebSocket clients may stop connecting."
+    }
+  ],
+  "verification": [
+    "Confirm the running component uses the fixed version and check the affected workflow with harmless inputs."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-9g4r-f5gq-qjrr",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-v36f-rjg3-3v46",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-c4gv-fww2-jp3r",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-v674-7268-hvqh",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-7487-9gcw-9w8w",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-j7r2-xppq-m353",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-03",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-03",
+      "change": "Initial record drafted from directly inspected primary sources for independent review."
+    }
+  ],
+  "cve": [
+    "CVE-2026-140005",
+    "CVE-2026-140004",
+    "CVE-2026-140003",
+    "CVE-2026-140002",
+    "CVE-2026-140001",
+    "CVE-2026-140000"
+  ],
+  "ghsa": [
+    "GHSA-9g4r-f5gq-qjrr",
+    "GHSA-v36f-rjg3-3v46",
+    "GHSA-c4gv-fww2-jp3r",
+    "GHSA-v674-7268-hvqh",
+    "GHSA-7487-9gcw-9w8w",
+    "GHSA-j7r2-xppq-m353"
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-9g4r-f5gq-qjrr",
+      "kind": "feed",
+      "seen": "2026-12-03"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-v36f-rjg3-3v46",
+      "kind": "feed",
+      "seen": "2026-12-03"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-c4gv-fww2-jp3r",
+      "kind": "feed",
+      "seen": "2026-12-03"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-v674-7268-hvqh",
+      "kind": "feed",
+      "seen": "2026-12-03"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-7487-9gcw-9w8w",
+      "kind": "feed",
+      "seen": "2026-12-03"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-j7r2-xppq-m353",
+      "kind": "feed",
+      "seen": "2026-12-03"
+    }
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "Critical",
+      "applies_to": "CVE-2026-140004"
+    },
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High",
+      "applies_to": "The other five listed CVEs"
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0176",
+  "title": "node-tar malformed archives can hang extraction or exhaust worker resources",
+  "summary": "Multiple archive-processing flaws cause permanent extraction hangs, entry loss, uncaught exceptions or resource exhaustion. Deep link targets and long paths amplify memory use; decompression and zero-size entry buffering can grow without effective backpressure.",
+  "status": "published",
+  "published": "2026-12-03",
+  "updated": "2026-12-03",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "Untrusted packages and artifacts can terminate or stall extraction workers. The documented effects are availability loss or entry loss, meeting the 30-day rubric rather than code-execution urgency."
+  },
+  "affected": [
+    {
+      "product": "tar",
+      "ecosystem": "npm",
+      "fixed": "8.0.2",
+      "note": "Path-reservation resource exhaustion: <8.0.2. Non-finite PAX size: >=7.0.0,<7.5.24, fixed 7.5.24. Sync-stream hang, async reservation deadlock and zstd crash: >=7.5.22,<8.0.0. NUL names, decompression buffering and deep-linkpath OOM: <8.0.0."
+    }
+  ],
+  "exposure": "API conditions vary. The sync hang excludes file-based sync extraction. The zstd crash requires an async file API on Node without native zstd; NUL names affect async extraction.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "tar",
+        "ranges": [
+          {
+            "fixed": "8.0.2"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Update or contain the affected component",
+      "details": "Upgrade to tar 8.0.2 or later to cover this group, adapting callers to the version 8 API.",
+      "risk": "High. Version 8 requires Node 22 or newer and changes stream, callback and synchronous interfaces."
+    }
+  ],
+  "verification": [
+    "Confirm the running component uses the fixed version and check the affected workflow with harmless inputs."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-25mm-r35j-6hgm",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-98v3-7xjr-fg83",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-ph3c-p786-j4rp",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-72fp-85cc-g945",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-7c32-79xj-j3jp",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-wpwg-r92p-fjjh",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-9hmx-4f52-v64x",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-xm6h-2993-3ch9",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+      "publisher": "node-tar maintainers",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "remediation"
+      ]
+    },
+    {
+      "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.2",
+      "publisher": "node-tar maintainers",
+      "tier": 1,
+      "retrieved": "2026-12-03",
+      "supports": [
+        "affected",
+        "remediation"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-03",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-03",
+      "change": "Initial record drafted from directly inspected primary sources for independent review."
+    }
+  ],
+  "cve": [
+    "CVE-2026-140252",
+    "CVE-2026-140251",
+    "CVE-2026-140242",
+    "CVE-2026-140241",
+    "CVE-2026-140240",
+    "CVE-2026-140234",
+    "CVE-2026-140231",
+    "CVE-2026-140230"
+  ],
+  "ghsa": [
+    "GHSA-25mm-r35j-6hgm",
+    "GHSA-98v3-7xjr-fg83",
+    "GHSA-ph3c-p786-j4rp",
+    "GHSA-72fp-85cc-g945",
+    "GHSA-7c32-79xj-j3jp",
+    "GHSA-wpwg-r92p-fjjh",
+    "GHSA-9hmx-4f52-v64x",
+    "GHSA-xm6h-2993-3ch9"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-25mm-r35j-6hgm",
+      "kind": "feed",
+      "seen": "2026-12-03"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-98v3-7xjr-fg83",
+      "kind": "feed",
+      "seen": "2026-12-03"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-ph3c-p786-j4rp",
+      "kind": "feed",
+      "seen": "2026-12-03"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-72fp-85cc-g945",
+      "kind": "feed",
+      "seen": "2026-12-03"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-7c32-79xj-j3jp",
+      "kind": "feed",
+      "seen": "2026-12-03"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-wpwg-r92p-fjjh",
+      "kind": "feed",
+      "seen": "2026-12-03"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-9hmx-4f52-v64x",
+      "kind": "feed",
+      "seen": "2026-12-03"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-xm6h-2993-3ch9",
+      "kind": "feed",
+      "seen": "2026-12-03"
+    }
+  ]
+}
