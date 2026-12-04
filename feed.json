@@ -2,7 +2,7 @@
   "schema": "msa-feed/1",
   "publisher": "MOLT Security Advisories",
   "homepage": "https://github.com/AlgortimoTD/molt-security-advisories",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "advisories": [
     {
       "schema": "msa/1",
@@ -19633,6 +19633,542 @@
           "url": "https://github.com/advisories/GHSA-m6xr-c2x3-g93f",
           "kind": "feed",
           "seen": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0188",
+      "title": "WhoDB forged profile trust permits unauthenticated reads of server files",
+      "summary": "Legacy credentials accept a client-supplied IsProfile flag. A remote requester can enable MySQL local-file transfer and send files readable by the WhoDB process to an attacker-controlled MySQL server, potentially exposing credentials.",
+      "status": "published",
+      "published": "2026-12-04",
+      "updated": "2026-12-04",
+      "cve": [
+        "CVE-2026-142651"
+      ],
+      "ghsa": [
+        "GHSA-2mwr-p8j5-rm33"
+      ],
+      "severity": {
+        "level": "high",
+        "urgency": "72h",
+        "rationale": "Unauthenticated file disclosure can expose developer credentials. The attacker needs access to WhoDB and a MySQL server reachable from it, so this is a conditional credential-exposure issue requiring action within 72 hours."
+      },
+      "vendor_severity": [
+        {
+          "source": "WhoDB maintainers",
+          "value": "High"
+        },
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ],
+      "affected": [
+        {
+          "product": "WhoDB",
+          "introduced": "0.47.0",
+          "fixed": "0.134.0",
+          "note": "Vendor confirms affected releases 0.47.0 through 0.131.0 inclusive. The advisory's patched field lists 0.134.0, while its remediation text says the fix was planned for 0.131.1. Releases 0.131.1 through 0.133.x are unconfirmed, so treat 0.134.0 as the first confirmed fixed release."
+        },
+        {
+          "product": "github.com/clidey/whodb/core",
+          "ecosystem": "Go",
+          "introduced": "0.0.0-20250216100606-65ab5cd3ca8f",
+          "fixed": "0.0.0-20260929145727-cf6828f1a57f",
+          "note": "Go module range from the reviewed GitHub advisory."
+        }
+      ],
+      "exposure": "Requires network access to WhoDB and an attacker-controlled MySQL endpoint reachable from WhoDB. No WhoDB account or user interaction is required. File access is limited to the WhoDB process permissions.",
+      "detectors": [
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "Check the deployed WhoDB release against the confirmed affected range 0.47.0 through 0.131.0 inclusive. The vendor's patched field lists 0.134.0 but its remediation text planned 0.131.1; releases 0.131.1 through 0.133.x are unconfirmed. Treat 0.134.0 as the first confirmed fixed release; also check reachability and MySQL egress."
+          }
+        },
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "Go",
+            "name": "github.com/clidey/whodb/core",
+            "ranges": [
+              {
+                "introduced": "0.0.0-20250216100606-65ab5cd3ca8f",
+                "fixed": "0.0.0-20260929145727-cf6828f1a57f"
+              }
+            ]
+          },
+          "note": "Go module detection does not substitute for checking a packaged WhoDB deployment."
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Upgrade the affected component",
+          "details": "Upgrade WhoDB to the vendor-identified patched release 0.134.0, or use the fixed Go module revision where applicable.",
+          "risk": "Saved-profile overrides are restricted by the fix; verify expected database selection and connection behavior."
+        }
+      ],
+      "verification": [
+        "Confirm the deployed release or module revision is patched. In an isolated test, verify client credentials cannot assert profile trust or override stored connection settings."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/clidey/whodb/security/advisories/GHSA-2mwr-p8j5-rm33",
+          "publisher": "WhoDB maintainers",
+          "tier": 1,
+          "retrieved": "2026-12-04",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "severity",
+            "vendor_severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-2mwr-p8j5-rm33",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-04",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "severity",
+            "vendor_severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-2mwr-p8j5-rm33",
+          "kind": "feed",
+          "seen": "2026-12-04"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-04",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-04",
+          "change": "Initial record drafted from directly inspected primary sources for independent review."
+        },
+        {
+          "date": "2026-12-04",
+          "change": "Clarified conflicting vendor fix-version statements and the unconfirmed intervening releases in the affected-release note and manual detector."
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0189",
+      "title": "Agenta tracing content filters permit SQL injection across tenant traces",
+      "summary": "The span query content filter interpolates a search term into SQL. An authenticated user with span-viewing access can use blind SQL injection to read tracing data across projects and tenants. The separate database containing users, API keys and secrets is not reachable through this query.",
+      "status": "published",
+      "published": "2026-12-04",
+      "updated": "2026-12-04",
+      "cve": [
+        "CVE-2026-142652"
+      ],
+      "ghsa": [
+        "GHSA-96p7-33vc-xgf2"
+      ],
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "The flaw exposes tracing data across tenants, but requires an authenticated span viewer and is confined to the tracing service database. With no demonstrated access to the separate credential store, the bounded service impact places it in the 30-day category."
+      },
+      "vendor_severity": [
+        {
+          "source": "Agenta maintainers",
+          "value": "High"
+        },
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ],
+      "affected": [
+        {
+          "product": "agenta",
+          "ecosystem": "PyPI",
+          "fixed": "0.122.5",
+          "note": "Affected versions are 0.122.4 and earlier."
+        }
+      ],
+      "exposure": "An authenticated user able to view spans in their own project can submit the content filter to POST /api/spans/query. Other tenants' tracing records are exposed, even though the credential database remains separate.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "PyPI",
+            "name": "agenta",
+            "ranges": [
+              {
+                "fixed": "0.122.5"
+              }
+            ]
+          },
+          "note": "Check the deployed Agenta API as well as installed package versions; the vulnerable path is server-side tracing."
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Upgrade the affected component",
+          "details": "Upgrade Agenta to 0.122.5 or later. The vendor provides no workaround; a non-superuser database role limited to Agenta databases can reduce impact.",
+          "risk": "Verify span queries and tracing after the update; database-role changes can affect API operations."
+        }
+      ],
+      "verification": [
+        "Confirm the deployed API uses 0.122.5 or later. In a local fixture, check quoted search terms are handled as bound parameters and cannot change tenant-scoped results."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/Agenta-AI/agenta/security/advisories/GHSA-96p7-33vc-xgf2",
+          "publisher": "Agenta maintainers",
+          "tier": 1,
+          "retrieved": "2026-12-04",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "severity",
+            "vendor_severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-96p7-33vc-xgf2",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-04",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "severity",
+            "vendor_severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-96p7-33vc-xgf2",
+          "kind": "feed",
+          "seen": "2026-12-04"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-04",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-04",
+          "change": "Initial record drafted from directly inspected primary sources for independent review."
+        },
+        {
+          "date": "2026-12-04",
+          "change": "Corrected the possessive wording for other tenants' tracing records in the exposure description."
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0190",
+      "title": "DOMPurify template protection can be bypassed when sanitized HTML is reparsed",
+      "summary": "Nested form markup can bypass SAFE_FOR_TEMPLATES protection. After sanitized output is reparsed through innerHTML, separated template delimiters reassemble. Compiling the resulting DOM as a Vue in-DOM template or AngularJS template can execute attacker-controlled JavaScript in the page origin.",
+      "status": "published",
+      "published": "2026-12-04",
+      "updated": "2026-12-04",
+      "cve": [
+        "CVE-2026-144292"
+      ],
+      "ghsa": [
+        "GHSA-hrxw-jjj6-2g2j"
+      ],
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "Page-origin JavaScript can compromise a browsing session, including an agent session. Exploitation requires both the non-default template-protection option and subsequent template compilation of reparsed untrusted HTML, an uncommon integration that places this issue in the 30-day category."
+      },
+      "vendor_severity": [
+        {
+          "source": "DOMPurify maintainers",
+          "value": "Low"
+        },
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ],
+      "affected": [
+        {
+          "product": "dompurify",
+          "ecosystem": "npm",
+          "fixed": "3.5.0",
+          "note": "The advisories list versions before 3.5.0 as affected; the demonstrated version is 3.4.18."
+        }
+      ],
+      "exposure": "Requires attacker-supplied markup sanitized with SAFE_FOR_TEMPLATES enabled, reparsed into the DOM, and then compiled by a template engine. Merely installing DOMPurify or displaying content without that compilation path does not establish exposure.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "npm",
+            "name": "dompurify",
+            "ranges": [
+              {
+                "fixed": "3.5.0"
+              }
+            ]
+          },
+          "note": "Version detection is conditional on the application integration described in exposure."
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Upgrade the affected component",
+          "details": "Upgrade DOMPurify to the identified patched version 3.5.0.",
+          "risk": "Sanitization changes may alter rendered markup; check the template integration with representative content."
+        }
+      ],
+      "verification": [
+        "Confirm the application bundle resolves DOMPurify 3.5.0. In an isolated fixture, reparse harmless split-delimiter markup and verify the template engine does not evaluate an attacker expression."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/cure53/DOMPurify/security/advisories/GHSA-hrxw-jjj6-2g2j",
+          "publisher": "DOMPurify maintainers",
+          "tier": 1,
+          "retrieved": "2026-12-04",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "severity",
+            "vendor_severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-hrxw-jjj6-2g2j",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-04",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "severity",
+            "vendor_severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-hrxw-jjj6-2g2j",
+          "kind": "feed",
+          "seen": "2026-12-04"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-04",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-04",
+          "change": "Initial record drafted from directly inspected primary sources for independent review."
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0191",
+      "title": "cross-spawn Windows argument escaping permits injected or swallowed arguments",
+      "summary": "Incorrect backslash escaping can split an untrusted argument or consume later arguments when cross-spawn invokes cmd.exe on Windows, including npm command shims. The child program may act on unintended flags. The vendor states that this does not permit running other commands and does not affect other platforms.",
+      "status": "published",
+      "published": "2026-12-04",
+      "updated": "2026-12-04",
+      "cve": [
+        "CVE-2026-137198"
+      ],
+      "ghsa": [
+        "GHSA-m6qr-m48x-3xhh"
+      ],
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "Developer and CI tools can pass untrusted arguments to Windows command shims. The effect depends on the child program and is limited to argument integrity rather than arbitrary additional commands, so this conditional issue fits the 30-day category."
+      },
+      "vendor_severity": [
+        {
+          "source": "MOXY Studio",
+          "value": "Moderate"
+        },
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ],
+      "affected": [
+        {
+          "product": "cross-spawn",
+          "ecosystem": "npm",
+          "introduced": "7.0.4",
+          "fixed": "7.1.0",
+          "note": "Affected 7.x range: >= 7.0.4, < 7.1.0."
+        },
+        {
+          "product": "cross-spawn",
+          "ecosystem": "npm",
+          "introduced": "6.0.6",
+          "fixed": "6.0.7",
+          "note": "The advisory lists exactly 6.0.6 as affected on the 6.x line."
+        }
+      ],
+      "exposure": "Requires Windows, invocation through cmd.exe, and attacker-controlled arguments containing problematic backslash and quote combinations. The receiving program determines whether injected flags cause unsafe behavior or an error.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "npm",
+            "name": "cross-spawn",
+            "ranges": [
+              {
+                "introduced": "7.0.4",
+                "fixed": "7.1.0"
+              },
+              {
+                "introduced": "6.0.6",
+                "fixed": "6.0.7"
+              }
+            ]
+          },
+          "note": "Only Windows cmd.exe execution paths are exposed; other platforms are unaffected."
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Upgrade the affected component",
+          "details": "Upgrade affected 7.x installations to 7.1.0 or affected 6.x installations to 6.0.7. Until upgraded, restrict untrusted arguments to a safe validated subset.",
+          "risk": "Argument handling changes can affect Windows scripts; test command shims and paths ending in backslashes."
+        }
+      ],
+      "verification": [
+        "Confirm lockfiles and installed dependencies resolve a fixed release. Use a harmless Windows argument-echo fixture to verify backslashes and quotes preserve argument boundaries and following flags."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-m6qr-m48x-3xhh",
+          "publisher": "MOXY Studio",
+          "tier": 1,
+          "retrieved": "2026-12-04",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "severity",
+            "vendor_severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-04",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "severity",
+            "vendor_severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+          "kind": "feed",
+          "seen": "2026-12-04"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-04",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-04",
+          "change": "Initial record drafted from directly inspected primary sources for independent review."
         }
       ]
     }

@@ -1,0 +1,129 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0189",
+  "title": "Agenta tracing content filters permit SQL injection across tenant traces",
+  "summary": "The span query content filter interpolates a search term into SQL. An authenticated user with span-viewing access can use blind SQL injection to read tracing data across projects and tenants. The separate database containing users, API keys and secrets is not reachable through this query.",
+  "status": "published",
+  "published": "2026-12-04",
+  "updated": "2026-12-04",
+  "cve": [
+    "CVE-2026-142652"
+  ],
+  "ghsa": [
+    "GHSA-96p7-33vc-xgf2"
+  ],
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "The flaw exposes tracing data across tenants, but requires an authenticated span viewer and is confined to the tracing service database. With no demonstrated access to the separate credential store, the bounded service impact places it in the 30-day category."
+  },
+  "vendor_severity": [
+    {
+      "source": "Agenta maintainers",
+      "value": "High"
+    },
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ],
+  "affected": [
+    {
+      "product": "agenta",
+      "ecosystem": "PyPI",
+      "fixed": "0.122.5",
+      "note": "Affected versions are 0.122.4 and earlier."
+    }
+  ],
+  "exposure": "An authenticated user able to view spans in their own project can submit the content filter to POST /api/spans/query. Other tenants' tracing records are exposed, even though the credential database remains separate.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "PyPI",
+        "name": "agenta",
+        "ranges": [
+          {
+            "fixed": "0.122.5"
+          }
+        ]
+      },
+      "note": "Check the deployed Agenta API as well as installed package versions; the vulnerable path is server-side tracing."
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Upgrade the affected component",
+      "details": "Upgrade Agenta to 0.122.5 or later. The vendor provides no workaround; a non-superuser database role limited to Agenta databases can reduce impact.",
+      "risk": "Verify span queries and tracing after the update; database-role changes can affect API operations."
+    }
+  ],
+  "verification": [
+    "Confirm the deployed API uses 0.122.5 or later. In a local fixture, check quoted search terms are handled as bound parameters and cannot change tenant-scoped results."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/Agenta-AI/agenta/security/advisories/GHSA-96p7-33vc-xgf2",
+      "publisher": "Agenta maintainers",
+      "tier": 1,
+      "retrieved": "2026-12-04",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "severity",
+        "vendor_severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-96p7-33vc-xgf2",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-04",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "severity",
+        "vendor_severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-96p7-33vc-xgf2",
+      "kind": "feed",
+      "seen": "2026-12-04"
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-04",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-04",
+      "change": "Initial record drafted from directly inspected primary sources for independent review."
+    },
+    {
+      "date": "2026-12-04",
+      "change": "Corrected the possessive wording for other tenants' tracing records in the exposure description."
+    }
+  ]
+}
