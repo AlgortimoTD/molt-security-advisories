@@ -1,0 +1,138 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0191",
+  "title": "cross-spawn Windows argument escaping permits injected or swallowed arguments",
+  "summary": "Incorrect backslash escaping can split an untrusted argument or consume later arguments when cross-spawn invokes cmd.exe on Windows, including npm command shims. The child program may act on unintended flags. The vendor states that this does not permit running other commands and does not affect other platforms.",
+  "status": "published",
+  "published": "2026-12-04",
+  "updated": "2026-12-04",
+  "cve": [
+    "CVE-2026-137198"
+  ],
+  "ghsa": [
+    "GHSA-m6qr-m48x-3xhh"
+  ],
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "Developer and CI tools can pass untrusted arguments to Windows command shims. The effect depends on the child program and is limited to argument integrity rather than arbitrary additional commands, so this conditional issue fits the 30-day category."
+  },
+  "vendor_severity": [
+    {
+      "source": "MOXY Studio",
+      "value": "Moderate"
+    },
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ],
+  "affected": [
+    {
+      "product": "cross-spawn",
+      "ecosystem": "npm",
+      "introduced": "7.0.4",
+      "fixed": "7.1.0",
+      "note": "Affected 7.x range: >= 7.0.4, < 7.1.0."
+    },
+    {
+      "product": "cross-spawn",
+      "ecosystem": "npm",
+      "introduced": "6.0.6",
+      "fixed": "6.0.7",
+      "note": "The advisory lists exactly 6.0.6 as affected on the 6.x line."
+    }
+  ],
+  "exposure": "Requires Windows, invocation through cmd.exe, and attacker-controlled arguments containing problematic backslash and quote combinations. The receiving program determines whether injected flags cause unsafe behavior or an error.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "cross-spawn",
+        "ranges": [
+          {
+            "introduced": "7.0.4",
+            "fixed": "7.1.0"
+          },
+          {
+            "introduced": "6.0.6",
+            "fixed": "6.0.7"
+          }
+        ]
+      },
+      "note": "Only Windows cmd.exe execution paths are exposed; other platforms are unaffected."
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Upgrade the affected component",
+      "details": "Upgrade affected 7.x installations to 7.1.0 or affected 6.x installations to 6.0.7. Until upgraded, restrict untrusted arguments to a safe validated subset.",
+      "risk": "Argument handling changes can affect Windows scripts; test command shims and paths ending in backslashes."
+    }
+  ],
+  "verification": [
+    "Confirm lockfiles and installed dependencies resolve a fixed release. Use a harmless Windows argument-echo fixture to verify backslashes and quotes preserve argument boundaries and following flags."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-m6qr-m48x-3xhh",
+      "publisher": "MOXY Studio",
+      "tier": 1,
+      "retrieved": "2026-12-04",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "severity",
+        "vendor_severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-04",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "severity",
+        "vendor_severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+      "kind": "feed",
+      "seen": "2026-12-04"
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-04",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-04",
+      "change": "Initial record drafted from directly inspected primary sources for independent review."
+    }
+  ]
+}

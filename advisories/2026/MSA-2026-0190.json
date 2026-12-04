@@ -1,0 +1,125 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0190",
+  "title": "DOMPurify template protection can be bypassed when sanitized HTML is reparsed",
+  "summary": "Nested form markup can bypass SAFE_FOR_TEMPLATES protection. After sanitized output is reparsed through innerHTML, separated template delimiters reassemble. Compiling the resulting DOM as a Vue in-DOM template or AngularJS template can execute attacker-controlled JavaScript in the page origin.",
+  "status": "published",
+  "published": "2026-12-04",
+  "updated": "2026-12-04",
+  "cve": [
+    "CVE-2026-144292"
+  ],
+  "ghsa": [
+    "GHSA-hrxw-jjj6-2g2j"
+  ],
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "Page-origin JavaScript can compromise a browsing session, including an agent session. Exploitation requires both the non-default template-protection option and subsequent template compilation of reparsed untrusted HTML, an uncommon integration that places this issue in the 30-day category."
+  },
+  "vendor_severity": [
+    {
+      "source": "DOMPurify maintainers",
+      "value": "Low"
+    },
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ],
+  "affected": [
+    {
+      "product": "dompurify",
+      "ecosystem": "npm",
+      "fixed": "3.5.0",
+      "note": "The advisories list versions before 3.5.0 as affected; the demonstrated version is 3.4.18."
+    }
+  ],
+  "exposure": "Requires attacker-supplied markup sanitized with SAFE_FOR_TEMPLATES enabled, reparsed into the DOM, and then compiled by a template engine. Merely installing DOMPurify or displaying content without that compilation path does not establish exposure.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "dompurify",
+        "ranges": [
+          {
+            "fixed": "3.5.0"
+          }
+        ]
+      },
+      "note": "Version detection is conditional on the application integration described in exposure."
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Upgrade the affected component",
+      "details": "Upgrade DOMPurify to the identified patched version 3.5.0.",
+      "risk": "Sanitization changes may alter rendered markup; check the template integration with representative content."
+    }
+  ],
+  "verification": [
+    "Confirm the application bundle resolves DOMPurify 3.5.0. In an isolated fixture, reparse harmless split-delimiter markup and verify the template engine does not evaluate an attacker expression."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/cure53/DOMPurify/security/advisories/GHSA-hrxw-jjj6-2g2j",
+      "publisher": "DOMPurify maintainers",
+      "tier": 1,
+      "retrieved": "2026-12-04",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "severity",
+        "vendor_severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-hrxw-jjj6-2g2j",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-04",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "severity",
+        "vendor_severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-hrxw-jjj6-2g2j",
+      "kind": "feed",
+      "seen": "2026-12-04"
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-04",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-04",
+      "change": "Initial record drafted from directly inspected primary sources for independent review."
+    }
+  ]
+}
