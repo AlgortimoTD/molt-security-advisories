@@ -1,0 +1,119 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0193",
+  "title": "Engine.IO polling request chunks can exhaust server memory",
+  "summary": "Engine.IO buffers polling POST bodies in a way that lets many small chunks create excessive string objects and exhaust memory. Direct server connections are the primary exposure; reverse proxies that combine chunks can reduce this attack path.",
+  "status": "published",
+  "published": "2026-12-05",
+  "updated": "2026-12-05",
+  "cve": [
+    "CVE-2026-144306"
+  ],
+  "ghsa": [
+    "GHSA-c8pq-854x-25q2"
+  ],
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "A reachable polling endpoint can lose availability under attacker-controlled chunking. The documented impact is denial of service, so the 30-day category applies."
+  },
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ],
+  "affected": [
+    {
+      "product": "engine.io",
+      "ecosystem": "npm",
+      "fixed": "6.6.13"
+    }
+  ],
+  "exposure": "Relevant to developer services using Engine.IO or Socket.IO with polling enabled and reachable by untrusted clients. Direct connections, or proxy configurations preserving small chunks, expose the buffering path.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "engine.io",
+        "ranges": [
+          {
+            "fixed": "6.6.13"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Upgrade Engine.IO",
+      "details": "Upgrade to 6.6.13 or later. Temporarily disable polling where WebSocket alone suffices, or use a reverse proxy with body-size and connection-rate limits.",
+      "risk": "Disabling polling removes fallback for clients unable to use WebSocket; proxy limits can reject legitimate traffic."
+    }
+  ],
+  "verification": [
+    "Confirm the resolved Engine.IO dependency is 6.6.13 or later and test normal client connections through the deployed proxy and enabled transports."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-c8pq-854x-25q2",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-05",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "severity",
+        "vendor_severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/socketio/socket.io/security/advisories/GHSA-c8pq-854x-25q2",
+      "publisher": "Socket.IO maintainers",
+      "tier": 1,
+      "retrieved": "2026-12-05",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "severity",
+        "vendor_severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-c8pq-854x-25q2",
+      "kind": "feed",
+      "seen": "2026-12-05"
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-05",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-05",
+      "change": "Initial record from the directly inspected vendor advisory and reviewed database entry."
+    }
+  ]
+}
