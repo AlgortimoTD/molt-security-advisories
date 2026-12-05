@@ -1,49 +1,57 @@
 {
   "schema": "msa/1",
   "id": "MSA-2026-0191",
-  "title": "cross-spawn Windows argument escaping permits injected or swallowed arguments",
-  "summary": "Incorrect backslash escaping can split an untrusted argument or consume later arguments when cross-spawn invokes cmd.exe on Windows, including npm command shims. The child program may act on unintended flags. The vendor states that this does not permit running other commands and does not affect other platforms.",
+  "title": "cross-spawn Windows escaping flaws permit command execution or argument injection",
+  "summary": "Backslash escaping can split or swallow arguments passed through cmd.exe. A separate batch-file detection bypass allows arbitrary commands when an application passes untrusted arguments with a quoted command, a command containing a space, tab, comma, semicolon or equals sign (paths with spaces or combined command strings), a command ending in whitespace, or a child PATHEXT differing from the parent's. Both issues affect Windows execution paths.",
   "status": "published",
   "published": "2026-12-04",
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "cve": [
-    "CVE-2026-137198"
+    "CVE-2026-137198",
+    "CVE-2026-137197"
   ],
   "ghsa": [
-    "GHSA-m6qr-m48x-3xhh"
+    "GHSA-m6qr-m48x-3xhh",
+    "GHSA-w3gc-668g-rf8f"
   ],
   "severity": {
-    "level": "medium",
-    "urgency": "30d",
-    "rationale": "Developer and CI tools can pass untrusted arguments to Windows command shims. The effect depends on the child program and is limited to argument integrity rather than arbitrary additional commands, so this conditional issue fits the 30-day category."
+    "level": "high",
+    "urgency": "72h",
+    "rationale": "Windows developer and CI tools commonly invoke command shims with external input. Command execution requires specific command formatting or a child PATHEXT mismatch, so the preconditioned code-execution issue fits the 72-hour category."
   },
   "vendor_severity": [
     {
       "source": "MOXY Studio",
-      "value": "Moderate"
+      "value": "Moderate",
+      "applies_to": "CVE-2026-137198"
+    },
+    {
+      "source": "MOXY Studio",
+      "value": "High",
+      "applies_to": "CVE-2026-137197"
     },
     {
       "source": "GitHub Reviewed Advisory Database",
-      "value": "High"
+      "value": "High",
+      "applies_to": "Both listed CVEs"
     }
   ],
   "affected": [
     {
       "product": "cross-spawn",
       "ecosystem": "npm",
-      "introduced": "7.0.4",
-      "fixed": "7.1.0",
-      "note": "Affected 7.x range: >= 7.0.4, < 7.1.0."
+      "introduced": "7.0.0",
+      "fixed": "7.1.1",
+      "note": "Command injection: >=7.0.0,<7.1.1. Backslash argument injection: >=7.0.4,<7.1.0, fixed 7.1.0."
     },
     {
       "product": "cross-spawn",
       "ecosystem": "npm",
-      "introduced": "6.0.6",
-      "fixed": "6.0.7",
-      "note": "The advisory lists exactly 6.0.6 as affected on the 6.x line."
+      "fixed": "6.0.8",
+      "note": "Command injection: <6.0.8. Releases before 6.0.0 are unmaintained; migrate to 7.1.1. Backslash argument injection affects exactly 6.0.6, fixed 6.0.7."
     }
   ],
-  "exposure": "Requires Windows, invocation through cmd.exe, and attacker-controlled arguments containing problematic backslash and quote combinations. The receiving program determines whether injected flags cause unsafe behavior or an error.",
+  "exposure": "Requires Windows and untrusted arguments passed through cmd.exe. Command execution additionally needs a command whose form defeats batch-file detection or a child PATHEXT differing from the parent. The backslash issue alone changes arguments without running additional commands.",
   "detectors": [
     {
       "type": "package-version",
@@ -53,12 +61,11 @@
         "name": "cross-spawn",
         "ranges": [
           {
-            "introduced": "7.0.4",
-            "fixed": "7.1.0"
+            "introduced": "7.0.0",
+            "fixed": "7.1.1"
           },
           {
-            "introduced": "6.0.6",
-            "fixed": "6.0.7"
+            "fixed": "6.0.8"
           }
         ]
       },
@@ -67,20 +74,20 @@
   ],
   "remediation": [
     {
-      "action": "Upgrade the affected component",
-      "details": "Upgrade affected 7.x installations to 7.1.0 or affected 6.x installations to 6.0.7. Until upgraded, restrict untrusted arguments to a safe validated subset.",
-      "risk": "Argument handling changes can affect Windows scripts; test command shims and paths ending in backslashes."
+      "action": "Upgrade cross-spawn",
+      "details": "Use 7.1.1 or 6.0.8; migrate unmaintained older lines to 7.1.1. Pass one unquoted program name or path as the command, arguments separately, and avoid overriding child PATHEXT.",
+      "risk": "Combined command strings now fail with ENOENT. Test Windows shims and argument boundaries."
     }
   ],
   "verification": [
-    "Confirm lockfiles and installed dependencies resolve a fixed release. Use a harmless Windows argument-echo fixture to verify backslashes and quotes preserve argument boundaries and following flags."
+    "Confirm installed and locked versions cover both fixes. Run harmless Windows argument-echo checks and verify callers pass the program separately from its arguments."
   ],
   "sources": [
     {
       "url": "https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-m6qr-m48x-3xhh",
       "publisher": "MOXY Studio",
       "tier": 1,
-      "retrieved": "2026-12-04",
+      "retrieved": "2026-12-05",
       "supports": [
         "title",
         "summary",
@@ -99,7 +106,45 @@
       "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
       "publisher": "GitHub Reviewed Advisory Database",
       "tier": 1,
-      "retrieved": "2026-12-04",
+      "retrieved": "2026-12-05",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "severity",
+        "vendor_severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-w3gc-668g-rf8f",
+      "publisher": "MOXY Studio",
+      "tier": 1,
+      "retrieved": "2026-12-05",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "severity",
+        "vendor_severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-05",
       "supports": [
         "title",
         "summary",
@@ -120,12 +165,17 @@
       "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
       "kind": "feed",
       "seen": "2026-12-04"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+      "kind": "feed",
+      "seen": "2026-12-05"
     }
   ],
   "review": {
     "author_model": "gpt-6.1-sol",
     "reviewer_model": "claude-opus-5-5",
-    "reviewed": "2026-12-04",
+    "reviewed": "2026-12-05",
     "verdict": "approve",
     "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
   },
@@ -133,6 +183,14 @@
     {
       "date": "2026-12-04",
       "change": "Initial record drafted from directly inspected primary sources for independent review."
+    },
+    {
+      "date": "2026-12-05",
+      "change": "Added the separate Windows batch-file detection command-injection advisory, raised severity to high and extended upgrade targets to 7.1.1 and 6.0.8. Preserved the distinct earlier argument-injection conditions and fixes."
+    },
+    {
+      "date": "2026-12-05",
+      "change": "Clarified every documented batch-file detection trigger in the summary, including commands containing spaces or other separators and Windows paths with spaces."
     }
   ]
 }

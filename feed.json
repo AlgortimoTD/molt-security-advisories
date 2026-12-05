@@ -2,7 +2,7 @@
   "schema": "msa-feed/1",
   "publisher": "MOLT Security Advisories",
   "homepage": "https://github.com/AlgortimoTD/molt-security-advisories",
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "advisories": [
     {
       "schema": "msa/1",
@@ -17852,10 +17852,10 @@
       "schema": "msa/1",
       "id": "MSA-2026-0176",
       "title": "node-tar malformed archives can hang extraction or exhaust worker resources",
-      "summary": "Multiple archive-processing flaws cause permanent extraction hangs, entry loss, uncaught exceptions or resource exhaustion. Deep link targets and long paths amplify memory use; decompression and zero-size entry buffering can grow without effective backpressure.",
+      "summary": "Multiple archive-processing flaws cause permanent extraction hangs, entry loss, uncaught exceptions or resource exhaustion. Deep link targets and long paths amplify memory use; decompression and zero-size entry buffering can grow without effective backpressure. The decompression-ratio guard also checks after allocation, and bytes after the archive EOF marker can accumulate without draining.",
       "status": "published",
       "published": "2026-12-03",
-      "updated": "2026-12-03",
+      "updated": "2026-12-05",
       "severity": {
         "level": "medium",
         "urgency": "30d",
@@ -17866,10 +17866,10 @@
           "product": "tar",
           "ecosystem": "npm",
           "fixed": "8.0.2",
-          "note": "Path-reservation resource exhaustion: <8.0.2. Non-finite PAX size: >=7.0.0,<7.5.24, fixed 7.5.24. Sync-stream hang, async reservation deadlock and zstd crash: >=7.5.22,<8.0.0. NUL names, decompression buffering and deep-linkpath OOM: <8.0.0."
+          "note": "Path-reservation resource exhaustion: <8.0.2. Non-finite PAX size: >=7.0.0,<7.5.24, fixed 7.5.24. Sync-stream hang, async reservation deadlock and zstd crash: >=7.5.22,<8.0.0. NUL names, decompression buffering and deep-linkpath OOM: <8.0.0. Allocation before ratio checks and post-EOF buffering: <8.0.0, fixed 8.0.0."
         }
       ],
-      "exposure": "API conditions vary. The sync hang excludes file-based sync extraction. The zstd crash requires an async file API on Node without native zstd; NUL names affect async extraction.",
+      "exposure": "API conditions vary. The sync hang excludes file-based sync extraction. The zstd crash requires an async file API on Node without native zstd; NUL names affect async extraction. The ratio-check issue can exhaust memory while listing or extracting untrusted archives at default settings.",
       "detectors": [
         {
           "type": "package-version",
@@ -17900,7 +17900,7 @@
           "url": "https://github.com/advisories/GHSA-25mm-r35j-6hgm",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-03",
+          "retrieved": "2026-12-05",
           "supports": [
             "title",
             "summary",
@@ -17919,7 +17919,7 @@
           "url": "https://github.com/advisories/GHSA-98v3-7xjr-fg83",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-03",
+          "retrieved": "2026-12-05",
           "supports": [
             "title",
             "summary",
@@ -17938,7 +17938,7 @@
           "url": "https://github.com/advisories/GHSA-ph3c-p786-j4rp",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-03",
+          "retrieved": "2026-12-05",
           "supports": [
             "title",
             "summary",
@@ -17957,7 +17957,7 @@
           "url": "https://github.com/advisories/GHSA-72fp-85cc-g945",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-03",
+          "retrieved": "2026-12-05",
           "supports": [
             "title",
             "summary",
@@ -17976,7 +17976,7 @@
           "url": "https://github.com/advisories/GHSA-7c32-79xj-j3jp",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-03",
+          "retrieved": "2026-12-05",
           "supports": [
             "title",
             "summary",
@@ -17995,7 +17995,7 @@
           "url": "https://github.com/advisories/GHSA-wpwg-r92p-fjjh",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-03",
+          "retrieved": "2026-12-05",
           "supports": [
             "title",
             "summary",
@@ -18014,7 +18014,7 @@
           "url": "https://github.com/advisories/GHSA-9hmx-4f52-v64x",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-03",
+          "retrieved": "2026-12-05",
           "supports": [
             "title",
             "summary",
@@ -18033,7 +18033,7 @@
           "url": "https://github.com/advisories/GHSA-xm6h-2993-3ch9",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-03",
+          "retrieved": "2026-12-05",
           "supports": [
             "title",
             "summary",
@@ -18052,7 +18052,7 @@
           "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
           "publisher": "node-tar maintainers",
           "tier": 1,
-          "retrieved": "2026-12-03",
+          "retrieved": "2026-12-05",
           "supports": [
             "remediation"
           ]
@@ -18061,17 +18061,55 @@
           "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.2",
           "publisher": "node-tar maintainers",
           "tier": 1,
-          "retrieved": "2026-12-03",
+          "retrieved": "2026-12-05",
           "supports": [
             "affected",
             "remediation"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-9239-v992-p74f",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-05",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "severity",
+            "vendor_severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-9239-v992-p74f",
+          "publisher": "node-tar maintainers",
+          "tier": 1,
+          "retrieved": "2026-12-05",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "severity",
+            "vendor_severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
           ]
         }
       ],
       "review": {
         "author_model": "gpt-6.1-sol",
         "reviewer_model": "claude-opus-5-5",
-        "reviewed": "2026-12-03",
+        "reviewed": "2026-12-05",
         "verdict": "approve",
         "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
       },
@@ -18079,6 +18117,14 @@
         {
           "date": "2026-12-03",
           "change": "Initial record drafted from directly inspected primary sources for independent review."
+        },
+        {
+          "date": "2026-12-05",
+          "change": "Added the allocation-before-ratio-check and post-EOF buffering advisory. Its fix is 8.0.0; the existing group-wide 8.0.2 upgrade target remains sufficient. Recorded the differing vendor and database ratings."
+        },
+        {
+          "date": "2026-12-05",
+          "change": "Consolidated the identical GitHub High ratings into one entry covering all nine listed CVEs, while preserving the maintainers' differing Moderate rating for CVE-2026-140229."
         }
       ],
       "cve": [
@@ -18089,7 +18135,8 @@
         "CVE-2026-140240",
         "CVE-2026-140234",
         "CVE-2026-140231",
-        "CVE-2026-140230"
+        "CVE-2026-140230",
+        "CVE-2026-140229"
       ],
       "ghsa": [
         "GHSA-25mm-r35j-6hgm",
@@ -18099,12 +18146,19 @@
         "GHSA-7c32-79xj-j3jp",
         "GHSA-wpwg-r92p-fjjh",
         "GHSA-9hmx-4f52-v64x",
-        "GHSA-xm6h-2993-3ch9"
+        "GHSA-xm6h-2993-3ch9",
+        "GHSA-9239-v992-p74f"
       ],
       "vendor_severity": [
         {
           "source": "GitHub Reviewed Advisory Database",
-          "value": "High"
+          "value": "High",
+          "applies_to": "All nine listed CVEs"
+        },
+        {
+          "source": "node-tar maintainers",
+          "value": "Moderate",
+          "applies_to": "CVE-2026-140229"
         }
       ],
       "discovery": [
@@ -18147,6 +18201,11 @@
           "url": "https://github.com/advisories/GHSA-xm6h-2993-3ch9",
           "kind": "feed",
           "seen": "2026-12-03"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-9239-v992-p74f",
+          "kind": "feed",
+          "seen": "2026-12-05"
         }
       ]
     },
@@ -18369,10 +18428,10 @@
       "schema": "msa/1",
       "id": "MSA-2026-0179",
       "title": "websocket-driver crafted frames can crash servers or exhaust memory",
-      "summary": "Pong handling and legacy handshake/message parsing can crash servers; draft parsing can also duplicate messages. Separate flaws retain data after closure or accumulate fragment buffers and references to large TCP reads.",
+      "summary": "Pong handling and legacy handshake/message parsing can crash servers; draft parsing can also duplicate messages. Separate flaws retain data after closure or accumulate fragment buffers and references to large TCP reads. Further flaws bypass maxLength after the server initiates closure, or crash websocket.http() handlers when message data arrives with handshake headers before start().",
       "status": "published",
       "published": "2026-12-03",
-      "updated": "2026-12-03",
+      "updated": "2026-12-05",
       "severity": {
         "level": "medium",
         "urgency": "30d",
@@ -18382,11 +18441,11 @@
         {
           "product": "websocket-driver",
           "ecosystem": "npm",
-          "fixed": "0.8.2",
-          "note": "Pong and draft-handshake/message flaws: <0.8.0. Post-close buffering and zero-length fragments: <0.8.1. Retained TCP buffer references: <0.8.2."
+          "fixed": "0.8.3",
+          "note": "Pong and draft-handshake/message flaws: <0.8.0. Post-close buffering and zero-length fragments: <0.8.1. Retained TCP buffer references: <0.8.2. Server-initiated close maxLength bypass and pre-start handshake-data crash: <0.8.3."
         }
       ],
-      "exposure": "Servers accepting untrusted connections are exposed. The pong and draft76 crash reports describe Node 22 and earlier; fragment retention also affects default configurations.",
+      "exposure": "Servers accepting untrusted connections are exposed. The pong and draft76 crash reports describe Node 22 and earlier; fragment retention also affects default configurations. The new close flaw needs server-initiated closure and a peer continuing to send data. The handshake flaw affects websocket.http() callers feeding upgrade body data before start().",
       "detectors": [
         {
           "type": "package-version",
@@ -18396,7 +18455,7 @@
             "name": "websocket-driver",
             "ranges": [
               {
-                "fixed": "0.8.2"
+                "fixed": "0.8.3"
               }
             ]
           }
@@ -18405,7 +18464,7 @@
       "remediation": [
         {
           "action": "Update or contain the affected component",
-          "details": "Upgrade to 0.8.2 or later. Patched releases disable draft protocols by default; enable allowDrafts only if required.",
+          "details": "Upgrade to 0.8.3 or later. Patched releases disable draft protocols by default; enable allowDrafts only if required.",
           "risk": "Medium. Legacy draft WebSocket clients may stop connecting."
         }
       ],
@@ -18417,7 +18476,7 @@
           "url": "https://github.com/advisories/GHSA-9g4r-f5gq-qjrr",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-03",
+          "retrieved": "2026-12-05",
           "supports": [
             "title",
             "summary",
@@ -18436,7 +18495,7 @@
           "url": "https://github.com/advisories/GHSA-v36f-rjg3-3v46",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-03",
+          "retrieved": "2026-12-05",
           "supports": [
             "title",
             "summary",
@@ -18455,7 +18514,7 @@
           "url": "https://github.com/advisories/GHSA-c4gv-fww2-jp3r",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-03",
+          "retrieved": "2026-12-05",
           "supports": [
             "title",
             "summary",
@@ -18474,7 +18533,7 @@
           "url": "https://github.com/advisories/GHSA-v674-7268-hvqh",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-03",
+          "retrieved": "2026-12-05",
           "supports": [
             "title",
             "summary",
@@ -18493,7 +18552,7 @@
           "url": "https://github.com/advisories/GHSA-7487-9gcw-9w8w",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-03",
+          "retrieved": "2026-12-05",
           "supports": [
             "title",
             "summary",
@@ -18512,7 +18571,7 @@
           "url": "https://github.com/advisories/GHSA-j7r2-xppq-m353",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-03",
+          "retrieved": "2026-12-05",
           "supports": [
             "title",
             "summary",
@@ -18526,12 +18585,88 @@
             "remediation",
             "verification"
           ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-pgmr-8h6h-x8vv",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-05",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "severity",
+            "vendor_severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/faye/websocket-driver-node/security/advisories/GHSA-pgmr-8h6h-x8vv",
+          "publisher": "websocket-driver maintainers",
+          "tier": 1,
+          "retrieved": "2026-12-05",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "severity",
+            "vendor_severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-mxfr-rg9v-vp3c",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-05",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "severity",
+            "vendor_severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/faye/websocket-driver-node/security/advisories/GHSA-mxfr-rg9v-vp3c",
+          "publisher": "websocket-driver maintainers",
+          "tier": 1,
+          "retrieved": "2026-12-05",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "severity",
+            "vendor_severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
         }
       ],
       "review": {
         "author_model": "gpt-6.1-sol",
         "reviewer_model": "claude-opus-5-5",
-        "reviewed": "2026-12-03",
+        "reviewed": "2026-12-05",
         "verdict": "approve",
         "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
       },
@@ -18539,6 +18674,10 @@
         {
           "date": "2026-12-03",
           "change": "Initial record drafted from directly inspected primary sources for independent review."
+        },
+        {
+          "date": "2026-12-05",
+          "change": "Added two further availability flaws affecting versions before 0.8.3: maxLength bypass after server-initiated closure and a handshake-body crash before parser startup. Updated the detector and remediation to 0.8.3."
         }
       ],
       "cve": [
@@ -18547,7 +18686,9 @@
         "CVE-2026-140003",
         "CVE-2026-140002",
         "CVE-2026-140001",
-        "CVE-2026-140000"
+        "CVE-2026-140000",
+        "CVE-2026-144302",
+        "CVE-2026-144303"
       ],
       "ghsa": [
         "GHSA-9g4r-f5gq-qjrr",
@@ -18555,7 +18696,9 @@
         "GHSA-c4gv-fww2-jp3r",
         "GHSA-v674-7268-hvqh",
         "GHSA-7487-9gcw-9w8w",
-        "GHSA-j7r2-xppq-m353"
+        "GHSA-j7r2-xppq-m353",
+        "GHSA-pgmr-8h6h-x8vv",
+        "GHSA-mxfr-rg9v-vp3c"
       ],
       "discovery": [
         {
@@ -18587,6 +18730,16 @@
           "url": "https://github.com/advisories/GHSA-j7r2-xppq-m353",
           "kind": "feed",
           "seen": "2026-12-03"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-pgmr-8h6h-x8vv",
+          "kind": "feed",
+          "seen": "2026-12-05"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-mxfr-rg9v-vp3c",
+          "kind": "feed",
+          "seen": "2026-12-05"
         }
       ],
       "vendor_severity": [
@@ -18598,7 +18751,7 @@
         {
           "source": "GitHub Reviewed Advisory Database",
           "value": "High",
-          "applies_to": "The other five listed CVEs"
+          "applies_to": "The other seven listed CVEs"
         }
       ]
     },
@@ -20037,49 +20190,57 @@
     {
       "schema": "msa/1",
       "id": "MSA-2026-0191",
-      "title": "cross-spawn Windows argument escaping permits injected or swallowed arguments",
-      "summary": "Incorrect backslash escaping can split an untrusted argument or consume later arguments when cross-spawn invokes cmd.exe on Windows, including npm command shims. The child program may act on unintended flags. The vendor states that this does not permit running other commands and does not affect other platforms.",
+      "title": "cross-spawn Windows escaping flaws permit command execution or argument injection",
+      "summary": "Backslash escaping can split or swallow arguments passed through cmd.exe. A separate batch-file detection bypass allows arbitrary commands when an application passes untrusted arguments with a quoted command, a command containing a space, tab, comma, semicolon or equals sign (paths with spaces or combined command strings), a command ending in whitespace, or a child PATHEXT differing from the parent's. Both issues affect Windows execution paths.",
       "status": "published",
       "published": "2026-12-04",
-      "updated": "2026-12-04",
+      "updated": "2026-12-05",
       "cve": [
-        "CVE-2026-137198"
+        "CVE-2026-137198",
+        "CVE-2026-137197"
       ],
       "ghsa": [
-        "GHSA-m6qr-m48x-3xhh"
+        "GHSA-m6qr-m48x-3xhh",
+        "GHSA-w3gc-668g-rf8f"
       ],
       "severity": {
-        "level": "medium",
-        "urgency": "30d",
-        "rationale": "Developer and CI tools can pass untrusted arguments to Windows command shims. The effect depends on the child program and is limited to argument integrity rather than arbitrary additional commands, so this conditional issue fits the 30-day category."
+        "level": "high",
+        "urgency": "72h",
+        "rationale": "Windows developer and CI tools commonly invoke command shims with external input. Command execution requires specific command formatting or a child PATHEXT mismatch, so the preconditioned code-execution issue fits the 72-hour category."
       },
       "vendor_severity": [
         {
           "source": "MOXY Studio",
-          "value": "Moderate"
+          "value": "Moderate",
+          "applies_to": "CVE-2026-137198"
+        },
+        {
+          "source": "MOXY Studio",
+          "value": "High",
+          "applies_to": "CVE-2026-137197"
         },
         {
           "source": "GitHub Reviewed Advisory Database",
-          "value": "High"
+          "value": "High",
+          "applies_to": "Both listed CVEs"
         }
       ],
       "affected": [
         {
           "product": "cross-spawn",
           "ecosystem": "npm",
-          "introduced": "7.0.4",
-          "fixed": "7.1.0",
-          "note": "Affected 7.x range: >= 7.0.4, < 7.1.0."
+          "introduced": "7.0.0",
+          "fixed": "7.1.1",
+          "note": "Command injection: >=7.0.0,<7.1.1. Backslash argument injection: >=7.0.4,<7.1.0, fixed 7.1.0."
         },
         {
           "product": "cross-spawn",
           "ecosystem": "npm",
-          "introduced": "6.0.6",
-          "fixed": "6.0.7",
-          "note": "The advisory lists exactly 6.0.6 as affected on the 6.x line."
+          "fixed": "6.0.8",
+          "note": "Command injection: <6.0.8. Releases before 6.0.0 are unmaintained; migrate to 7.1.1. Backslash argument injection affects exactly 6.0.6, fixed 6.0.7."
         }
       ],
-      "exposure": "Requires Windows, invocation through cmd.exe, and attacker-controlled arguments containing problematic backslash and quote combinations. The receiving program determines whether injected flags cause unsafe behavior or an error.",
+      "exposure": "Requires Windows and untrusted arguments passed through cmd.exe. Command execution additionally needs a command whose form defeats batch-file detection or a child PATHEXT differing from the parent. The backslash issue alone changes arguments without running additional commands.",
       "detectors": [
         {
           "type": "package-version",
@@ -20089,12 +20250,11 @@
             "name": "cross-spawn",
             "ranges": [
               {
-                "introduced": "7.0.4",
-                "fixed": "7.1.0"
+                "introduced": "7.0.0",
+                "fixed": "7.1.1"
               },
               {
-                "introduced": "6.0.6",
-                "fixed": "6.0.7"
+                "fixed": "6.0.8"
               }
             ]
           },
@@ -20103,20 +20263,20 @@
       ],
       "remediation": [
         {
-          "action": "Upgrade the affected component",
-          "details": "Upgrade affected 7.x installations to 7.1.0 or affected 6.x installations to 6.0.7. Until upgraded, restrict untrusted arguments to a safe validated subset.",
-          "risk": "Argument handling changes can affect Windows scripts; test command shims and paths ending in backslashes."
+          "action": "Upgrade cross-spawn",
+          "details": "Use 7.1.1 or 6.0.8; migrate unmaintained older lines to 7.1.1. Pass one unquoted program name or path as the command, arguments separately, and avoid overriding child PATHEXT.",
+          "risk": "Combined command strings now fail with ENOENT. Test Windows shims and argument boundaries."
         }
       ],
       "verification": [
-        "Confirm lockfiles and installed dependencies resolve a fixed release. Use a harmless Windows argument-echo fixture to verify backslashes and quotes preserve argument boundaries and following flags."
+        "Confirm installed and locked versions cover both fixes. Run harmless Windows argument-echo checks and verify callers pass the program separately from its arguments."
       ],
       "sources": [
         {
           "url": "https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-m6qr-m48x-3xhh",
           "publisher": "MOXY Studio",
           "tier": 1,
-          "retrieved": "2026-12-04",
+          "retrieved": "2026-12-05",
           "supports": [
             "title",
             "summary",
@@ -20135,7 +20295,45 @@
           "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-04",
+          "retrieved": "2026-12-05",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "severity",
+            "vendor_severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-w3gc-668g-rf8f",
+          "publisher": "MOXY Studio",
+          "tier": 1,
+          "retrieved": "2026-12-05",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "severity",
+            "vendor_severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-05",
           "supports": [
             "title",
             "summary",
@@ -20156,12 +20354,17 @@
           "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
           "kind": "feed",
           "seen": "2026-12-04"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+          "kind": "feed",
+          "seen": "2026-12-05"
         }
       ],
       "review": {
         "author_model": "gpt-6.1-sol",
         "reviewer_model": "claude-opus-5-5",
-        "reviewed": "2026-12-04",
+        "reviewed": "2026-12-05",
         "verdict": "approve",
         "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
       },
@@ -20169,6 +20372,264 @@
         {
           "date": "2026-12-04",
           "change": "Initial record drafted from directly inspected primary sources for independent review."
+        },
+        {
+          "date": "2026-12-05",
+          "change": "Added the separate Windows batch-file detection command-injection advisory, raised severity to high and extended upgrade targets to 7.1.1 and 6.0.8. Preserved the distinct earlier argument-injection conditions and fixes."
+        },
+        {
+          "date": "2026-12-05",
+          "change": "Clarified every documented batch-file detection trigger in the summary, including commands containing spaces or other separators and Windows paths with spaces."
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0192",
+      "title": "PDM project cache configuration can execute repository code at startup",
+      "summary": "A project pdm.toml can override the global-only cache_dir setting and redirect plugin loading into the checkout. A prepared repository can execute Python .pth code before argument parsing, even for pdm --version. The attack depends on predicting the checkout path and Python directory layout.",
+      "status": "published",
+      "published": "2026-12-05",
+      "updated": "2026-12-05",
+      "cve": [
+        "CVE-2026-141547"
+      ],
+      "ghsa": [
+        "GHSA-fv38-chg5-6pg2"
+      ],
+      "severity": {
+        "level": "high",
+        "urgency": "72h",
+        "rationale": "Agents and CI commonly inspect untrusted checkouts with package-manager commands. Repository-controlled code runs with the caller's privileges when predictable checkout and Python paths match, making this a preconditioned code-execution issue."
+      },
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ],
+      "affected": [
+        {
+          "product": "pdm",
+          "ecosystem": "PyPI",
+          "introduced": "2.27.0",
+          "fixed": "2.29.8",
+          "note": "The original vendor advisory still lists no patch; the vendor 2.29.8 release notes explicitly describe the fix and the reviewed database lists 2.29.8 as patched."
+        }
+      ],
+      "exposure": "Requires running PDM in a prepared untrusted checkout, a matching checkout-path hash and Python plugin layout, and no PDM_CACHE_DIR override. No install command is required.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "PyPI",
+            "name": "pdm",
+            "ranges": [
+              {
+                "introduced": "2.27.0",
+                "fixed": "2.29.8"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Upgrade PDM",
+          "details": "Upgrade to 2.29.8 or later, which ignores global-only settings such as cache_dir in project pdm.toml files with a warning.",
+          "risk": "Projects relying on global-only settings in pdm.toml must move those settings to trusted global configuration."
+        }
+      ],
+      "verification": [
+        "Check the installed PDM version outside an untrusted checkout. In a harmless fixture, confirm a project cache_dir setting is ignored and cannot redirect plugin loading."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-fv38-chg5-6pg2",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-05",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "severity",
+            "vendor_severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/pdm-project/pdm/security/advisories/GHSA-fv38-chg5-6pg2",
+          "publisher": "PDM maintainers",
+          "tier": 1,
+          "retrieved": "2026-12-05",
+          "supports": [
+            "title",
+            "summary",
+            "cve",
+            "ghsa",
+            "severity",
+            "vendor_severity",
+            "exposure",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/pdm-project/pdm/releases/tag/2.29.8",
+          "publisher": "PDM maintainers",
+          "tier": 1,
+          "retrieved": "2026-12-05",
+          "supports": [
+            "affected",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-fv38-chg5-6pg2",
+          "kind": "feed",
+          "seen": "2026-12-05"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-05",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-05",
+          "change": "Initial record based on directly inspected vendor advisory, vendor fix release and reviewed database entry. The release notes establish the patch despite the older advisory metadata."
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0193",
+      "title": "Engine.IO polling request chunks can exhaust server memory",
+      "summary": "Engine.IO buffers polling POST bodies in a way that lets many small chunks create excessive string objects and exhaust memory. Direct server connections are the primary exposure; reverse proxies that combine chunks can reduce this attack path.",
+      "status": "published",
+      "published": "2026-12-05",
+      "updated": "2026-12-05",
+      "cve": [
+        "CVE-2026-144306"
+      ],
+      "ghsa": [
+        "GHSA-c8pq-854x-25q2"
+      ],
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "A reachable polling endpoint can lose availability under attacker-controlled chunking. The documented impact is denial of service, so the 30-day category applies."
+      },
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ],
+      "affected": [
+        {
+          "product": "engine.io",
+          "ecosystem": "npm",
+          "fixed": "6.6.13"
+        }
+      ],
+      "exposure": "Relevant to developer services using Engine.IO or Socket.IO with polling enabled and reachable by untrusted clients. Direct connections, or proxy configurations preserving small chunks, expose the buffering path.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "npm",
+            "name": "engine.io",
+            "ranges": [
+              {
+                "fixed": "6.6.13"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Upgrade Engine.IO",
+          "details": "Upgrade to 6.6.13 or later. Temporarily disable polling where WebSocket alone suffices, or use a reverse proxy with body-size and connection-rate limits.",
+          "risk": "Disabling polling removes fallback for clients unable to use WebSocket; proxy limits can reject legitimate traffic."
+        }
+      ],
+      "verification": [
+        "Confirm the resolved Engine.IO dependency is 6.6.13 or later and test normal client connections through the deployed proxy and enabled transports."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-c8pq-854x-25q2",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-05",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "severity",
+            "vendor_severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/socketio/socket.io/security/advisories/GHSA-c8pq-854x-25q2",
+          "publisher": "Socket.IO maintainers",
+          "tier": 1,
+          "retrieved": "2026-12-05",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "severity",
+            "vendor_severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-c8pq-854x-25q2",
+          "kind": "feed",
+          "seen": "2026-12-05"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-05",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-05",
+          "change": "Initial record from the directly inspected vendor advisory and reviewed database entry."
         }
       ]
     }
