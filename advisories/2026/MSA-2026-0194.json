@@ -1,0 +1,103 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0194",
+  "title": "Ubuntu OpenSSH fixes command injection, forwarding bypasses and server denial of service",
+  "summary": "Ubuntu issued backports for six OpenSSH flaws: helper supplemental-group handling, Terrapin negotiation truncation, DisableForwarding bypass, ProxyCommand username injection, missing multiplexing confirmation and a GSSAPI error-handling crash. The affected releases differ by flaw.",
+  "status": "published",
+  "published": "2026-12-08",
+  "updated": "2026-12-08",
+  "cve": [
+    "CVE-2021-41617",
+    "CVE-2023-48795",
+    "CVE-2025-32728",
+    "CVE-2025-61984",
+    "CVE-2026-35388",
+    "CVE-2026-60000"
+  ],
+  "severity": {
+    "level": "high",
+    "urgency": "72h",
+    "rationale": "Code execution requires untrusted usernames and ProxyCommand, a condition developer SSH proxy workflows can meet. Other flaws depend on helper, forwarding, multiplexing or GSSAPI settings; this is not unconditional remote code execution."
+  },
+  "affected": [
+    {
+      "product": "Ubuntu openssh",
+      "fixed": "1:8.2p1-4ubuntu0.13+esm4",
+      "note": "Ubuntu 20.04 LTS openssh-client: CVE-2026-35388."
+    },
+    {
+      "product": "Ubuntu openssh",
+      "fixed": "1:7.6p1-4ubuntu0.7+esm7",
+      "note": "Ubuntu 18.04 LTS client/server: all listed flaws except CVE-2023-48795."
+    },
+    {
+      "product": "Ubuntu openssh",
+      "fixed": "1:7.2p2-4ubuntu2.10+esm11",
+      "note": "Ubuntu 16.04 LTS client/server: CVE-2025-61984 and CVE-2026-60000."
+    },
+    {
+      "product": "Ubuntu openssh",
+      "fixed": "1:6.6p1-2ubuntu2.13+esm5",
+      "note": "Ubuntu 14.04 LTS client/server: CVE-2021-41617, CVE-2023-48795 and CVE-2026-60000."
+    }
+  ],
+  "exposure": "Exposure depends on release and configuration. Username injection requires ProxyCommand; the server crash requires GSSAPI authentication. Terrapin requires interception of SSH traffic. Helper and forwarding flaws require the corresponding SSH features.",
+  "detectors": [
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "On Ubuntu 14.04, 16.04, 18.04 or 20.04 LTS, compare installed openssh-client/server packages with the release-specific USN fixed revisions using distribution version comparison."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Install the Ubuntu security update",
+      "details": "Install the listed release-specific packages through the supported Ubuntu update channel. These fixes require Ubuntu Pro; 14.04 and 16.04 also require its Legacy Support add-on.",
+      "risk": "Medium. Validate SSH access and forwarding policies before closing an existing administrative session."
+    }
+  ],
+  "verification": [
+    "Confirm installed package revisions meet the USN target for the release; test a trusted SSH connection and required proxy/forwarding behavior."
+  ],
+  "sources": [
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9649-1",
+      "publisher": "Canonical",
+      "tier": 1,
+      "retrieved": "2026-12-08",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9649-1",
+      "kind": "feed",
+      "seen": "2026-12-08"
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-08",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-08",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    }
+  ]
+}

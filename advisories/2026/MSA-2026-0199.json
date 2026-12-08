@@ -1,0 +1,124 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0199",
+  "title": "Morgan package mirroring can write outside the index or copy local files",
+  "summary": "Morgan mirror trusts package-index filenames and download URLs. A hostile index can supply traversal filenames that write outside the index directory, potentially reaching executable files. A file-scheme download URL can copy local file contents into the mirrored index.",
+  "status": "published",
+  "published": "2026-12-08",
+  "updated": "2026-12-08",
+  "cve": [
+    "CVE-2026-77284"
+  ],
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "Exploitation requires control of, or tampering with, the mirrored package index; default pypi.org mirroring over HTTPS is not exposed to arbitrary third parties. This non-default exposure meets the medium rubric, despite the potential for arbitrary file writes, local-file disclosure and subsequent code execution."
+  },
+  "affected": [
+    {
+      "product": "morgan",
+      "ecosystem": "PyPI",
+      "fixed": "0.15.0",
+      "note": "Affected: <=0.14.4."
+    }
+  ],
+  "exposure": "Requires control of, or tampering with, the mirrored package index. The maintainer states default PyPI mirroring over HTTPS is not exposed to arbitrary third parties because PyPI validates filenames and TLS prevents tampering.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "PyPI",
+        "name": "morgan",
+        "ranges": [
+          {
+            "fixed": "0.15.0"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Upgrade Morgan",
+      "details": "Upgrade to 0.15.0 or later. Until then, mirror only trusted indexes over HTTPS and inspect for unexpected files outside package subdirectories.",
+      "risk": "Low. Validate ordinary mirror operations after upgrading."
+    }
+  ],
+  "verification": [
+    "Confirm the active package version is at least 0.15.0 and test a trusted package mirror."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-c57w-9q2x-54pc",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-08",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/python-morgan/morgan/security/advisories/GHSA-c57w-9q2x-54pc",
+      "publisher": "Morgan maintainers",
+      "tier": 1,
+      "retrieved": "2026-12-08",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-c57w-9q2x-54pc",
+      "kind": "feed",
+      "seen": "2026-12-08"
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-08",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-08",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    },
+    {
+      "date": "2026-12-08",
+      "change": "Corrected feed severity to medium with 30-day urgency because exploitation requires an attacker-controlled or tampered package index and default PyPI mirroring over HTTPS is not exposed. Retained the vendor High rating."
+    }
+  ],
+  "ghsa": [
+    "GHSA-c57w-9q2x-54pc"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ]
+}

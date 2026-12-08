@@ -5,7 +5,7 @@
   "summary": "Multiple archive-processing flaws cause permanent extraction hangs, entry loss, uncaught exceptions or resource exhaustion. Deep link targets and long paths amplify memory use; decompression and zero-size entry buffering can grow without effective backpressure. The decompression-ratio guard also checks after allocation, and bytes after the archive EOF marker can accumulate without draining.",
   "status": "published",
   "published": "2026-12-03",
-  "updated": "2026-12-05",
+  "updated": "2026-12-08",
   "severity": {
     "level": "medium",
     "urgency": "30d",
@@ -19,7 +19,7 @@
       "note": "Path-reservation resource exhaustion: <8.0.2. Non-finite PAX size: >=7.0.0,<7.5.24, fixed 7.5.24. Sync-stream hang, async reservation deadlock and zstd crash: >=7.5.22,<8.0.0. NUL names, decompression buffering and deep-linkpath OOM: <8.0.0. Allocation before ratio checks and post-EOF buffering: <8.0.0, fixed 8.0.0."
     }
   ],
-  "exposure": "API conditions vary. The sync hang excludes file-based sync extraction. The zstd crash requires an async file API on Node without native zstd; NUL names affect async extraction. The ratio-check issue can exhaust memory while listing or extracting untrusted archives at default settings.",
+  "exposure": "API conditions vary. The sync hang excludes file-based sync extraction. The zstd crash requires an async file API on Node without native zstd; NUL names affect async extraction. The ratio-check issue can exhaust memory while listing or extracting untrusted archives at default settings. The deep-linkpath path-reservation flaws affect default asynchronous extraction on POSIX, not Windows or synchronous extraction.",
   "detectors": [
     {
       "type": "package-version",
@@ -50,7 +50,7 @@
       "url": "https://github.com/advisories/GHSA-25mm-r35j-6hgm",
       "publisher": "GitHub Reviewed Advisory Database",
       "tier": 1,
-      "retrieved": "2026-12-05",
+      "retrieved": "2026-12-08",
       "supports": [
         "title",
         "summary",
@@ -69,7 +69,7 @@
       "url": "https://github.com/advisories/GHSA-98v3-7xjr-fg83",
       "publisher": "GitHub Reviewed Advisory Database",
       "tier": 1,
-      "retrieved": "2026-12-05",
+      "retrieved": "2026-12-08",
       "supports": [
         "title",
         "summary",
@@ -88,7 +88,7 @@
       "url": "https://github.com/advisories/GHSA-ph3c-p786-j4rp",
       "publisher": "GitHub Reviewed Advisory Database",
       "tier": 1,
-      "retrieved": "2026-12-05",
+      "retrieved": "2026-12-08",
       "supports": [
         "title",
         "summary",
@@ -107,7 +107,7 @@
       "url": "https://github.com/advisories/GHSA-72fp-85cc-g945",
       "publisher": "GitHub Reviewed Advisory Database",
       "tier": 1,
-      "retrieved": "2026-12-05",
+      "retrieved": "2026-12-08",
       "supports": [
         "title",
         "summary",
@@ -126,7 +126,7 @@
       "url": "https://github.com/advisories/GHSA-7c32-79xj-j3jp",
       "publisher": "GitHub Reviewed Advisory Database",
       "tier": 1,
-      "retrieved": "2026-12-05",
+      "retrieved": "2026-12-08",
       "supports": [
         "title",
         "summary",
@@ -145,7 +145,7 @@
       "url": "https://github.com/advisories/GHSA-wpwg-r92p-fjjh",
       "publisher": "GitHub Reviewed Advisory Database",
       "tier": 1,
-      "retrieved": "2026-12-05",
+      "retrieved": "2026-12-08",
       "supports": [
         "title",
         "summary",
@@ -164,7 +164,7 @@
       "url": "https://github.com/advisories/GHSA-9hmx-4f52-v64x",
       "publisher": "GitHub Reviewed Advisory Database",
       "tier": 1,
-      "retrieved": "2026-12-05",
+      "retrieved": "2026-12-08",
       "supports": [
         "title",
         "summary",
@@ -183,7 +183,7 @@
       "url": "https://github.com/advisories/GHSA-xm6h-2993-3ch9",
       "publisher": "GitHub Reviewed Advisory Database",
       "tier": 1,
-      "retrieved": "2026-12-05",
+      "retrieved": "2026-12-08",
       "supports": [
         "title",
         "summary",
@@ -202,7 +202,7 @@
       "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
       "publisher": "node-tar maintainers",
       "tier": 1,
-      "retrieved": "2026-12-05",
+      "retrieved": "2026-12-08",
       "supports": [
         "remediation"
       ]
@@ -211,7 +211,7 @@
       "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.2",
       "publisher": "node-tar maintainers",
       "tier": 1,
-      "retrieved": "2026-12-05",
+      "retrieved": "2026-12-08",
       "supports": [
         "affected",
         "remediation"
@@ -221,7 +221,7 @@
       "url": "https://github.com/advisories/GHSA-9239-v992-p74f",
       "publisher": "GitHub Reviewed Advisory Database",
       "tier": 1,
-      "retrieved": "2026-12-05",
+      "retrieved": "2026-12-08",
       "supports": [
         "title",
         "summary",
@@ -240,7 +240,7 @@
       "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-9239-v992-p74f",
       "publisher": "node-tar maintainers",
       "tier": 1,
-      "retrieved": "2026-12-05",
+      "retrieved": "2026-12-08",
       "supports": [
         "title",
         "summary",
@@ -254,12 +254,50 @@
         "remediation",
         "verification"
       ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-343g-5v7x-x325",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-08",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-5qxq-cgm8-6j7r",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-08",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
     }
   ],
   "review": {
     "author_model": "gpt-6.1-sol",
     "reviewer_model": "claude-opus-5-5",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-08",
     "verdict": "approve",
     "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
   },
@@ -275,6 +313,10 @@
     {
       "date": "2026-12-05",
       "change": "Consolidated the identical GitHub High ratings into one entry covering all nine listed CVEs, while preserving the maintainers' differing Moderate rating for CVE-2026-140229."
+    },
+    {
+      "date": "2026-12-08",
+      "change": "Added two reviewed advisory identifiers for the already documented deep-linkpath path-reservation denial of service. Both list a fix in 8.0.0; the group-wide 8.0.2 target remains unchanged. Clarified POSIX asynchronous extraction exposure."
     }
   ],
   "cve": [
@@ -286,7 +328,9 @@
     "CVE-2026-140234",
     "CVE-2026-140231",
     "CVE-2026-140230",
-    "CVE-2026-140229"
+    "CVE-2026-140229",
+    "CVE-2026-140118",
+    "CVE-2026-140119"
   ],
   "ghsa": [
     "GHSA-25mm-r35j-6hgm",
@@ -297,13 +341,15 @@
     "GHSA-wpwg-r92p-fjjh",
     "GHSA-9hmx-4f52-v64x",
     "GHSA-xm6h-2993-3ch9",
-    "GHSA-9239-v992-p74f"
+    "GHSA-9239-v992-p74f",
+    "GHSA-343g-5v7x-x325",
+    "GHSA-5qxq-cgm8-6j7r"
   ],
   "vendor_severity": [
     {
       "source": "GitHub Reviewed Advisory Database",
       "value": "High",
-      "applies_to": "All nine listed CVEs"
+      "applies_to": "All eleven listed CVEs"
     },
     {
       "source": "node-tar maintainers",
@@ -356,6 +402,16 @@
       "url": "https://github.com/advisories/GHSA-9239-v992-p74f",
       "kind": "feed",
       "seen": "2026-12-05"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-343g-5v7x-x325",
+      "kind": "feed",
+      "seen": "2026-12-08"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-5qxq-cgm8-6j7r",
+      "kind": "feed",
+      "seen": "2026-12-08"
     }
   ]
 }
