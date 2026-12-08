@@ -2,7 +2,7 @@
   "schema": "msa-feed/1",
   "publisher": "MOLT Security Advisories",
   "homepage": "https://github.com/AlgortimoTD/molt-security-advisories",
-  "updated": "2026-12-05",
+  "updated": "2026-12-08",
   "advisories": [
     {
       "schema": "msa/1",
@@ -17855,7 +17855,7 @@
       "summary": "Multiple archive-processing flaws cause permanent extraction hangs, entry loss, uncaught exceptions or resource exhaustion. Deep link targets and long paths amplify memory use; decompression and zero-size entry buffering can grow without effective backpressure. The decompression-ratio guard also checks after allocation, and bytes after the archive EOF marker can accumulate without draining.",
       "status": "published",
       "published": "2026-12-03",
-      "updated": "2026-12-05",
+      "updated": "2026-12-08",
       "severity": {
         "level": "medium",
         "urgency": "30d",
@@ -17869,7 +17869,7 @@
           "note": "Path-reservation resource exhaustion: <8.0.2. Non-finite PAX size: >=7.0.0,<7.5.24, fixed 7.5.24. Sync-stream hang, async reservation deadlock and zstd crash: >=7.5.22,<8.0.0. NUL names, decompression buffering and deep-linkpath OOM: <8.0.0. Allocation before ratio checks and post-EOF buffering: <8.0.0, fixed 8.0.0."
         }
       ],
-      "exposure": "API conditions vary. The sync hang excludes file-based sync extraction. The zstd crash requires an async file API on Node without native zstd; NUL names affect async extraction. The ratio-check issue can exhaust memory while listing or extracting untrusted archives at default settings.",
+      "exposure": "API conditions vary. The sync hang excludes file-based sync extraction. The zstd crash requires an async file API on Node without native zstd; NUL names affect async extraction. The ratio-check issue can exhaust memory while listing or extracting untrusted archives at default settings. The deep-linkpath path-reservation flaws affect default asynchronous extraction on POSIX, not Windows or synchronous extraction.",
       "detectors": [
         {
           "type": "package-version",
@@ -17900,7 +17900,7 @@
           "url": "https://github.com/advisories/GHSA-25mm-r35j-6hgm",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-05",
+          "retrieved": "2026-12-08",
           "supports": [
             "title",
             "summary",
@@ -17919,7 +17919,7 @@
           "url": "https://github.com/advisories/GHSA-98v3-7xjr-fg83",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-05",
+          "retrieved": "2026-12-08",
           "supports": [
             "title",
             "summary",
@@ -17938,7 +17938,7 @@
           "url": "https://github.com/advisories/GHSA-ph3c-p786-j4rp",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-05",
+          "retrieved": "2026-12-08",
           "supports": [
             "title",
             "summary",
@@ -17957,7 +17957,7 @@
           "url": "https://github.com/advisories/GHSA-72fp-85cc-g945",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-05",
+          "retrieved": "2026-12-08",
           "supports": [
             "title",
             "summary",
@@ -17976,7 +17976,7 @@
           "url": "https://github.com/advisories/GHSA-7c32-79xj-j3jp",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-05",
+          "retrieved": "2026-12-08",
           "supports": [
             "title",
             "summary",
@@ -17995,7 +17995,7 @@
           "url": "https://github.com/advisories/GHSA-wpwg-r92p-fjjh",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-05",
+          "retrieved": "2026-12-08",
           "supports": [
             "title",
             "summary",
@@ -18014,7 +18014,7 @@
           "url": "https://github.com/advisories/GHSA-9hmx-4f52-v64x",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-05",
+          "retrieved": "2026-12-08",
           "supports": [
             "title",
             "summary",
@@ -18033,7 +18033,7 @@
           "url": "https://github.com/advisories/GHSA-xm6h-2993-3ch9",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-05",
+          "retrieved": "2026-12-08",
           "supports": [
             "title",
             "summary",
@@ -18052,7 +18052,7 @@
           "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
           "publisher": "node-tar maintainers",
           "tier": 1,
-          "retrieved": "2026-12-05",
+          "retrieved": "2026-12-08",
           "supports": [
             "remediation"
           ]
@@ -18061,7 +18061,7 @@
           "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.2",
           "publisher": "node-tar maintainers",
           "tier": 1,
-          "retrieved": "2026-12-05",
+          "retrieved": "2026-12-08",
           "supports": [
             "affected",
             "remediation"
@@ -18071,7 +18071,7 @@
           "url": "https://github.com/advisories/GHSA-9239-v992-p74f",
           "publisher": "GitHub Reviewed Advisory Database",
           "tier": 1,
-          "retrieved": "2026-12-05",
+          "retrieved": "2026-12-08",
           "supports": [
             "title",
             "summary",
@@ -18090,7 +18090,7 @@
           "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-9239-v992-p74f",
           "publisher": "node-tar maintainers",
           "tier": 1,
-          "retrieved": "2026-12-05",
+          "retrieved": "2026-12-08",
           "supports": [
             "title",
             "summary",
@@ -18104,12 +18104,50 @@
             "remediation",
             "verification"
           ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-343g-5v7x-x325",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-08",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-5qxq-cgm8-6j7r",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-08",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
         }
       ],
       "review": {
         "author_model": "gpt-6.1-sol",
         "reviewer_model": "claude-opus-5-5",
-        "reviewed": "2026-12-05",
+        "reviewed": "2026-12-08",
         "verdict": "approve",
         "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
       },
@@ -18125,6 +18163,10 @@
         {
           "date": "2026-12-05",
           "change": "Consolidated the identical GitHub High ratings into one entry covering all nine listed CVEs, while preserving the maintainers' differing Moderate rating for CVE-2026-140229."
+        },
+        {
+          "date": "2026-12-08",
+          "change": "Added two reviewed advisory identifiers for the already documented deep-linkpath path-reservation denial of service. Both list a fix in 8.0.0; the group-wide 8.0.2 target remains unchanged. Clarified POSIX asynchronous extraction exposure."
         }
       ],
       "cve": [
@@ -18136,7 +18178,9 @@
         "CVE-2026-140234",
         "CVE-2026-140231",
         "CVE-2026-140230",
-        "CVE-2026-140229"
+        "CVE-2026-140229",
+        "CVE-2026-140118",
+        "CVE-2026-140119"
       ],
       "ghsa": [
         "GHSA-25mm-r35j-6hgm",
@@ -18147,13 +18191,15 @@
         "GHSA-wpwg-r92p-fjjh",
         "GHSA-9hmx-4f52-v64x",
         "GHSA-xm6h-2993-3ch9",
-        "GHSA-9239-v992-p74f"
+        "GHSA-9239-v992-p74f",
+        "GHSA-343g-5v7x-x325",
+        "GHSA-5qxq-cgm8-6j7r"
       ],
       "vendor_severity": [
         {
           "source": "GitHub Reviewed Advisory Database",
           "value": "High",
-          "applies_to": "All nine listed CVEs"
+          "applies_to": "All eleven listed CVEs"
         },
         {
           "source": "node-tar maintainers",
@@ -18206,6 +18252,16 @@
           "url": "https://github.com/advisories/GHSA-9239-v992-p74f",
           "kind": "feed",
           "seen": "2026-12-05"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-343g-5v7x-x325",
+          "kind": "feed",
+          "seen": "2026-12-08"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-5qxq-cgm8-6j7r",
+          "kind": "feed",
+          "seen": "2026-12-08"
         }
       ]
     },
@@ -20630,6 +20686,744 @@
         {
           "date": "2026-12-05",
           "change": "Initial record from the directly inspected vendor advisory and reviewed database entry."
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0194",
+      "title": "Ubuntu OpenSSH fixes command injection, forwarding bypasses and server denial of service",
+      "summary": "Ubuntu issued backports for six OpenSSH flaws: helper supplemental-group handling, Terrapin negotiation truncation, DisableForwarding bypass, ProxyCommand username injection, missing multiplexing confirmation and a GSSAPI error-handling crash. The affected releases differ by flaw.",
+      "status": "published",
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "cve": [
+        "CVE-2021-41617",
+        "CVE-2023-48795",
+        "CVE-2025-32728",
+        "CVE-2025-61984",
+        "CVE-2026-35388",
+        "CVE-2026-60000"
+      ],
+      "severity": {
+        "level": "high",
+        "urgency": "72h",
+        "rationale": "Code execution requires untrusted usernames and ProxyCommand, a condition developer SSH proxy workflows can meet. Other flaws depend on helper, forwarding, multiplexing or GSSAPI settings; this is not unconditional remote code execution."
+      },
+      "affected": [
+        {
+          "product": "Ubuntu openssh",
+          "fixed": "1:8.2p1-4ubuntu0.13+esm4",
+          "note": "Ubuntu 20.04 LTS openssh-client: CVE-2026-35388."
+        },
+        {
+          "product": "Ubuntu openssh",
+          "fixed": "1:7.6p1-4ubuntu0.7+esm7",
+          "note": "Ubuntu 18.04 LTS client/server: all listed flaws except CVE-2023-48795."
+        },
+        {
+          "product": "Ubuntu openssh",
+          "fixed": "1:7.2p2-4ubuntu2.10+esm11",
+          "note": "Ubuntu 16.04 LTS client/server: CVE-2025-61984 and CVE-2026-60000."
+        },
+        {
+          "product": "Ubuntu openssh",
+          "fixed": "1:6.6p1-2ubuntu2.13+esm5",
+          "note": "Ubuntu 14.04 LTS client/server: CVE-2021-41617, CVE-2023-48795 and CVE-2026-60000."
+        }
+      ],
+      "exposure": "Exposure depends on release and configuration. Username injection requires ProxyCommand; the server crash requires GSSAPI authentication. Terrapin requires interception of SSH traffic. Helper and forwarding flaws require the corresponding SSH features.",
+      "detectors": [
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "On Ubuntu 14.04, 16.04, 18.04 or 20.04 LTS, compare installed openssh-client/server packages with the release-specific USN fixed revisions using distribution version comparison."
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Install the Ubuntu security update",
+          "details": "Install the listed release-specific packages through the supported Ubuntu update channel. These fixes require Ubuntu Pro; 14.04 and 16.04 also require its Legacy Support add-on.",
+          "risk": "Medium. Validate SSH access and forwarding policies before closing an existing administrative session."
+        }
+      ],
+      "verification": [
+        "Confirm installed package revisions meet the USN target for the release; test a trusted SSH connection and required proxy/forwarding behavior."
+      ],
+      "sources": [
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9649-1",
+          "publisher": "Canonical",
+          "tier": 1,
+          "retrieved": "2026-12-08",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9649-1",
+          "kind": "feed",
+          "seen": "2026-12-08"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-08",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-08",
+          "change": "Initial record from directly inspected primary sources; independent review pending."
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0195",
+      "title": "OpenBao internal request dispatch can issue unintended tokens",
+      "summary": "Non-HTTP requests, including inline authentication and workflows, did not validate operation types. Internal operations handled as login requests could issue tokens and resolve identity entities, potentially attaching policies. Existing community-maintained plugins limited token scope because they did not resolve policies for internal operations.",
+      "status": "published",
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "cve": [
+        "CVE-2026-104088"
+      ],
+      "severity": {
+        "level": "high",
+        "urgency": "72h",
+        "rationale": "Unintended authentication tokens can undermine access to developer and CI secrets. Impact depends on internal request handling and identity policy resolution; the documented conditions do not establish unconditional code execution."
+      },
+      "affected": [
+        {
+          "product": "OpenBao",
+          "fixed": "2.6.2",
+          "note": "Maintainer advisory: versions before 2.6.2. Reviewed database separately lists the legacy Go module through 1.1.5 with no patched legacy version."
+        }
+      ],
+      "exposure": "Relevant to OpenBao deployments that process non-HTTP requests through inline authentication or workflows. Effective token privileges depend on identity policy resolution and the plugins involved.",
+      "detectors": [
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "Check the deployed OpenBao version and internal authentication/workflow use; versions before 2.6.2 need the vendor fix."
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Upgrade OpenBao",
+          "details": "Upgrade to OpenBao 2.6.2 or later.",
+          "risk": "Medium. Validate authentication plugins and policy behavior during the upgrade."
+        }
+      ],
+      "verification": [
+        "Confirm the deployed version is at least 2.6.2 and test intended authentication and workflow policy behavior."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-rh46-vc3j-w2w3",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-08",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/openbao/openbao/security/advisories/GHSA-rh46-vc3j-w2w3",
+          "publisher": "OpenBao maintainers",
+          "tier": 1,
+          "retrieved": "2026-12-08",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-rh46-vc3j-w2w3",
+          "kind": "feed",
+          "seen": "2026-12-08"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-08",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-08",
+          "change": "Initial record from directly inspected primary sources; independent review pending."
+        }
+      ],
+      "ghsa": [
+        "GHSA-rh46-vc3j-w2w3"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "Critical"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0196",
+      "title": "EverOS document upload filenames can write outside the document directory",
+      "summary": "Knowledge document create and replace routes use unvalidated upload filenames. Parent-directory traversal or absolute filenames can write wherever the server process has permission. The fix shipped in 1.1.4, regressed in 1.2.0 and was restored in 1.2.1.",
+      "status": "published",
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "cve": [
+        "CVE-2026-115875"
+      ],
+      "severity": {
+        "level": "high",
+        "urgency": "72h",
+        "rationale": "Untrusted documents can overwrite files outside their intended storage boundary. In agent environments, writable trusted input or executable configuration creates a conditional code-execution path; filesystem permissions constrain the impact."
+      },
+      "affected": [
+        {
+          "product": "everos",
+          "ecosystem": "PyPI",
+          "fixed": "1.1.4",
+          "note": "Affected: <1.1.4."
+        },
+        {
+          "product": "everos",
+          "ecosystem": "PyPI",
+          "introduced": "1.2.0rc1",
+          "fixed": "1.2.1",
+          "note": "Affected: >=1.2.0rc1,<1.2.1. Version 1.1.4 is not affected."
+        }
+      ],
+      "exposure": "The knowledge document upload or replacement API must ingest attacker-controlled filenames. Affected routes are under /api/v1, with /api/v2 additionally available from 1.2.0.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "PyPI",
+            "name": "everos",
+            "ranges": [
+              {
+                "fixed": "1.1.4"
+              },
+              {
+                "introduced": "1.2.0rc1",
+                "fixed": "1.2.1"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Upgrade EverOS",
+          "details": "Upgrade to 1.2.1 or later. Until then, reduce upload filenames to safe basenames and restrict the server writable set.",
+          "risk": "Medium. Check document ingestion and retrieval compatibility."
+        }
+      ],
+      "verification": [
+        "Confirm the installed version is outside both affected ranges and test normal document upload and retrieval."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-grm3-hcqf-hm28",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-08",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/EverMind-AI/EverOS/security/advisories/GHSA-grm3-hcqf-hm28",
+          "publisher": "EverOS maintainers",
+          "tier": 1,
+          "retrieved": "2026-12-08",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-grm3-hcqf-hm28",
+          "kind": "feed",
+          "seen": "2026-12-08"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-08",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-08",
+          "change": "Initial record from directly inspected primary sources; independent review pending."
+        }
+      ],
+      "ghsa": [
+        "GHSA-grm3-hcqf-hm28"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0197",
+      "title": "unzipper extraction can write into sibling directories sharing the destination prefix",
+      "summary": "ZIP extraction uses a string-prefix containment check without enforcing directory boundaries. Crafted entries can escape into sibling directories whose names share the destination prefix, overwriting files or build artifacts. Code execution depends on a written file later being executed or served.",
+      "status": "published",
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "cve": [
+        "CVE-2026-59972"
+      ],
+      "severity": {
+        "level": "high",
+        "urgency": "72h",
+        "rationale": "Untrusted archives are common developer and CI inputs. Writes into adjacent executable or configuration files can enable code execution, subject to matching paths and filesystem permissions."
+      },
+      "affected": [
+        {
+          "product": "unzipper",
+          "ecosystem": "npm",
+          "fixed": "0.12.4",
+          "note": "Reviewed database: <=0.12.3 affected, 0.12.4 patched. The maintainer advisory still lists no patched version; its title also mentions 0.12.4, conflicting with its affected-version field."
+        }
+      ],
+      "exposure": "Applications extracting untrusted ZIP archives with unzipper are exposed when writable sibling paths share the extraction directory prefix.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "npm",
+            "name": "unzipper",
+            "ranges": [
+              {
+                "fixed": "0.12.4"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Upgrade and verify extraction containment",
+          "details": "Use 0.12.4 or later, the reviewed database patch target. Confirm the deployed build rejects sibling-prefix escapes; until verified, isolate untrusted extraction from writable application files.",
+          "risk": "Medium. The conflicting maintainer text warrants a containment regression check before resuming untrusted extraction."
+        }
+      ],
+      "verification": [
+        "Confirm the loaded package version and, in a disposable test directory, verify a harmless sibling-prefix entry writes nothing outside the extraction root."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-2756-j7rr-9464",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-08",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/ZJONSSON/node-unzipper/security/advisories/GHSA-2756-j7rr-9464",
+          "publisher": "unzipper maintainers",
+          "tier": 1,
+          "retrieved": "2026-12-08",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/ZJONSSON/node-unzipper/commit/dd164d8",
+          "publisher": "unzipper maintainers",
+          "tier": 1,
+          "retrieved": "2026-12-08",
+          "supports": [
+            "summary",
+            "exposure",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-2756-j7rr-9464",
+          "kind": "feed",
+          "seen": "2026-12-08"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-08",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-08",
+          "change": "Initial record from directly inspected primary sources; independent review pending."
+        }
+      ],
+      "ghsa": [
+        "GHSA-2756-j7rr-9464"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0198",
+      "title": "Nextcloud MCP Server management API accepts invalid passwords for scope changes",
+      "summary": "Management routes compare the Basic-auth username with the requested user identifier but omit password validation. An attacker knowing a username can change that user's stored MCP scopes, remove access, or read scope metadata without valid credentials.",
+      "status": "published",
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "cve": [
+        "CVE-2026-62970"
+      ],
+      "severity": {
+        "level": "high",
+        "urgency": "72h",
+        "rationale": "An unauthenticated caller can modify another user's agent authorization scopes when the management API is reachable. This compromises authorization integrity; the sources do not establish code execution or full account takeover."
+      },
+      "affected": [
+        {
+          "product": "nextcloud-mcp-server",
+          "ecosystem": "PyPI",
+          "fixed": "0.126.4",
+          "note": "Affected: <=0.126.3. Reviewed database lists 0.126.4 as fixed, corroborated by tagged authentication code; the maintainer advisory still lists no patch."
+        }
+      ],
+      "exposure": "The attacker must reach the user-management API and know a provisioned username. Scope and access routes are on the main HTTP application; restricting management access reduces reach.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "PyPI",
+            "name": "nextcloud-mcp-server",
+            "ranges": [
+              {
+                "fixed": "0.126.4"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Upgrade Nextcloud MCP Server",
+          "details": "Upgrade to 0.126.4 or later and verify credential validation on management routes.",
+          "risk": "Medium. Confirm legitimate management requests still authenticate against Nextcloud."
+        }
+      ],
+      "verification": [
+        "Confirm the deployed package version; in an isolated test, an invalid password must not read access metadata or change stored scopes."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-x88r-fhx7-52h6",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-08",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/cbcoutinho/nextcloud-mcp-server/security/advisories/GHSA-x88r-fhx7-52h6",
+          "publisher": "Nextcloud MCP Server maintainers",
+          "tier": 1,
+          "retrieved": "2026-12-08",
+          "supports": [
+            "summary",
+            "affected",
+            "vendor_severity",
+            "exposure"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/cbcoutinho/nextcloud-mcp-server/v0.126.4/nextcloud_mcp_server/api/access.py",
+          "publisher": "Nextcloud MCP Server maintainers",
+          "tier": 1,
+          "retrieved": "2026-12-08",
+          "supports": [
+            "affected",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/cbcoutinho/nextcloud-mcp-server/v0.126.4/nextcloud_mcp_server/api/passwords.py",
+          "publisher": "Nextcloud MCP Server maintainers",
+          "tier": 1,
+          "retrieved": "2026-12-08",
+          "supports": [
+            "affected",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-x88r-fhx7-52h6",
+          "kind": "feed",
+          "seen": "2026-12-08"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-08",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-08",
+          "change": "Initial record from directly inspected primary sources; independent review pending."
+        }
+      ],
+      "ghsa": [
+        "GHSA-x88r-fhx7-52h6"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0199",
+      "title": "Morgan package mirroring can write outside the index or copy local files",
+      "summary": "Morgan mirror trusts package-index filenames and download URLs. A hostile index can supply traversal filenames that write outside the index directory, potentially reaching executable files. A file-scheme download URL can copy local file contents into the mirrored index.",
+      "status": "published",
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "cve": [
+        "CVE-2026-77284"
+      ],
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "Exploitation requires control of, or tampering with, the mirrored package index; default pypi.org mirroring over HTTPS is not exposed to arbitrary third parties. This non-default exposure meets the medium rubric, despite the potential for arbitrary file writes, local-file disclosure and subsequent code execution."
+      },
+      "affected": [
+        {
+          "product": "morgan",
+          "ecosystem": "PyPI",
+          "fixed": "0.15.0",
+          "note": "Affected: <=0.14.4."
+        }
+      ],
+      "exposure": "Requires control of, or tampering with, the mirrored package index. The maintainer states default PyPI mirroring over HTTPS is not exposed to arbitrary third parties because PyPI validates filenames and TLS prevents tampering.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "PyPI",
+            "name": "morgan",
+            "ranges": [
+              {
+                "fixed": "0.15.0"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Upgrade Morgan",
+          "details": "Upgrade to 0.15.0 or later. Until then, mirror only trusted indexes over HTTPS and inspect for unexpected files outside package subdirectories.",
+          "risk": "Low. Validate ordinary mirror operations after upgrading."
+        }
+      ],
+      "verification": [
+        "Confirm the active package version is at least 0.15.0 and test a trusted package mirror."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-c57w-9q2x-54pc",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-08",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/python-morgan/morgan/security/advisories/GHSA-c57w-9q2x-54pc",
+          "publisher": "Morgan maintainers",
+          "tier": 1,
+          "retrieved": "2026-12-08",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-c57w-9q2x-54pc",
+          "kind": "feed",
+          "seen": "2026-12-08"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-08",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-08",
+          "change": "Initial record from directly inspected primary sources; independent review pending."
+        },
+        {
+          "date": "2026-12-08",
+          "change": "Corrected feed severity to medium with 30-day urgency because exploitation requires an attacker-controlled or tampered package index and default PyPI mirroring over HTTPS is not exposed. Retained the vendor High rating."
+        }
+      ],
+      "ghsa": [
+        "GHSA-c57w-9q2x-54pc"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
         }
       ]
     }
