@@ -1,0 +1,98 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0203",
+  "title": "FrontMCP package manifests can overwrite files outside the installation directory",
+  "summary": "The install command uses unvalidated manifest name and bundle fields to select copy paths. A crafted package can overwrite files outside its installation directory, including shell startup or agent configuration files, leading to execution as the installing user.",
+  "status": "published",
+  "published": "2026-12-09",
+  "updated": "2026-12-09",
+  "severity": {
+    "level": "high",
+    "urgency": "72h",
+    "rationale": "Installing an attacker-controlled package is a commonly met precondition in developer and coding-agent workflows. The write occurs before setup prompts and can establish later code execution, so action is required within 72 hours."
+  },
+  "affected": [
+    {
+      "product": "frontmcp",
+      "ecosystem": "npm",
+      "fixed": "1.5.7",
+      "note": "Affected: <=1.5.6."
+    }
+  ],
+  "exposure": "The user or agent must run frontmcp install against an attacker-controlled npm package, GitHub repository or local directory. A prebuilt manifest can trigger the write without a build or native-addon install.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "frontmcp",
+        "ranges": [
+          {
+            "fixed": "1.5.7"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Update or contain the affected component",
+      "details": "Upgrade frontmcp to 1.5.7 or later, the patched release listed in the GitHub Reviewed Advisory Database.",
+      "risk": "Low. Validate legitimate package installation and manifest handling after upgrading."
+    }
+  ],
+  "verification": [
+    "Confirm the active frontmcp package is at least 1.5.7 and verify a trusted package installs inside its expected directory."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-h8wf-g76c-wjwg",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-09",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-09",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-09",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    },
+    {
+      "date": "2026-12-09",
+      "change": "Corrected remediation attribution to the cited reviewed advisory; no separate maintainer source is claimed."
+    }
+  ],
+  "cve": [
+    "CVE-2026-67534"
+  ],
+  "ghsa": [
+    "GHSA-h8wf-g76c-wjwg"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ]
+}

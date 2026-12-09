@@ -1,0 +1,101 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0200",
+  "title": "Mobile MCP SSE mode exposes attached-device tools without authentication",
+  "summary": "The opt-in SSE server binds to all network interfaces without authentication. A peer on the same network can use MCP tools to capture device screenshots, install apps, type text and open URLs. Default stdio transport is unaffected.",
+  "status": "published",
+  "published": "2026-12-09",
+  "updated": "2026-12-09",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "Exposure requires the non-default SSE transport and network access to its listener. Unauthorized control and disclosure on attached devices are serious, but this configuration-dependent reach meets the medium rubric."
+  },
+  "affected": [
+    {
+      "product": "@mobilenext/mobile-mcp",
+      "ecosystem": "npm",
+      "fixed": "0.0.51",
+      "note": "Affected: <0.0.51 when started in SSE mode with --port."
+    }
+  ],
+  "exposure": "A vulnerable server must be started with --port and reachable by an attacker on the network. Stdio-only use is not affected.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "@mobilenext/mobile-mcp",
+        "ranges": [
+          {
+            "fixed": "0.0.51"
+          }
+        ]
+      }
+    },
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Check whether Mobile MCP was started with --port and whether its listener is reachable from other systems."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Update or contain the affected component",
+      "details": "Upgrade to 0.0.51 or later. That release replaces --port with --listen [host:]port, defaults to localhost and adds optional Bearer authentication through MOBILEMCP_AUTH. Review binding and authentication when migrating.",
+      "risk": "Medium. Transport flags change; update client configuration and verify legitimate device access."
+    }
+  ],
+  "verification": [
+    "Confirm the active package is at least 0.0.51, inspect its listener binding and verify remote requests require the intended authentication."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-7fcv-4hr6-54fw",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-09",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-09",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-09",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    }
+  ],
+  "cve": [
+    "CVE-2026-108391"
+  ],
+  "ghsa": [
+    "GHSA-7fcv-4hr6-54fw"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0204",
+  "title": "MongoDB Node.js timeout handling can deliver another operation's database reply",
+  "summary": "When an experimental timeoutMS write times out after being sent, the connection can return to the pool with an unread reply. A later operation can receive that reply without an error, exposing data across application users. Applications that never set timeoutMS are unaffected.",
+  "status": "published",
+  "published": "2026-12-09",
+  "updated": "2026-12-09",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "The defect requires explicitly configured experimental timeoutMS and a write that nearly exhausts its budget. Cross-user disclosure is possible, but this non-default timing-dependent configuration meets the medium rubric."
+  },
+  "affected": [
+    {
+      "product": "mongodb",
+      "ecosystem": "npm",
+      "introduced": "6.11.0",
+      "fixed": "6.22.0"
+    },
+    {
+      "product": "mongodb",
+      "ecosystem": "npm",
+      "introduced": "7.0.0",
+      "fixed": "7.8.0"
+    }
+  ],
+  "exposure": "Check timeoutMS in client options, connection strings, Db and Collection options. A slow database link and a near-budget write can leave pooled replies out of sequence.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "mongodb",
+        "ranges": [
+          {
+            "introduced": "6.11.0",
+            "fixed": "6.22.0"
+          },
+          {
+            "introduced": "7.0.0",
+            "fixed": "7.8.0"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Update or contain the affected component",
+      "details": "Upgrade the 6.x driver to 6.22.0 or the 7.x driver to 7.8.0 or later. Those fixes deprecate and ignore timeoutMS. As a workaround remove timeoutMS from every configuration location.",
+      "risk": "Medium. timeoutMS no longer enforces operation deadlines in the fixed versions; review application timeout behavior."
+    }
+  ],
+  "verification": [
+    "Check the installed driver version and every timeoutMS setting. Verify each operation receives its own reply under a controlled timeout test using synthetic data."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-77w5-j825-v4qm",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-09",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-09",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-09",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    }
+  ],
+  "cve": [
+    "CVE-2026-119179"
+  ],
+  "ghsa": [
+    "GHSA-77w5-j825-v4qm"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ]
+}

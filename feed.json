@@ -2,7 +2,7 @@
   "schema": "msa-feed/1",
   "publisher": "MOLT Security Advisories",
   "homepage": "https://github.com/AlgortimoTD/molt-security-advisories",
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "advisories": [
     {
       "schema": "msa/1",
@@ -21424,6 +21424,1269 @@
         {
           "source": "GitHub Reviewed Advisory Database",
           "value": "High"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0200",
+      "title": "Mobile MCP SSE mode exposes attached-device tools without authentication",
+      "summary": "The opt-in SSE server binds to all network interfaces without authentication. A peer on the same network can use MCP tools to capture device screenshots, install apps, type text and open URLs. Default stdio transport is unaffected.",
+      "status": "published",
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "Exposure requires the non-default SSE transport and network access to its listener. Unauthorized control and disclosure on attached devices are serious, but this configuration-dependent reach meets the medium rubric."
+      },
+      "affected": [
+        {
+          "product": "@mobilenext/mobile-mcp",
+          "ecosystem": "npm",
+          "fixed": "0.0.51",
+          "note": "Affected: <0.0.51 when started in SSE mode with --port."
+        }
+      ],
+      "exposure": "A vulnerable server must be started with --port and reachable by an attacker on the network. Stdio-only use is not affected.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "npm",
+            "name": "@mobilenext/mobile-mcp",
+            "ranges": [
+              {
+                "fixed": "0.0.51"
+              }
+            ]
+          }
+        },
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "Check whether Mobile MCP was started with --port and whether its listener is reachable from other systems."
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Update or contain the affected component",
+          "details": "Upgrade to 0.0.51 or later. That release replaces --port with --listen [host:]port, defaults to localhost and adds optional Bearer authentication through MOBILEMCP_AUTH. Review binding and authentication when migrating.",
+          "risk": "Medium. Transport flags change; update client configuration and verify legitimate device access."
+        }
+      ],
+      "verification": [
+        "Confirm the active package is at least 0.0.51, inspect its listener binding and verify remote requests require the intended authentication."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-7fcv-4hr6-54fw",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-09",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-09",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-09",
+          "change": "Initial record from directly inspected primary sources; independent review pending."
+        }
+      ],
+      "cve": [
+        "CVE-2026-108391"
+      ],
+      "ghsa": [
+        "GHSA-7fcv-4hr6-54fw"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0201",
+      "title": "Terragrunt CAS Git source refs can execute local commands during download",
+      "summary": "A module source ref is passed to git fetch without ending option parsing. An attacker-controlled ref can become an upload-pack option and execute a local command as the Terragrunt user before Terraform or OpenTofu evaluates the module.",
+      "status": "published",
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "severity": {
+        "level": "high",
+        "urgency": "72h",
+        "rationale": "Execution requires a malicious Git module source ref, a plausible input in agent and CI repository workflows. CAS is enabled by default and commands run during download with the developer or runner privileges, meeting the high rubric."
+      },
+      "affected": [
+        {
+          "product": "Terragrunt",
+          "fixed": "1.1.1",
+          "note": "Affected: <1.1.1 in the CAS Git source download path."
+        }
+      ],
+      "exposure": "An attacker must control a Git module source ref processed by Terragrunt with CAS enabled. Trusted source and ref configurations have minimal exposure.",
+      "detectors": [
+        {
+          "type": "executable-version",
+          "context": "any",
+          "params": {
+            "executable": "terragrunt",
+            "ranges": [
+              {
+                "fixed": "1.1.1"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Update or contain the affected component",
+          "details": "Upgrade to Terragrunt 1.1.1 or later. If upgrading is delayed, use only trusted Git source URLs and refs, or disable CAS with --no-cas to avoid the vulnerable path.",
+          "risk": "Medium. Disabling CAS removes its caching speedup; validate source downloads after upgrading."
+        }
+      ],
+      "verification": [
+        "Confirm terragrunt --version reports at least 1.1.1 and verify trusted module downloads still succeed."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-mgh6-c957-m897",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-09",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/gruntwork-io/terragrunt/security/advisories/GHSA-mgh6-c957-m897",
+          "publisher": "Gruntwork",
+          "tier": 1,
+          "retrieved": "2026-12-09",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-09",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-09",
+          "change": "Initial record from directly inspected primary sources; independent review pending."
+        }
+      ],
+      "cve": [
+        "CVE-2026-104193"
+      ],
+      "ghsa": [
+        "GHSA-mgh6-c957-m897"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        },
+        {
+          "source": "Gruntwork maintainer advisory",
+          "value": "Low"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0202",
+      "title": "Gogs pull-request branch names can redirect git diff output into server files",
+      "summary": "DiffBinary passes branch names to git diff without ending option parsing. An authenticated writer can push a crafted branch and create a pull request to write diff output to a path writable by Gogs. Diff-format output limits direct code execution.",
+      "status": "published",
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "The attacker needs authenticated repository write access and must trigger a comparison or pull request. The documented primitive overwrites files with constrained diff content and can disrupt the service; direct code execution is not established, so the medium rubric applies."
+      },
+      "affected": [
+        {
+          "product": "gogs.io/gogs",
+          "ecosystem": "Go",
+          "fixed": "0.14.4",
+          "note": "Affected: <=0.14.3."
+        }
+      ],
+      "exposure": "A user able to push branches and create pull requests can target files writable by the Gogs process. The written data starts with a git diff header.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "Go",
+            "name": "gogs.io/gogs",
+            "ranges": [
+              {
+                "fixed": "0.14.4"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Update or contain the affected component",
+          "details": "Upgrade Gogs to 0.14.4 or later, the patched release listed in the reviewed advisory.",
+          "risk": "Medium. Validate repository browsing and pull-request comparisons after the server upgrade."
+        }
+      ],
+      "verification": [
+        "Confirm the running Gogs version is at least 0.14.4 and verify ordinary pull-request comparisons."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-2grc-qr7q-6m36",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-09",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-09",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-09",
+          "change": "Initial record from directly inspected primary sources; independent review pending."
+        }
+      ],
+      "cve": [
+        "CVE-2026-82401"
+      ],
+      "ghsa": [
+        "GHSA-2grc-qr7q-6m36"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "Critical"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0203",
+      "title": "FrontMCP package manifests can overwrite files outside the installation directory",
+      "summary": "The install command uses unvalidated manifest name and bundle fields to select copy paths. A crafted package can overwrite files outside its installation directory, including shell startup or agent configuration files, leading to execution as the installing user.",
+      "status": "published",
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "severity": {
+        "level": "high",
+        "urgency": "72h",
+        "rationale": "Installing an attacker-controlled package is a commonly met precondition in developer and coding-agent workflows. The write occurs before setup prompts and can establish later code execution, so action is required within 72 hours."
+      },
+      "affected": [
+        {
+          "product": "frontmcp",
+          "ecosystem": "npm",
+          "fixed": "1.5.7",
+          "note": "Affected: <=1.5.6."
+        }
+      ],
+      "exposure": "The user or agent must run frontmcp install against an attacker-controlled npm package, GitHub repository or local directory. A prebuilt manifest can trigger the write without a build or native-addon install.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "npm",
+            "name": "frontmcp",
+            "ranges": [
+              {
+                "fixed": "1.5.7"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Update or contain the affected component",
+          "details": "Upgrade frontmcp to 1.5.7 or later, the patched release listed in the GitHub Reviewed Advisory Database.",
+          "risk": "Low. Validate legitimate package installation and manifest handling after upgrading."
+        }
+      ],
+      "verification": [
+        "Confirm the active frontmcp package is at least 1.5.7 and verify a trusted package installs inside its expected directory."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-h8wf-g76c-wjwg",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-09",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-09",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-09",
+          "change": "Initial record from directly inspected primary sources; independent review pending."
+        },
+        {
+          "date": "2026-12-09",
+          "change": "Corrected remediation attribution to the cited reviewed advisory; no separate maintainer source is claimed."
+        }
+      ],
+      "cve": [
+        "CVE-2026-67534"
+      ],
+      "ghsa": [
+        "GHSA-h8wf-g76c-wjwg"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0204",
+      "title": "MongoDB Node.js timeout handling can deliver another operation's database reply",
+      "summary": "When an experimental timeoutMS write times out after being sent, the connection can return to the pool with an unread reply. A later operation can receive that reply without an error, exposing data across application users. Applications that never set timeoutMS are unaffected.",
+      "status": "published",
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "The defect requires explicitly configured experimental timeoutMS and a write that nearly exhausts its budget. Cross-user disclosure is possible, but this non-default timing-dependent configuration meets the medium rubric."
+      },
+      "affected": [
+        {
+          "product": "mongodb",
+          "ecosystem": "npm",
+          "introduced": "6.11.0",
+          "fixed": "6.22.0"
+        },
+        {
+          "product": "mongodb",
+          "ecosystem": "npm",
+          "introduced": "7.0.0",
+          "fixed": "7.8.0"
+        }
+      ],
+      "exposure": "Check timeoutMS in client options, connection strings, Db and Collection options. A slow database link and a near-budget write can leave pooled replies out of sequence.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "npm",
+            "name": "mongodb",
+            "ranges": [
+              {
+                "introduced": "6.11.0",
+                "fixed": "6.22.0"
+              },
+              {
+                "introduced": "7.0.0",
+                "fixed": "7.8.0"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Update or contain the affected component",
+          "details": "Upgrade the 6.x driver to 6.22.0 or the 7.x driver to 7.8.0 or later. Those fixes deprecate and ignore timeoutMS. As a workaround remove timeoutMS from every configuration location.",
+          "risk": "Medium. timeoutMS no longer enforces operation deadlines in the fixed versions; review application timeout behavior."
+        }
+      ],
+      "verification": [
+        "Check the installed driver version and every timeoutMS setting. Verify each operation receives its own reply under a controlled timeout test using synthetic data."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-77w5-j825-v4qm",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-09",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-09",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-09",
+          "change": "Initial record from directly inspected primary sources; independent review pending."
+        }
+      ],
+      "cve": [
+        "CVE-2026-119179"
+      ],
+      "ghsa": [
+        "GHSA-77w5-j825-v4qm"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0205",
+      "title": "MongoDB Node.js SRV parsing can redirect database traffic to an attacker host",
+      "summary": "A crafted DNS SRV target can bypass the parent-domain guard and redirect MongoDB traffic to an attacker-controlled host. TLS validates the redirected hostname and does not prevent this attack. mongodb:// connections are unaffected.",
+      "status": "published",
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "Exploitation requires control of the DNS responses delivered to a mongodb+srv client, rather than ordinary application input. The possible traffic disclosure is serious, but the DNS-control precondition meets the medium rubric."
+      },
+      "affected": [
+        {
+          "product": "mongodb",
+          "ecosystem": "npm",
+          "introduced": "3.3.3",
+          "fixed": "7.8.0"
+        }
+      ],
+      "exposure": "Only mongodb+srv:// connections are exposed. The attacker must influence received DNS responses; the advisory states that connection-string or application input alone cannot trigger the issue.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "npm",
+            "name": "mongodb",
+            "ranges": [
+              {
+                "introduced": "3.3.3",
+                "fixed": "7.8.0"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Update or contain the affected component",
+          "details": "Upgrade the Node.js MongoDB driver to 7.8.0 or later. Alternatively use a mongodb:// connection string listing hosts explicitly to avoid SRV resolution.",
+          "risk": "Medium. A major-version upgrade can require application changes; explicit host lists need maintenance as topology changes."
+        }
+      ],
+      "verification": [
+        "Confirm the driver is at least 7.8.0 or that the connection uses mongodb:// with explicit hosts. Test ordinary database connectivity after the change."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-qmhq-mh7j-xr7c",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-09",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-09",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-09",
+          "change": "Initial record from directly inspected primary sources; independent review pending."
+        }
+      ],
+      "cve": [
+        "CVE-2026-126837"
+      ],
+      "ghsa": [
+        "GHSA-qmhq-mh7j-xr7c"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "Critical"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0206",
+      "title": "Node.js December fixes address TLS authorization bypasses, secret disclosure and denial of service",
+      "summary": "The December security release fixes HTTP/2 crashes and resource exhaustion, TLS identity and authorization bypasses, proxy-credential redaction gaps, a PEM parsing hang, Worker block-list loss and Permission Model file-access bypasses. Some issues are incomplete fixes for earlier advisories.",
+      "status": "published",
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "severity": {
+        "level": "high",
+        "urgency": "72h",
+        "rationale": "Proxy credentials can reach error logs and TLS defects can expose traffic or cross authorization boundaries under documented configurations. These runtimes underpin agent and developer services, so credential exposure sets 72-hour urgency; denial-of-service-only paths warrant medium urgency in isolation."
+      },
+      "affected": [
+        {
+          "product": "Node.js versions before 22.24.0",
+          "fixed": "22.24.0",
+          "note": "The bulletin states that end-of-life versions are affected when a security release occurs. On 22.x, CVE-2026-143936, CVE-2026-143946 and CVE-2026-143949 do not apply."
+        },
+        {
+          "product": "Node.js 23.x and 24.x",
+          "introduced": "23.0.0",
+          "fixed": "24.24.0",
+          "note": "End-of-life 23.x is included per the bulletin. On 24.x, CVE-2026-143946 does not apply."
+        },
+        {
+          "product": "Node.js 25.x and 26.x",
+          "introduced": "25.0.0",
+          "fixed": "26.15.0",
+          "note": "End-of-life 25.x is included per the bulletin."
+        }
+      ],
+      "exposure": "Conditions vary: HTTP/2 file responses or unconsumed streams; parsing untrusted PEM keys; proxy URLs with credentials; TLS renegotiation, IPv6 identity checks, session reuse or SNI-specific trust; application socket rejection; Worker server transfer; or code restricted by the Permission Model. CVE-2026-143936 and CVE-2026-143949 affect 24.x and 26.x, while CVE-2026-143946 affects only 26.x.",
+      "detectors": [
+        {
+          "type": "executable-version",
+          "context": "any",
+          "params": {
+            "executable": "node",
+            "ranges": [
+              {
+                "fixed": "22.24.0"
+              },
+              {
+                "introduced": "23.0.0",
+                "fixed": "24.24.0"
+              },
+              {
+                "introduced": "25.0.0",
+                "fixed": "26.15.0"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Update or contain the affected component",
+          "details": "Upgrade the active Node.js release line to 22.24.0, 24.24.0 or 26.15.0, or a later security release in that line. Replace end-of-life versions with a maintained release.",
+          "risk": "Medium. Validate TLS authentication, HTTP/2 behavior, proxy handling and Permission Model restrictions after upgrading."
+        }
+      ],
+      "verification": [
+        "Confirm the executable used by each application reports a fixed version. Restart services onto that runtime and run focused TLS, proxy and HTTP/2 regression checks."
+      ],
+      "sources": [
+        {
+          "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+          "publisher": "Node.js project",
+          "tier": 1,
+          "retrieved": "2026-12-09",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-09",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-09",
+          "change": "Initial record from directly inspected primary sources; independent review pending."
+        },
+        {
+          "date": "2026-12-09",
+          "change": "Expanded affected ranges and executable detection to cover end-of-life lines as required by the vendor bulletin, while preserving supported-line issue qualifications."
+        }
+      ],
+      "cve": [
+        "CVE-2026-143941",
+        "CVE-2026-143942",
+        "CVE-2026-143943",
+        "CVE-2026-143948",
+        "CVE-2026-143884",
+        "CVE-2026-143936",
+        "CVE-2026-144275",
+        "CVE-2026-143937",
+        "CVE-2026-143938",
+        "CVE-2026-143940",
+        "CVE-2026-143946",
+        "CVE-2026-144276",
+        "CVE-2026-144277",
+        "CVE-2026-143947",
+        "CVE-2026-143949",
+        "CVE-2026-144283",
+        "CVE-2026-123873"
+      ],
+      "vendor_severity": [
+        {
+          "source": "Node.js project",
+          "value": "High for CVE-2026-143941, CVE-2026-143942, CVE-2026-143943 and CVE-2026-143948; Medium for the other listed issues except CVE-2026-123873, rated Low."
+        }
+      ],
+      "related": [
+        "MSA-2026-0067"
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0207",
+      "title": "Ubuntu PHP 8.5 correction fixes FPM worker-record memory handling",
+      "summary": "Ubuntu states that its earlier notice incorrectly listed CVE-2026-129291 as fixed in php8.5. The corrected update addresses PHP-FPM worker-record memory handling with output capture enabled, which a local attacker could use for privilege escalation, code execution or denial of service.",
+      "status": "published",
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "The documented issue requires a local attacker and PHP-FPM output capture. This local-access precondition sets medium urgency even though privilege escalation or code execution is possible."
+      },
+      "affected": [
+        {
+          "product": "Ubuntu php8.5 on Ubuntu 26.10",
+          "fixed": "8.5.9-0ubuntu2.4",
+          "note": "Distribution package revision from USN-9185-2, not an upstream PHP version."
+        },
+        {
+          "product": "Ubuntu php8.5 on Ubuntu 26.04 LTS",
+          "fixed": "8.5.4-0ubuntu1.8",
+          "note": "Distribution package revision from USN-9185-2, not an upstream PHP version."
+        }
+      ],
+      "exposure": "Applies to Ubuntu php8.5 on the two releases listed in the corrected notice. PHP-FPM output capture must be enabled and the attacker needs local access.",
+      "detectors": [
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "For Ubuntu 26.10 and 26.04 LTS, compare installed php8.5 package revisions against USN-9185-2 and check PHP-FPM output-capture configuration. Use distribution version ordering."
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Update or contain the affected component",
+          "details": "Install the USN-9185-2 packages for the distribution: 8.5.9-0ubuntu2.4 on Ubuntu 26.10 or 8.5.4-0ubuntu1.8 on Ubuntu 26.04 LTS, or later vendor revisions. Do not treat the earlier USN-9185-1 claim as proof this issue was fixed.",
+          "risk": "Medium. Validate PHP application and FPM worker behavior after applying the corrected distribution update."
+        }
+      ],
+      "verification": [
+        "Verify the installed distribution revision meets the corrected notice and confirm the PHP service runs with the updated packages."
+      ],
+      "sources": [
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9185-2",
+          "publisher": "Canonical Ubuntu",
+          "tier": 1,
+          "retrieved": "2026-12-09",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-09",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-09",
+          "change": "Initial record from directly inspected primary sources; independent review pending."
+        }
+      ],
+      "cve": [
+        "CVE-2026-129291"
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0208",
+      "title": "Ubuntu Docker notice fixes container-copy escapes and authorization bypasses",
+      "summary": "Ubuntu reports Docker and bundled BuildKit defects involving path containment, plugin privilege checks, authorization-plugin requests and container copy operations. On Ubuntu 26.04, copying a compressed archive into a malicious container can execute code with daemon privileges; copy races can overwrite host files.",
+      "status": "published",
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "severity": {
+        "level": "high",
+        "urgency": "72h",
+        "rationale": "The code-execution path requires a malicious container image and a compressed-archive copy, a meaningful precondition in developer container workflows. Daemon-level execution and host writes warrant action within 72 hours; other listed paths depend on BuildKit, plugins or distribution release."
+      },
+      "affected": [
+        {
+          "product": "Ubuntu docker.io and bundled BuildKit",
+          "note": "USN-9736-1 lists Ubuntu 16.04, 18.04, 20.04, 22.04, 24.04 and 26.04 LTS. CVE-2026-33748, CVE-2026-41567, CVE-2026-41568 and CVE-2026-42306 are limited to 26.04 in this notice. Consult its package-specific table; it does not supply a universal upstream fixed version."
+        }
+      ],
+      "exposure": "Exposure depends on distribution release and operation: frontend API messages, Git URL subdirectories, plugin installation, authorization plugins or copies involving attacker-controlled containers. This record covers the 2026 CVEs in the notice, not its separate legacy-only CVEs.",
+      "detectors": [
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "Match Ubuntu release, installed docker.io or golang-github-docker-docker-dev package and enabled features against USN-9736-1. Use the exact distribution package row, not an upstream Docker version comparison."
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Update or contain the affected component",
+          "details": "Apply the distribution updates listed in USN-9736-1 for the installed release and package. The table marks its fixes as Ubuntu Pro ESM or Legacy Support where applicable; it lists docker.io rows only for Ubuntu 18.04 and 16.04. Do not infer a daemon package fix from a development-package row.",
+          "risk": "Medium. Package and entitlement coverage varies; validate container builds, copies and authorization plugins after updating."
+        }
+      ],
+      "verification": [
+        "Verify each installed package against the matching vendor notice row. If no runtime package row applies, resolve its vendor patch status before treating the daemon as fixed; test normal build and copy behavior after updating."
+      ],
+      "sources": [
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9736-1",
+          "publisher": "Canonical Ubuntu",
+          "tier": 1,
+          "retrieved": "2026-12-09",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-09",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-09",
+          "change": "Initial record from directly inspected primary sources; independent review pending."
+        }
+      ],
+      "cve": [
+        "CVE-2026-33747",
+        "CVE-2026-33748",
+        "CVE-2026-33997",
+        "CVE-2026-34040",
+        "CVE-2026-41567",
+        "CVE-2026-41568",
+        "CVE-2026-42306"
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0209",
+      "title": "DCAP JavaScript verifier accepts unauthenticated certificate-revocation lists",
+      "summary": "The pure-JavaScript verifier accepts collateral CRLs without checking their signature, issuer or validity interval and fails open on malformed CRLs. An attacker influencing collateral can change the revocation decision. The Rust verifier does not share this gap.",
+      "status": "published",
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "The attacker must influence collateral consumed by the JavaScript verifier. This specialized trust configuration meets the medium rubric; integrations using attestation to release secrets or authorize private inference have greater potential impact."
+      },
+      "affected": [
+        {
+          "product": "@phala/dcap-qvl",
+          "ecosystem": "npm",
+          "fixed": "0.5.3",
+          "note": "Affected: <=0.5.2, pure-JavaScript verifier."
+        }
+      ],
+      "exposure": "Relevant when attacker-supplied collateral, a compromised collateral endpoint or a writable collateral cache reaches the JavaScript verify API. The advisory does not establish an affected first-party dstack or trust-center production path.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "npm",
+            "name": "@phala/dcap-qvl",
+            "ranges": [
+              {
+                "fixed": "0.5.3"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Update or contain the affected component",
+          "details": "Upgrade @phala/dcap-qvl to 0.5.3 or later, the patched release listed by the maintainer and reviewed database.",
+          "risk": "Medium. Stricter collateral validation can reject previously accepted quotes; test valid and invalid collateral handling."
+        }
+      ],
+      "verification": [
+        "Confirm the installed JavaScript package is at least 0.5.3 and that invalid, expired or incorrectly signed CRLs are rejected before their revocation contents are trusted."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-2cjj-h43h-m6xj",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-09",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/Phala-Network/dcap-qvl/security/advisories/GHSA-2cjj-h43h-m6xj",
+          "publisher": "Phala Network",
+          "tier": 1,
+          "retrieved": "2026-12-09",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-09",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-09",
+          "change": "Initial record from directly inspected primary sources; independent review pending."
+        }
+      ],
+      "cve": [
+        "CVE-2026-102355"
+      ],
+      "ghsa": [
+        "GHSA-2cjj-h43h-m6xj"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        },
+        {
+          "source": "Phala Network maintainer advisory",
+          "value": "Moderate"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0210",
+      "title": "Chrome WebAudio and Android ANGLE and Dawn flaws permit code execution",
+      "summary": "Chrome fixes a WebAudio use-after-free that permits code execution inside the sandbox through a crafted HTML page. Google CVE records separately identify Android ANGLE and Dawn buffer overflows that permit code execution outside the sandbox. The platform and sandbox boundaries differ.",
+      "status": "published",
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "severity": {
+        "level": "critical",
+        "urgency": "24h",
+        "rationale": "The Android ANGLE and Dawn records describe code execution outside the sandbox from a crafted page, meeting the critical rubric for agent-driven browsers. The WebAudio issue executes inside the sandbox; desktop exposure must not be described as the Android escape."
+      },
+      "affected": [
+        {
+          "product": "Google Chrome",
+          "fixed": "159.0.8154.58",
+          "note": "CVE-2026-147937: WebAudio code execution inside the sandbox before 159.0.8154.58."
+        },
+        {
+          "product": "Google Chrome on Android",
+          "fixed": "159.0.8154.58",
+          "note": "CVE-2026-147933 and CVE-2026-148045: ANGLE and Dawn code execution outside the sandbox before 159.0.8154.58, according to the Google CNA descriptions."
+        }
+      ],
+      "exposure": "A browser must process attacker-controlled HTML. Documented Android outside-sandbox paths include the ANGLE and Dawn flaws covered here; this record is not an exhaustive list of the release security fixes. The WebAudio record describes execution inside the sandbox. Fixed test browsers used only against controlled applications have reduced untrusted-content exposure.",
+      "detectors": [
+        {
+          "type": "chromium-browser-version",
+          "context": "browsing",
+          "params": {
+            "product": "chrome",
+            "fixed": "159.0.8154.58"
+          },
+          "note": "Desktop: WebAudio. Check Android versions manually for the outside-sandbox flaws covered here."
+        },
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "Check Android Chrome versions against 159.0.8154.58 for the ANGLE and Dawn vulnerabilities. Do not infer an Extended Stable backport from this Stable version."
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Update or contain the affected component",
+          "details": "Update Chrome to 159.0.8154.58 or later for the covered flaws, including Android Chrome. This boundary comes from the Google CNA records. This record establishes no Extended Stable fix version.",
+          "risk": "Low. Relaunch updated browsers and check browser automation compatibility."
+        }
+      ],
+      "verification": [
+        "Read the running browser executable version after relaunch and verify Android Chrome separately. Confirm agent automation starts the updated browser."
+      ],
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/147xxx/CVE-2026-147933.json",
+          "publisher": "Google CNA via CVE Program",
+          "tier": 1,
+          "retrieved": "2026-12-09",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/148xxx/CVE-2026-148045.json",
+          "publisher": "Google CNA via CVE Program",
+          "tier": 1,
+          "retrieved": "2026-12-09",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/147xxx/CVE-2026-147937.json",
+          "publisher": "Google CNA via CVE Program",
+          "tier": 1,
+          "retrieved": "2026-12-09",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-09",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-09",
+          "change": "Initial record from directly inspected primary sources; independent review pending."
+        },
+        {
+          "date": "2026-12-09",
+          "change": "Made Android coverage explicitly non-exhaustive. Removed the archive citation and platform release-build details because the exact Desktop and Android release posts could not be opened directly; retained the fixed boundary established by the directly read Google CNA records."
+        }
+      ],
+      "cve": [
+        "CVE-2026-147937",
+        "CVE-2026-147933",
+        "CVE-2026-148045"
+      ],
+      "vendor_severity": [
+        {
+          "source": "Google Chrome",
+          "value": "Critical"
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+          "kind": "feed",
+          "seen": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0211",
+      "title": ".NET Framework code injection permits unauthenticated network code execution",
+      "summary": "Microsoft's CVE record describes code injection in .NET Framework that allows an unauthorized attacker to execute code over a network. Its CVSS vector specifies no required privileges or user interaction. Affected Framework combinations and patch boundaries depend on the Windows release.",
+      "status": "published",
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "severity": {
+        "level": "critical",
+        "urgency": "24h",
+        "rationale": "Unauthenticated network code execution without user interaction meets the critical rubric for exposed services. The record applies to the listed .NET Framework products; it must not be generalized to every .NET runtime."
+      },
+      "affected": [
+        {
+          "product": "Microsoft .NET Framework",
+          "note": "The Microsoft CNA lists Framework 3.5, combined 3.5 and 4.6.2/4.7/4.7.1/4.7.2, combined 3.5 and 4.7.2, combined 3.5 and 4.8, combined 3.5 and 4.8.1, and standalone 4.8 or 4.8.1 on specified Windows releases. Use the per-platform CVE entries; no single fixed version covers all combinations."
+        }
+      ],
+      "exposure": "Evaluate network-exposed applications using the Framework and Windows combinations listed in the Microsoft CNA record. The readable primary record establishes network code injection but does not provide the detailed ASP.NET configuration prerequisites claimed by the briefing.",
+      "detectors": [
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "Match the installed .NET Framework and Windows release to the affected entries and patch reference in CVE-2026-142748. Verify the applicable Microsoft security update rather than comparing a single global Framework version."
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Update or contain the affected component",
+          "details": "Apply the Microsoft patch referenced by CVE-2026-142748 for the exact Windows and Framework combination. Confirm the applicable update in the Microsoft Security Update Guide; do not infer a universal KB or fixed build from the briefing.",
+          "risk": "Medium. Framework servicing can affect hosted applications; follow the applicable update restart requirements and validate service behavior."
+        }
+      ],
+      "verification": [
+        "Verify the applicable Microsoft security update is installed and confirm affected services use the serviced Framework. Run application health checks after any required restart."
+      ],
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/142xxx/CVE-2026-142748.json",
+          "publisher": "Microsoft CNA via CVE Program",
+          "tier": 1,
+          "retrieved": "2026-12-09",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-09",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-09",
+          "change": "Initial record from directly inspected primary sources; independent review pending."
+        }
+      ],
+      "cve": [
+        "CVE-2026-142748"
+      ],
+      "vendor_severity": [
+        {
+          "source": "Microsoft CNA",
+          "value": "Critical, CVSS 3.1 9.8"
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://radar.cloudflare.com/zero-wire/dotnet-framework-aspnet-iis-rce",
+          "kind": "feed",
+          "seen": "2026-12-09",
+          "note": "Lead only. Detailed ASP.NET prerequisites and update instructions require the Microsoft bulletin; they are not established by the readable CNA description."
         }
       ]
     }
