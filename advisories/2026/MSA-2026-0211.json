@@ -1,0 +1,91 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0211",
+  "title": ".NET Framework code injection permits unauthenticated network code execution",
+  "summary": "Microsoft's CVE record describes code injection in .NET Framework that allows an unauthorized attacker to execute code over a network. Its CVSS vector specifies no required privileges or user interaction. Affected Framework combinations and patch boundaries depend on the Windows release.",
+  "status": "published",
+  "published": "2026-12-09",
+  "updated": "2026-12-09",
+  "severity": {
+    "level": "critical",
+    "urgency": "24h",
+    "rationale": "Unauthenticated network code execution without user interaction meets the critical rubric for exposed services. The record applies to the listed .NET Framework products; it must not be generalized to every .NET runtime."
+  },
+  "affected": [
+    {
+      "product": "Microsoft .NET Framework",
+      "note": "The Microsoft CNA lists Framework 3.5, combined 3.5 and 4.6.2/4.7/4.7.1/4.7.2, combined 3.5 and 4.7.2, combined 3.5 and 4.8, combined 3.5 and 4.8.1, and standalone 4.8 or 4.8.1 on specified Windows releases. Use the per-platform CVE entries; no single fixed version covers all combinations."
+    }
+  ],
+  "exposure": "Evaluate network-exposed applications using the Framework and Windows combinations listed in the Microsoft CNA record. The readable primary record establishes network code injection but does not provide the detailed ASP.NET configuration prerequisites claimed by the briefing.",
+  "detectors": [
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Match the installed .NET Framework and Windows release to the affected entries and patch reference in CVE-2026-142748. Verify the applicable Microsoft security update rather than comparing a single global Framework version."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Update or contain the affected component",
+      "details": "Apply the Microsoft patch referenced by CVE-2026-142748 for the exact Windows and Framework combination. Confirm the applicable update in the Microsoft Security Update Guide; do not infer a universal KB or fixed build from the briefing.",
+      "risk": "Medium. Framework servicing can affect hosted applications; follow the applicable update restart requirements and validate service behavior."
+    }
+  ],
+  "verification": [
+    "Verify the applicable Microsoft security update is installed and confirm affected services use the serviced Framework. Run application health checks after any required restart."
+  ],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/142xxx/CVE-2026-142748.json",
+      "publisher": "Microsoft CNA via CVE Program",
+      "tier": 1,
+      "retrieved": "2026-12-09",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-09",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-09",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    }
+  ],
+  "cve": [
+    "CVE-2026-142748"
+  ],
+  "vendor_severity": [
+    {
+      "source": "Microsoft CNA",
+      "value": "Critical, CVSS 3.1 9.8"
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://radar.cloudflare.com/zero-wire/dotnet-framework-aspnet-iis-rce",
+      "kind": "feed",
+      "seen": "2026-12-09",
+      "note": "Lead only. Detailed ASP.NET prerequisites and update instructions require the Microsoft bulletin; they are not established by the readable CNA description."
+    }
+  ]
+}

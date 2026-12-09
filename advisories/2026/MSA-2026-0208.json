@@ -1,0 +1,83 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0208",
+  "title": "Ubuntu Docker notice fixes container-copy escapes and authorization bypasses",
+  "summary": "Ubuntu reports Docker and bundled BuildKit defects involving path containment, plugin privilege checks, authorization-plugin requests and container copy operations. On Ubuntu 26.04, copying a compressed archive into a malicious container can execute code with daemon privileges; copy races can overwrite host files.",
+  "status": "published",
+  "published": "2026-12-09",
+  "updated": "2026-12-09",
+  "severity": {
+    "level": "high",
+    "urgency": "72h",
+    "rationale": "The code-execution path requires a malicious container image and a compressed-archive copy, a meaningful precondition in developer container workflows. Daemon-level execution and host writes warrant action within 72 hours; other listed paths depend on BuildKit, plugins or distribution release."
+  },
+  "affected": [
+    {
+      "product": "Ubuntu docker.io and bundled BuildKit",
+      "note": "USN-9736-1 lists Ubuntu 16.04, 18.04, 20.04, 22.04, 24.04 and 26.04 LTS. CVE-2026-33748, CVE-2026-41567, CVE-2026-41568 and CVE-2026-42306 are limited to 26.04 in this notice. Consult its package-specific table; it does not supply a universal upstream fixed version."
+    }
+  ],
+  "exposure": "Exposure depends on distribution release and operation: frontend API messages, Git URL subdirectories, plugin installation, authorization plugins or copies involving attacker-controlled containers. This record covers the 2026 CVEs in the notice, not its separate legacy-only CVEs.",
+  "detectors": [
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Match Ubuntu release, installed docker.io or golang-github-docker-docker-dev package and enabled features against USN-9736-1. Use the exact distribution package row, not an upstream Docker version comparison."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Update or contain the affected component",
+      "details": "Apply the distribution updates listed in USN-9736-1 for the installed release and package. The table marks its fixes as Ubuntu Pro ESM or Legacy Support where applicable; it lists docker.io rows only for Ubuntu 18.04 and 16.04. Do not infer a daemon package fix from a development-package row.",
+      "risk": "Medium. Package and entitlement coverage varies; validate container builds, copies and authorization plugins after updating."
+    }
+  ],
+  "verification": [
+    "Verify each installed package against the matching vendor notice row. If no runtime package row applies, resolve its vendor patch status before treating the daemon as fixed; test normal build and copy behavior after updating."
+  ],
+  "sources": [
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9736-1",
+      "publisher": "Canonical Ubuntu",
+      "tier": 1,
+      "retrieved": "2026-12-09",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-09",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-09",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    }
+  ],
+  "cve": [
+    "CVE-2026-33747",
+    "CVE-2026-33748",
+    "CVE-2026-33997",
+    "CVE-2026-34040",
+    "CVE-2026-41567",
+    "CVE-2026-41568",
+    "CVE-2026-42306"
+  ]
+}

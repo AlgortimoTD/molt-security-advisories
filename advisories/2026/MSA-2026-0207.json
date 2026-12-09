@@ -1,0 +1,83 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0207",
+  "title": "Ubuntu PHP 8.5 correction fixes FPM worker-record memory handling",
+  "summary": "Ubuntu states that its earlier notice incorrectly listed CVE-2026-129291 as fixed in php8.5. The corrected update addresses PHP-FPM worker-record memory handling with output capture enabled, which a local attacker could use for privilege escalation, code execution or denial of service.",
+  "status": "published",
+  "published": "2026-12-09",
+  "updated": "2026-12-09",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "The documented issue requires a local attacker and PHP-FPM output capture. This local-access precondition sets medium urgency even though privilege escalation or code execution is possible."
+  },
+  "affected": [
+    {
+      "product": "Ubuntu php8.5 on Ubuntu 26.10",
+      "fixed": "8.5.9-0ubuntu2.4",
+      "note": "Distribution package revision from USN-9185-2, not an upstream PHP version."
+    },
+    {
+      "product": "Ubuntu php8.5 on Ubuntu 26.04 LTS",
+      "fixed": "8.5.4-0ubuntu1.8",
+      "note": "Distribution package revision from USN-9185-2, not an upstream PHP version."
+    }
+  ],
+  "exposure": "Applies to Ubuntu php8.5 on the two releases listed in the corrected notice. PHP-FPM output capture must be enabled and the attacker needs local access.",
+  "detectors": [
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "For Ubuntu 26.10 and 26.04 LTS, compare installed php8.5 package revisions against USN-9185-2 and check PHP-FPM output-capture configuration. Use distribution version ordering."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Update or contain the affected component",
+      "details": "Install the USN-9185-2 packages for the distribution: 8.5.9-0ubuntu2.4 on Ubuntu 26.10 or 8.5.4-0ubuntu1.8 on Ubuntu 26.04 LTS, or later vendor revisions. Do not treat the earlier USN-9185-1 claim as proof this issue was fixed.",
+      "risk": "Medium. Validate PHP application and FPM worker behavior after applying the corrected distribution update."
+    }
+  ],
+  "verification": [
+    "Verify the installed distribution revision meets the corrected notice and confirm the PHP service runs with the updated packages."
+  ],
+  "sources": [
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9185-2",
+      "publisher": "Canonical Ubuntu",
+      "tier": 1,
+      "retrieved": "2026-12-09",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-09",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-09",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    }
+  ],
+  "cve": [
+    "CVE-2026-129291"
+  ]
+}

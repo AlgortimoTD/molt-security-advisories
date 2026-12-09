@@ -1,0 +1,94 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0202",
+  "title": "Gogs pull-request branch names can redirect git diff output into server files",
+  "summary": "DiffBinary passes branch names to git diff without ending option parsing. An authenticated writer can push a crafted branch and create a pull request to write diff output to a path writable by Gogs. Diff-format output limits direct code execution.",
+  "status": "published",
+  "published": "2026-12-09",
+  "updated": "2026-12-09",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "The attacker needs authenticated repository write access and must trigger a comparison or pull request. The documented primitive overwrites files with constrained diff content and can disrupt the service; direct code execution is not established, so the medium rubric applies."
+  },
+  "affected": [
+    {
+      "product": "gogs.io/gogs",
+      "ecosystem": "Go",
+      "fixed": "0.14.4",
+      "note": "Affected: <=0.14.3."
+    }
+  ],
+  "exposure": "A user able to push branches and create pull requests can target files writable by the Gogs process. The written data starts with a git diff header.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "Go",
+        "name": "gogs.io/gogs",
+        "ranges": [
+          {
+            "fixed": "0.14.4"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Update or contain the affected component",
+      "details": "Upgrade Gogs to 0.14.4 or later, the patched release listed in the reviewed advisory.",
+      "risk": "Medium. Validate repository browsing and pull-request comparisons after the server upgrade."
+    }
+  ],
+  "verification": [
+    "Confirm the running Gogs version is at least 0.14.4 and verify ordinary pull-request comparisons."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-2grc-qr7q-6m36",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-09",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-09",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-09",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    }
+  ],
+  "cve": [
+    "CVE-2026-82401"
+  ],
+  "ghsa": [
+    "GHSA-2grc-qr7q-6m36"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "Critical"
+    }
+  ]
+}

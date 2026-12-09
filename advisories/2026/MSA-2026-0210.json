@@ -1,0 +1,149 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0210",
+  "title": "Chrome WebAudio and Android ANGLE and Dawn flaws permit code execution",
+  "summary": "Chrome fixes a WebAudio use-after-free that permits code execution inside the sandbox through a crafted HTML page. Google CVE records separately identify Android ANGLE and Dawn buffer overflows that permit code execution outside the sandbox. The platform and sandbox boundaries differ.",
+  "status": "published",
+  "published": "2026-12-09",
+  "updated": "2026-12-09",
+  "severity": {
+    "level": "critical",
+    "urgency": "24h",
+    "rationale": "The Android ANGLE and Dawn records describe code execution outside the sandbox from a crafted page, meeting the critical rubric for agent-driven browsers. The WebAudio issue executes inside the sandbox; desktop exposure must not be described as the Android escape."
+  },
+  "affected": [
+    {
+      "product": "Google Chrome",
+      "fixed": "159.0.8154.58",
+      "note": "CVE-2026-147937: WebAudio code execution inside the sandbox before 159.0.8154.58."
+    },
+    {
+      "product": "Google Chrome on Android",
+      "fixed": "159.0.8154.58",
+      "note": "CVE-2026-147933 and CVE-2026-148045: ANGLE and Dawn code execution outside the sandbox before 159.0.8154.58, according to the Google CNA descriptions."
+    }
+  ],
+  "exposure": "A browser must process attacker-controlled HTML. Documented Android outside-sandbox paths include the ANGLE and Dawn flaws covered here; this record is not an exhaustive list of the release security fixes. The WebAudio record describes execution inside the sandbox. Fixed test browsers used only against controlled applications have reduced untrusted-content exposure.",
+  "detectors": [
+    {
+      "type": "chromium-browser-version",
+      "context": "browsing",
+      "params": {
+        "product": "chrome",
+        "fixed": "159.0.8154.58"
+      },
+      "note": "Desktop: WebAudio. Check Android versions manually for the outside-sandbox flaws covered here."
+    },
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Check Android Chrome versions against 159.0.8154.58 for the ANGLE and Dawn vulnerabilities. Do not infer an Extended Stable backport from this Stable version."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Update or contain the affected component",
+      "details": "Update Chrome to 159.0.8154.58 or later for the covered flaws, including Android Chrome. This boundary comes from the Google CNA records. This record establishes no Extended Stable fix version.",
+      "risk": "Low. Relaunch updated browsers and check browser automation compatibility."
+    }
+  ],
+  "verification": [
+    "Read the running browser executable version after relaunch and verify Android Chrome separately. Confirm agent automation starts the updated browser."
+  ],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/147xxx/CVE-2026-147933.json",
+      "publisher": "Google CNA via CVE Program",
+      "tier": 1,
+      "retrieved": "2026-12-09",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/148xxx/CVE-2026-148045.json",
+      "publisher": "Google CNA via CVE Program",
+      "tier": 1,
+      "retrieved": "2026-12-09",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/147xxx/CVE-2026-147937.json",
+      "publisher": "Google CNA via CVE Program",
+      "tier": 1,
+      "retrieved": "2026-12-09",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-09",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-09",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    },
+    {
+      "date": "2026-12-09",
+      "change": "Made Android coverage explicitly non-exhaustive. Removed the archive citation and platform release-build details because the exact Desktop and Android release posts could not be opened directly; retained the fixed boundary established by the directly read Google CNA records."
+    }
+  ],
+  "cve": [
+    "CVE-2026-147937",
+    "CVE-2026-147933",
+    "CVE-2026-148045"
+  ],
+  "vendor_severity": [
+    {
+      "source": "Google Chrome",
+      "value": "Critical"
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+      "kind": "feed",
+      "seen": "2026-12-09"
+    }
+  ]
+}

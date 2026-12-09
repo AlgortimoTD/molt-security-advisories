@@ -1,0 +1,117 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0209",
+  "title": "DCAP JavaScript verifier accepts unauthenticated certificate-revocation lists",
+  "summary": "The pure-JavaScript verifier accepts collateral CRLs without checking their signature, issuer or validity interval and fails open on malformed CRLs. An attacker influencing collateral can change the revocation decision. The Rust verifier does not share this gap.",
+  "status": "published",
+  "published": "2026-12-09",
+  "updated": "2026-12-09",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "The attacker must influence collateral consumed by the JavaScript verifier. This specialized trust configuration meets the medium rubric; integrations using attestation to release secrets or authorize private inference have greater potential impact."
+  },
+  "affected": [
+    {
+      "product": "@phala/dcap-qvl",
+      "ecosystem": "npm",
+      "fixed": "0.5.3",
+      "note": "Affected: <=0.5.2, pure-JavaScript verifier."
+    }
+  ],
+  "exposure": "Relevant when attacker-supplied collateral, a compromised collateral endpoint or a writable collateral cache reaches the JavaScript verify API. The advisory does not establish an affected first-party dstack or trust-center production path.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "@phala/dcap-qvl",
+        "ranges": [
+          {
+            "fixed": "0.5.3"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Update or contain the affected component",
+      "details": "Upgrade @phala/dcap-qvl to 0.5.3 or later, the patched release listed by the maintainer and reviewed database.",
+      "risk": "Medium. Stricter collateral validation can reject previously accepted quotes; test valid and invalid collateral handling."
+    }
+  ],
+  "verification": [
+    "Confirm the installed JavaScript package is at least 0.5.3 and that invalid, expired or incorrectly signed CRLs are rejected before their revocation contents are trusted."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-2cjj-h43h-m6xj",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-09",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/Phala-Network/dcap-qvl/security/advisories/GHSA-2cjj-h43h-m6xj",
+      "publisher": "Phala Network",
+      "tier": 1,
+      "retrieved": "2026-12-09",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-09",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-09",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    }
+  ],
+  "cve": [
+    "CVE-2026-102355"
+  ],
+  "ghsa": [
+    "GHSA-2cjj-h43h-m6xj"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    },
+    {
+      "source": "Phala Network maintainer advisory",
+      "value": "Moderate"
+    }
+  ]
+}
