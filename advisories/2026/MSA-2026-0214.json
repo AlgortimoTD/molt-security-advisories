@@ -1,0 +1,97 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0214",
+  "title": "CircleCI MCP DNS rebinding can invoke tools with the server token",
+  "summary": "Missing Host and Origin validation lets a malicious webpage reach the local HTTP MCP endpoint through DNS rebinding. Tools run with the server-held CircleCI PAT, including pipeline execution and rollbacks.",
+  "status": "published",
+  "published": "2026-12-11",
+  "updated": "2026-12-11",
+  "severity": {
+    "level": "high",
+    "urgency": "72h",
+    "rationale": "A reachable local HTTP transport and successful browser DNS rebinding are required. This commonly used integration can expose CI authority, meeting the high rubric."
+  },
+  "affected": [
+    {
+      "product": "@circleci/mcp-server-circleci",
+      "ecosystem": "npm",
+      "fixed": "0.17.0"
+    }
+  ],
+  "exposure": "A browser must visit attacker-controlled content while the vulnerable local HTTP server is running.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "@circleci/mcp-server-circleci",
+        "ranges": [
+          {
+            "fixed": "0.17.0"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Apply the security fix",
+      "details": "Upgrade to 0.17.0 or later, which adds Host/Origin validation and loopback restrictions.",
+      "risk": "Medium. Review allowed hosts and origins for legitimate clients."
+    }
+  ],
+  "verification": [
+    "Confirm the active version and rejection of requests from unapproved hosts and origins in an isolated test."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-jwj7-74jh-p5c4",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-11",
+      "supports": [
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "exposure",
+        "remediation",
+        "title",
+        "severity",
+        "detectors",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-11",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-11",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    },
+    {
+      "date": "2026-12-11",
+      "change": "Removed the unsupported stdio exclusion after re-reading the primary advisory."
+    }
+  ],
+  "cve": [
+    "CVE-2026-95855"
+  ],
+  "ghsa": [
+    "GHSA-jwj7-74jh-p5c4"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "Critical"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0215",
+  "title": "CircleCI MCP evaluation filenames can inject commands into CI jobs",
+  "summary": "run_evaluation_tests inserts promptFiles[].fileName into shell commands in a generated pipeline. A caller can execute shell commands in its CircleCI runner, accessing the pipeline token and bound secrets.",
+  "status": "published",
+  "published": "2026-12-11",
+  "updated": "2026-12-11",
+  "severity": {
+    "level": "high",
+    "urgency": "72h",
+    "rationale": "Calling the evaluation tool is required. Shared-token HTTP deployments can allow unauthenticated callers; this deployment precondition and CI credential impact meet the high rubric."
+  },
+  "affected": [
+    {
+      "product": "@circleci/mcp-server-circleci",
+      "ecosystem": "npm",
+      "fixed": "0.16.1"
+    }
+  ],
+  "exposure": "Shared-token remote mode permits unauthenticated access. Stdio and per-user-token modes still expose the injection to tool callers.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "@circleci/mcp-server-circleci",
+        "ranges": [
+          {
+            "fixed": "0.16.1"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Apply the security fix",
+      "details": "Upgrade to 0.16.1 or later for filename validation, quoting and default HTTP authentication. Require request tokens; authentication alone does not fix the injection.",
+      "risk": "Medium. Previously unauthenticated shared-token clients may receive 401 responses."
+    }
+  ],
+  "verification": [
+    "Confirm the package version, authentication policy and rejection of shell metacharacters in filenames."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-m9x7-h9px-p447",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-11",
+      "supports": [
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "exposure",
+        "remediation",
+        "title",
+        "severity",
+        "detectors",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-11",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-11",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    }
+  ],
+  "cve": [
+    "CVE-2026-95856"
+  ],
+  "ghsa": [
+    "GHSA-m9x7-h9px-p447"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "Critical"
+    }
+  ]
+}

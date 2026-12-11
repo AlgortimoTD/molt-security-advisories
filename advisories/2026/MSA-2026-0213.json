@@ -1,0 +1,101 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0213",
+  "title": "Enclave repeated script execution can crash its Node.js 24 host",
+  "summary": "Repeated execution in fresh contexts can trigger a V8 13.x segmentation fault, even without a hostile script. Enclave 2.19.0 changes compiled-code reuse to avoid the defect.",
+  "status": "published",
+  "published": "2026-12-11",
+  "updated": "2026-12-11",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "The documented impact is host-process availability loss under a specific runtime. This meets the medium rubric despite the database High rating."
+  },
+  "affected": [
+    {
+      "product": "@enclave-vm/core",
+      "ecosystem": "npm",
+      "fixed": "2.19.0",
+      "note": "Affected <=2.18.0 on Node.js 24 with V8 13.x."
+    }
+  ],
+  "exposure": "Repeated sandbox execution on Node.js 24 is the affected pattern. The advisory distinguishes Node.js 22 and V8 14.1 from the defective engine.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "@enclave-vm/core",
+        "ranges": [
+          {
+            "fixed": "2.19.0"
+          }
+        ]
+      }
+    },
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Check whether Enclave runs on Node.js 24 with V8 13.x."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Apply the security fix",
+      "details": "Upgrade @enclave-vm/core to 2.19.0 or later.",
+      "risk": "Low. Validate runtime compatibility."
+    }
+  ],
+  "verification": [
+    "Verify the active package version and run a controlled repeated-execution workload."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-j3v4-xfqw-7r96",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-11",
+      "supports": [
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "exposure",
+        "remediation",
+        "title",
+        "severity",
+        "detectors",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-11",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-11",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    }
+  ],
+  "cve": [
+    "CVE-2026-129310"
+  ],
+  "ghsa": [
+    "GHSA-j3v4-xfqw-7r96"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ]
+}

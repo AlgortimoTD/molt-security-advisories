@@ -1,0 +1,108 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0217",
+  "title": "ContractCase local gRPC plugin loading permits code execution",
+  "summary": "The unauthenticated loopback gRPC server imports caller-supplied plugin module names. A local caller can supply a data URI and execute JavaScript with the connector process privileges.",
+  "status": "published",
+  "published": "2026-12-11",
+  "updated": "2026-12-11",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "The attacker needs local access to the running connector listener. This local reach meets the medium rubric despite the vendor High rating."
+  },
+  "affected": [
+    {
+      "product": "@contract-case/case-connector",
+      "ecosystem": "npm",
+      "introduced": "0.16.0",
+      "fixed": "0.30.0"
+    },
+    {
+      "product": "io.contract-testing.contractcase:contract-case",
+      "ecosystem": "Maven",
+      "introduced": "0.19.0",
+      "fixed": "0.30.0"
+    }
+  ],
+  "exposure": "The vulnerable connector must be running and reachable over loopback by another local process.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "@contract-case/case-connector",
+        "ranges": [
+          {
+            "introduced": "0.16.0",
+            "fixed": "0.30.0"
+          }
+        ]
+      }
+    },
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Check Maven io.contract-testing.contractcase:contract-case for versions >=0.19.0 and <0.30.0."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Apply the security fix",
+      "details": "Upgrade affected npm and Maven components to 0.30.0 or later.",
+      "risk": "Medium. Check contract testing and plugin compatibility."
+    }
+  ],
+  "verification": [
+    "Confirm resolved component versions and verify trusted contract tests still run."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-q786-2x7v-hqmc",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-11",
+      "supports": [
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "exposure",
+        "remediation",
+        "title",
+        "severity",
+        "detectors",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-11",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-11",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    }
+  ],
+  "cve": [
+    "CVE-2026-71484"
+  ],
+  "ghsa": [
+    "GHSA-q786-2x7v-hqmc"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ]
+}

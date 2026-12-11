@@ -1,0 +1,113 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0225",
+  "title": "Exploited TeamCity registration bypass permits authorized build-agent takeover",
+  "summary": "An unauthenticated attacker can impersonate an authorized build agent, intercept builds, access their secrets and tamper with artifacts. CISA added the issue to KEV on December 10, 2026.",
+  "status": "published",
+  "published": "2026-12-11",
+  "updated": "2026-12-11",
+  "severity": {
+    "level": "critical",
+    "urgency": "24h",
+    "rationale": "Confirmed exploitation reaches build secrets and artifact integrity. This meets the critical rubric and requires action within 24 hours."
+  },
+  "affected": [
+    {
+      "product": "JetBrains TeamCity On-Premises",
+      "note": "Upgrade to the applicable fixed branch: 2026.1.7, 2026.2.3 or 2026.3. Older unpatched releases are affected; a security patch plugin is available for 2021.2 and later."
+    }
+  ],
+  "exposure": "The server must be reachable over HTTP(S). No TeamCity user account is required. TeamCity Cloud customers need no action.",
+  "detectors": [
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Check the TeamCity server version and whether the CVE-2026-136858 security patch plugin is installed. Match the applicable fixed branch or patch status."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Apply the vendor security update",
+      "details": "Update to 2026.1.7, 2026.2.3 or 2026.3, or install the vendor security patch plugin for supported older releases. Review suspected agent takeovers and rotate exposed build credentials.",
+      "risk": "Medium. Check server and agent compatibility; the plugin can be installed without restarting the server."
+    }
+  ],
+  "verification": [
+    "Verify the fixed server or patch status and investigate unexpected agent authorization-token changes without exposing token values."
+  ],
+  "sources": [
+    {
+      "url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/",
+      "publisher": "JetBrains",
+      "tier": 1,
+      "retrieved": "2026-12-11",
+      "supports": [
+        "summary",
+        "affected",
+        "cve",
+        "vendor_severity",
+        "exposure",
+        "remediation",
+        "title",
+        "severity",
+        "detectors",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/136xxx/CVE-2026-136858.json",
+      "publisher": "JetBrains CNA via CVE Program",
+      "tier": 1,
+      "retrieved": "2026-12-11",
+      "supports": [
+        "affected",
+        "cve",
+        "vendor_severity"
+      ],
+      "quote": "In JetBrains TeamCity before 2026.3, 2026.2.3, 2026.1.7 authentication bypass during agent registration allowed takeover of authorized build agents"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+      "publisher": "CISA",
+      "tier": 1,
+      "retrieved": "2026-12-11",
+      "supports": [
+        "exploitation",
+        "cve"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-11",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-11",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    },
+    {
+      "date": "2026-12-11",
+      "change": "Added the JetBrains CNA record for fixed branches and severity. Re-opened the readable JetBrains post and confirmed the 2021.2-and-later patch plugin, no-restart installation and TeamCity Cloud guidance."
+    }
+  ],
+  "cve": [
+    "CVE-2026-136858"
+  ],
+  "vendor_severity": [
+    {
+      "source": "JetBrains",
+      "value": "Critical"
+    }
+  ],
+  "exploitation": {
+    "status": "exploited-in-the-wild",
+    "kev": true,
+    "note": "CISA KEV added December 10, 2026."
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0229",
+  "title": "Ubuntu legacy kernel notices fix filesystem and networking vulnerabilities",
+  "summary": "Ubuntu published kernel updates for 14.04 LTS and 16.04 LTS. The notices cover driver, filesystem and IP-networking flaws that could compromise the system.",
+  "status": "published",
+  "published": "2026-12-11",
+  "updated": "2026-12-11",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "The readable notices establish system compromise risk but do not specify an unconditional remote code-execution path. These legacy kernel updates receive medium urgency without inventing reach or exploitation status."
+  },
+  "affected": [
+    {
+      "product": "Ubuntu Linux kernel packages",
+      "note": "USN-9780-1: listed 14.04 LTS and 16.04 LTS kernel flavors. USN-9781-1: 14.04 LTS linux. Match the exact release and package row; no universal fixed version applies."
+    }
+  ],
+  "exposure": "Relevant when developer or agent runtimes rely on one of the affected Ubuntu kernel packages.",
+  "detectors": [
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Match the installed Ubuntu release and kernel flavor to the package rows in USN-9780-1 and USN-9781-1. Verify both installed and running kernel status."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Apply the vendor security update",
+      "details": "Install the applicable package updates from the notices and reboot. Ubuntu warns that the ABI change requires recompiling and reinstalling third-party kernel modules; standard metapackages automate this unless removed.",
+      "risk": "Medium. Reboot downtime and third-party module compatibility require planning."
+    }
+  ],
+  "verification": [
+    "After reboot verify the running kernel corresponds to the serviced package and required modules load."
+  ],
+  "sources": [
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9780-1",
+      "publisher": "Ubuntu",
+      "tier": 1,
+      "retrieved": "2026-12-11",
+      "supports": [
+        "summary",
+        "affected",
+        "cve",
+        "exposure",
+        "remediation",
+        "title",
+        "severity",
+        "detectors",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9781-1",
+      "publisher": "Ubuntu",
+      "tier": 1,
+      "retrieved": "2026-12-11",
+      "supports": [
+        "summary",
+        "affected",
+        "cve",
+        "exposure",
+        "remediation",
+        "title",
+        "severity",
+        "detectors",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-11",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-11",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    },
+    {
+      "date": "2026-12-11",
+      "change": "Added the six CVEs listed by the Ubuntu notices after checking existing records for duplicates; removed unsupported vendor-severity support claims."
+    }
+  ],
+  "cve": [
+    "CVE-2026-99288",
+    "CVE-2026-80844",
+    "CVE-2023-53331",
+    "CVE-2023-53285",
+    "CVE-2022-49385",
+    "CVE-2025-39691"
+  ]
+}
