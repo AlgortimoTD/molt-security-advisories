@@ -1,0 +1,95 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0222",
+  "title": "Braintrust Claude Agent instrumentation can store directly supplied API keys",
+  "summary": "Instrumented Claude Agent SDK query calls can send options.apiKey into Braintrust span metadata, exposing it to project trace readers. This is an instrumentation defect.",
+  "status": "published",
+  "published": "2026-12-11",
+  "updated": "2026-12-11",
+  "severity": {
+    "level": "high",
+    "urgency": "72h",
+    "rationale": "Directly supplied credentials can persist in shared traces. Credential disclosure meets the high rubric; it requires the specific instrumentation and argument combination."
+  },
+  "affected": [
+    {
+      "product": "braintrust",
+      "ecosystem": "npm",
+      "introduced": "0.4.0",
+      "fixed": "3.23.1"
+    }
+  ],
+  "exposure": "Requires wrapClaudeAgentSDK or auto-instrumentation and a key in options.apiKey. Keys supplied only through the process environment or options.env are excluded.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "braintrust",
+        "ranges": [
+          {
+            "introduced": "0.4.0",
+            "fixed": "3.23.1"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Apply the security fix",
+      "details": "Upgrade to 3.23.1 or later and rotate potentially recorded keys. Upgrading leaves existing traces intact; rotation remains necessary even after metadata removal.",
+      "risk": "Medium. Key rotation requires updating credential consumers."
+    }
+  ],
+  "verification": [
+    "Verify the version and check credential-field presence without displaying values; confirm new traces omit apiKey."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-h8xp-g5cq-35xw",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-11",
+      "supports": [
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "exposure",
+        "remediation",
+        "title",
+        "severity",
+        "detectors",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-11",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-11",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    }
+  ],
+  "cve": [
+    "CVE-2026-85273"
+  ],
+  "ghsa": [
+    "GHSA-h8xp-g5cq-35xw"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ]
+}

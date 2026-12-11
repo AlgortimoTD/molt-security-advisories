@@ -1,0 +1,182 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0212",
+  "title": "Enclave host-object leaks let sandboxed scripts execute host code",
+  "summary": "Host promises, sanitizer callbacks and membrane functions can expose host-realm constructors to untrusted scripts. Later bypasses also defeat proxy-depth restrictions and default security levels.",
+  "status": "published",
+  "published": "2026-12-11",
+  "updated": "2026-12-11",
+  "severity": {
+    "level": "critical",
+    "urgency": "24h",
+    "rationale": "Running untrusted scripts is the purpose of this sandbox. Host code execution through its default pipeline meets the critical rubric without another meaningful precondition."
+  },
+  "affected": [
+    {
+      "product": "enclave-vm",
+      "ecosystem": "npm",
+      "fixed": "2.15.0",
+      "note": "Promise and sanitizer escapes: <2.15.0."
+    },
+    {
+      "product": "@enclave-vm/core",
+      "ecosystem": "npm",
+      "fixed": "2.15.1",
+      "note": "Proxy-depth bypass: <=2.15.0."
+    },
+    {
+      "product": "@enclave-vm/core",
+      "ecosystem": "npm",
+      "fixed": "2.19.0",
+      "note": "Host-realm membrane escape: <=2.18.0, including default validation and all four security levels."
+    }
+  ],
+  "exposure": "Applications executing attacker-controlled scripts inside Enclave are exposed. The fixes have different boundaries and package names.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "enclave-vm",
+        "ranges": [
+          {
+            "fixed": "2.15.0"
+          }
+        ]
+      }
+    },
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "@enclave-vm/core",
+        "ranges": [
+          {
+            "fixed": "2.19.0"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Apply the security fix",
+      "details": "Update enclave-vm to 2.15.0 or later for its listed escapes and @enclave-vm/core to 2.19.0 or later for all listed core escapes.",
+      "risk": "Medium. Stricter sandbox behavior may affect scripts."
+    }
+  ],
+  "verification": [
+    "Confirm resolved versions and check legitimate sandbox execution after upgrading."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-grmc-r8vw-226r",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-11",
+      "supports": [
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "exposure",
+        "remediation",
+        "title",
+        "severity",
+        "detectors",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-6mpw-63xj-mghh",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-11",
+      "supports": [
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "exposure",
+        "remediation",
+        "title",
+        "severity",
+        "detectors",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-r2vf-x7cg-3g52",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-11",
+      "supports": [
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "exposure",
+        "remediation",
+        "title",
+        "severity",
+        "detectors",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-7h2h-f5h3-mjg5",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-11",
+      "supports": [
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "exposure",
+        "remediation",
+        "title",
+        "severity",
+        "detectors",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-11",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-11",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    }
+  ],
+  "cve": [
+    "CVE-2026-85282",
+    "CVE-2026-85283",
+    "CVE-2026-103934",
+    "CVE-2026-129311"
+  ],
+  "ghsa": [
+    "GHSA-grmc-r8vw-226r",
+    "GHSA-6mpw-63xj-mghh",
+    "GHSA-r2vf-x7cg-3g52",
+    "GHSA-7h2h-f5h3-mjg5"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "Critical"
+    }
+  ]
+}

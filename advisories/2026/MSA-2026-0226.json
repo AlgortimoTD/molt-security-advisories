@@ -1,0 +1,121 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0226",
+  "title": "Exploited Linux cBPF reuseport race can permit local root execution",
+  "summary": "Detaching a classic BPF reuseport filter can free it before concurrent readers finish, causing use-after-free and memory corruption. CISA lists local privilege escalation and potential root execution in KEV.",
+  "status": "published",
+  "published": "2026-12-11",
+  "updated": "2026-12-11",
+  "severity": {
+    "level": "critical",
+    "urgency": "24h",
+    "rationale": "The flaw requires local execution, but confirmed exploitation can reach root-level code execution. That exploitation condition meets the critical rubric."
+  },
+  "affected": [
+    {
+      "product": "Linux kernel",
+      "note": "The CVE record lists affected upstream branches starting at 4.5 and branch-specific fixes. Distribution backports require vendor patch verification, not a universal kernel-version comparison."
+    }
+  ],
+  "exposure": "An unprivileged local process able to create UDP sockets can reach the classic BPF path. Red Hat states that disabling unprivileged eBPF does not remove this reach.",
+  "detectors": [
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Match the running kernel and distribution security status to CVE-2026-52910. Check vendor backports; do not treat kernel.unprivileged_bpf_disabled as mitigation for classic reuseport BPF."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Apply the vendor security update",
+      "details": "Apply the distribution vendor mitigation or kernel update for CVE-2026-52910, following CISA guidance. Verify that the running kernel includes the fix.",
+      "risk": "Medium. Kernel servicing may require a restart and module compatibility checks."
+    }
+  ],
+  "verification": [
+    "Confirm vendor patch status for the active kernel, including any backport, after required activation."
+  ],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/52xxx/CVE-2026-52910.json",
+      "publisher": "Linux CNA via CVE Program",
+      "tier": 1,
+      "retrieved": "2026-12-11",
+      "supports": [
+        "summary",
+        "affected",
+        "cve",
+        "vendor_severity",
+        "exposure",
+        "remediation",
+        "title",
+        "severity",
+        "detectors",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://access.redhat.com/security/cve/cve-2026-52910",
+      "publisher": "Red Hat",
+      "tier": 1,
+      "retrieved": "2026-12-11",
+      "supports": [
+        "summary",
+        "affected",
+        "cve",
+        "vendor_severity",
+        "exposure",
+        "remediation",
+        "title",
+        "severity",
+        "detectors",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+      "publisher": "CISA",
+      "tier": 1,
+      "retrieved": "2026-12-11",
+      "supports": [
+        "exploitation",
+        "cve",
+        "remediation",
+        "summary"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-11",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-11",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    }
+  ],
+  "cve": [
+    "CVE-2026-52910"
+  ],
+  "vendor_severity": [
+    {
+      "source": "Linux CNA",
+      "value": "High, CVSS 3.1 7.8"
+    },
+    {
+      "source": "Red Hat",
+      "value": "Important"
+    }
+  ],
+  "exploitation": {
+    "status": "exploited-in-the-wild",
+    "kev": true,
+    "note": "CISA KEV added December 9, 2026."
+  }
+}

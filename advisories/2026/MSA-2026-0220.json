@@ -1,0 +1,146 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0220",
+  "title": "Bracex patterns can bypass expansion limits or exhaust CPU and stack",
+  "summary": "Literal nesting can exhaust recursion, empty comma slots evade result counting, and unmatched braces cause exponential reparsing. The expansion limit does not bound these paths.",
+  "status": "published",
+  "published": "2026-12-11",
+  "updated": "2026-12-11",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "Untrusted patterns can crash or stall a developer tool or worker. The documented impact is availability loss, meeting the medium rubric."
+  },
+  "affected": [
+    {
+      "product": "bracex",
+      "ecosystem": "PyPI",
+      "fixed": "2.7",
+      "note": "Literal recursion and empty-slot counting: <=2.6, patched 2.7."
+    },
+    {
+      "product": "bracex",
+      "ecosystem": "PyPI",
+      "fixed": "3.0",
+      "note": "Unbalanced-brace reparsing: database range <3.0, patched 3.0."
+    }
+  ],
+  "exposure": "Relevant to expand, iexpand and the command line when processing attacker-controlled patterns. Raising the Python recursion limit can turn recursion failures into process crashes. Many empty comma slots can also crash the process with a segmentation fault at any expansion limit, including limit=1.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "PyPI",
+        "name": "bracex",
+        "ranges": [
+          {
+            "fixed": "3.0"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Apply the security fix",
+      "details": "Upgrade to 3.0 or later to cover all three listed issues.",
+      "risk": "Medium. A major release may change pattern handling."
+    }
+  ],
+  "verification": [
+    "Confirm the resolved version and test ordinary patterns and bounded malformed input in isolation."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-88pj-cgpg-492r",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-11",
+      "supports": [
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "exposure",
+        "remediation",
+        "title",
+        "severity",
+        "detectors",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-q3p5-v4g2-85hm",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-11",
+      "supports": [
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "exposure",
+        "remediation",
+        "title",
+        "severity",
+        "detectors",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-f5rx-pv38-28f9",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-11",
+      "supports": [
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "exposure",
+        "remediation",
+        "title",
+        "severity",
+        "detectors",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-11",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-11",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    },
+    {
+      "date": "2026-12-11",
+      "change": "Clarified that empty comma slots can crash Python at any expansion limit without raising the recursion limit."
+    }
+  ],
+  "cve": [
+    "CVE-2026-62980",
+    "CVE-2026-62981",
+    "CVE-2026-63185"
+  ],
+  "ghsa": [
+    "GHSA-88pj-cgpg-492r",
+    "GHSA-q3p5-v4g2-85hm",
+    "GHSA-f5rx-pv38-28f9"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ]
+}

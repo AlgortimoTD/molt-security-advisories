@@ -1,0 +1,119 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0219",
+  "title": "Kargo generic resource endpoints bypass delegated RBAC escalation checks",
+  "summary": "Generic resource creation and update use server authority without the dedicated RBAC escalation checks. Delegated RBAC managers can gain project privileges, including access to repository and registry credentials.",
+  "status": "published",
+  "published": "2026-12-11",
+  "updated": "2026-12-11",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "A compromised account holding an administrator-created custom RBAC-management role is required. Default non-admin roles cannot trigger it, so the uncommon configuration meets the medium rubric."
+  },
+  "affected": [
+    {
+      "product": "github.com/akuity/kargo",
+      "ecosystem": "Go",
+      "introduced": "0.1.0",
+      "fixed": "1.9.10"
+    },
+    {
+      "product": "github.com/akuity/kargo",
+      "ecosystem": "Go",
+      "introduced": "1.10.0",
+      "fixed": "1.10.9"
+    },
+    {
+      "product": "github.com/akuity/kargo",
+      "ecosystem": "Go",
+      "introduced": "1.11.0",
+      "fixed": "1.11.12"
+    }
+  ],
+  "exposure": "Project escalation stays within the delegated project. Cluster-wide escalation additionally needs externally granted cluster RBAC-management rights. The vendor reports no known exploitation in the wild.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "Go",
+        "name": "github.com/akuity/kargo",
+        "ranges": [
+          {
+            "introduced": "0.1.0",
+            "fixed": "1.9.10"
+          },
+          {
+            "introduced": "1.10.0",
+            "fixed": "1.10.9"
+          },
+          {
+            "introduced": "1.11.0",
+            "fixed": "1.11.12"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Apply the security fix",
+      "details": "Upgrade the applicable branch to 1.9.10, 1.10.9 or 1.11.12. Until then restrict RBAC resource management to intended project administrators.",
+      "risk": "Medium. Stricter permission checks can reject delegated operations."
+    }
+  ],
+  "verification": [
+    "Verify the running version and rejection of attempts to confer permissions the requester lacks."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-xx8h-gw9m-m95p",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-11",
+      "supports": [
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "exposure",
+        "remediation",
+        "title",
+        "severity",
+        "detectors",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-11",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-11",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    },
+    {
+      "date": "2026-12-11",
+      "change": "Added the compromised-account precondition and the vendor statement of no known exploitation in the wild."
+    }
+  ],
+  "cve": [
+    "CVE-2026-77624"
+  ],
+  "ghsa": [
+    "GHSA-xx8h-gw9m-m95p"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "Critical"
+    }
+  ]
+}
