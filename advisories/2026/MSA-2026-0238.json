@@ -1,0 +1,125 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0238",
+  "title": "Chrome Extended Stable backports critical Canvas, ANGLE and Dawn fixes",
+  "summary": "Google lists critical Canvas, ANGLE and Dawn fixes in Extended Stable 156.0.8078.149 for Windows and Mac. CNA descriptions identify Canvas execution inside the sandbox, potential ANGLE execution outside it, and Android Dawn execution outside it.",
+  "status": "published",
+  "published": "2026-12-12",
+  "updated": "2026-12-12",
+  "severity": {
+    "level": "critical",
+    "urgency": "24h",
+    "rationale": "The ANGLE flaw potentially executes code outside the sandbox from crafted HTML. Agent browsers processing untrusted pages meet the critical rubric."
+  },
+  "affected": [
+    {
+      "product": "Google Chrome Extended Stable on Windows and Mac",
+      "fixed": "156.0.8078.149",
+      "note": "Google lists CVE-2026-141683, CVE-2026-141692 and CVE-2026-147989 among the backports."
+    }
+  ],
+  "exposure": "Browsers must process crafted HTML. The Android Dawn description must not be treated as proof of a desktop sandbox escape.",
+  "detectors": [
+    {
+      "type": "manual",
+      "context": "browsing",
+      "params": {
+        "instructions": "Identify Windows and Mac Extended Stable installations and compare the running executable version against 156.0.8078.149. Use a branch-specific advisory for other channels."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Apply the security update",
+      "details": "Update Windows and Mac Extended Stable installations to 156.0.8078.149 or later and relaunch.",
+      "risk": "Low to medium. Restart the component and check compatibility."
+    }
+  ],
+  "verification": [
+    "Read the active browser version after relaunch and confirm automation uses the updated executable."
+  ],
+  "sources": [
+    {
+      "url": "https://chromereleases.googleblog.com/2026/12/extended-stable-update-for-desktop_01679392821.html",
+      "publisher": "Google Chrome",
+      "tier": 1,
+      "retrieved": "2026-12-12",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/141xxx/CVE-2026-141683.json",
+      "publisher": "Google CNA via CVE Program",
+      "tier": 1,
+      "retrieved": "2026-12-12",
+      "supports": [
+        "summary",
+        "cve",
+        "vendor_severity",
+        "severity",
+        "exposure"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/141xxx/CVE-2026-141692.json",
+      "publisher": "Google CNA via CVE Program",
+      "tier": 1,
+      "retrieved": "2026-12-12",
+      "supports": [
+        "summary",
+        "cve",
+        "vendor_severity",
+        "severity",
+        "exposure"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/147xxx/CVE-2026-147989.json",
+      "publisher": "Google CNA via CVE Program",
+      "tier": 1,
+      "retrieved": "2026-12-12",
+      "supports": [
+        "summary",
+        "cve",
+        "vendor_severity",
+        "severity",
+        "exposure"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-12",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-12",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    }
+  ],
+  "cve": [
+    "CVE-2026-141683",
+    "CVE-2026-141692",
+    "CVE-2026-147989"
+  ],
+  "vendor_severity": [
+    {
+      "source": "Google Chrome",
+      "value": "Critical"
+    }
+  ]
+}
