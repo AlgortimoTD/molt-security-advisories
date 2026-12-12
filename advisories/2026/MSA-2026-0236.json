@@ -1,0 +1,94 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0236",
+  "title": "go-openapi YAML alias expansion can crash specification consumers",
+  "summary": "YAMLToJSON repeatedly expands aliased nodes without memoization. A crafted YAML specification can trigger a fatal process crash in consumers that validate or import untrusted specifications.",
+  "status": "published",
+  "published": "2026-12-12",
+  "updated": "2026-12-12",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "The attacker must get YAML processed by the affected converter. Impact is denial of service to that process, meeting the medium rubric."
+  },
+  "affected": [
+    {
+      "product": "github.com/go-openapi/swag/yamlutils",
+      "ecosystem": "Go",
+      "fixed": "0.27.1",
+      "note": "Affected through 0.27.0."
+    }
+  ],
+  "exposure": "Developer or service workflows that pass attacker-controlled specifications to YAMLToJSON are exposed.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "Go",
+        "name": "github.com/go-openapi/swag/yamlutils",
+        "ranges": [
+          {
+            "fixed": "0.27.1"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Apply the security update",
+      "details": "Upgrade github.com/go-openapi/swag/yamlutils to 0.27.1 or later.",
+      "risk": "Low to medium. Restart the component and check compatibility."
+    }
+  ],
+  "verification": [
+    "Confirm the resolved dependency version and run specification import checks in an isolated process."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-hwp8-w8pv-xq8f",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-12",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-12",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-12",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    }
+  ],
+  "ghsa": [
+    "GHSA-hwp8-w8pv-xq8f"
+  ],
+  "cve": [
+    "CVE-2026-85280"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ]
+}

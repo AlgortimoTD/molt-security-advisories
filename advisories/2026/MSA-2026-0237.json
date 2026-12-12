@@ -1,0 +1,207 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0237",
+  "title": "Exploited Vite virtual-module injection permits development-server code execution",
+  "summary": "Crafted HTTP module identifiers inject code into Vite virtual modules. Network-exposed development servers can execute injected code and disclose files outside the serving allowlist.",
+  "status": "published",
+  "published": "2026-12-12",
+  "updated": "2026-12-12",
+  "severity": {
+    "level": "critical",
+    "urgency": "24h",
+    "rationale": "Explicit network exposure is required. CISA confirms exploitation of this code-execution vulnerability, raising urgency to critical."
+  },
+  "affected": [
+    {
+      "product": "vite",
+      "ecosystem": "npm",
+      "fixed": "6.4.6",
+      "introduced": "4.0.0"
+    },
+    {
+      "product": "vite",
+      "ecosystem": "npm",
+      "fixed": "7.3.8",
+      "introduced": "7.0.0"
+    },
+    {
+      "product": "vite",
+      "ecosystem": "npm",
+      "fixed": "8.1.7",
+      "introduced": "8.0.0"
+    },
+    {
+      "product": "vite",
+      "ecosystem": "npm",
+      "fixed": "8.2.5",
+      "introduced": "8.2.0"
+    },
+    {
+      "product": "vite",
+      "ecosystem": "npm",
+      "fixed": "8.3.7",
+      "introduced": "8.3.0"
+    },
+    {
+      "product": "vite-plus",
+      "ecosystem": "npm",
+      "fixed": "1.5.1"
+    }
+  ],
+  "exposure": "The dev server must be explicitly exposed through --host or server.host.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "vite",
+        "ranges": [
+          {
+            "introduced": "4.0.0",
+            "fixed": "6.4.6"
+          }
+        ]
+      }
+    },
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "vite",
+        "ranges": [
+          {
+            "introduced": "7.0.0",
+            "fixed": "7.3.8"
+          }
+        ]
+      }
+    },
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "vite",
+        "ranges": [
+          {
+            "introduced": "8.0.0",
+            "fixed": "8.1.7"
+          }
+        ]
+      }
+    },
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "vite",
+        "ranges": [
+          {
+            "introduced": "8.2.0",
+            "fixed": "8.2.5"
+          }
+        ]
+      }
+    },
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "vite",
+        "ranges": [
+          {
+            "introduced": "8.3.0",
+            "fixed": "8.3.7"
+          }
+        ]
+      }
+    },
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "vite-plus",
+        "ranges": [
+          {
+            "fixed": "1.5.1"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Apply the security update",
+      "details": "Upgrade to the fixed release for the installed branch: 6.4.6, 7.3.8, 8.1.7, 8.2.5 or 8.3.7; vite-plus users need 1.5.1.",
+      "risk": "Low to medium. Restart the component and check compatibility."
+    }
+  ],
+  "verification": [
+    "Confirm resolved versions and restart development servers; inspect whether network exposure is necessary."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+      "publisher": "Vite",
+      "tier": 1,
+      "retrieved": "2026-12-12",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+      "publisher": "CISA",
+      "tier": 1,
+      "retrieved": "2026-12-12",
+      "supports": [
+        "exploitation"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-12",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-12",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    }
+  ],
+  "ghsa": [
+    "GHSA-p4f5-76q4-ffq7"
+  ],
+  "cve": [
+    "CVE-2026-140097"
+  ],
+  "vendor_severity": [
+    {
+      "source": "Vite",
+      "value": "Critical"
+    }
+  ],
+  "exploitation": {
+    "status": "exploited-in-the-wild",
+    "kev": true,
+    "note": "CISA added the vulnerability on 2026-12-11."
+  }
+}
