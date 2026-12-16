@@ -1,0 +1,115 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0242",
+  "title": "Coder VS Code workspace settings can execute attacker commands",
+  "summary": "A malicious repository can override Coder extension settings to execute shell commands with the developer user privileges. Workspace Trust does not prevent this path. Other settings can redirect CLI downloads or weaken TLS controls.",
+  "status": "published",
+  "published": "2026-12-16",
+  "updated": "2026-12-16",
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-16",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-16",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    }
+  ],
+  "cve": [
+    "CVE-2026-69154"
+  ],
+  "ghsa": [
+    "GHSA-9q2g-22gh-hmgg"
+  ],
+  "severity": {
+    "level": "high",
+    "urgency": "72h",
+    "rationale": "An external attacker must get a developer or agent to open a malicious workspace with the extension enabled. Repository processing is common in agent environments and can result in host command execution."
+  },
+  "vendor_severity": [
+    {
+      "source": "Coder",
+      "value": "High"
+    }
+  ],
+  "affected": [
+    {
+      "product": "Coder VS Code extension (coder.coder-remote)",
+      "ecosystem": "VS Code Marketplace",
+      "introduced": "0.1.20",
+      "fixed": "1.14.6",
+      "note": "Versions at or above 0.1.20 and below 1.14.6 are affected."
+    }
+  ],
+  "exposure": "The extension must activate and consume attacker-controlled workspace settings, including coder.headerCommand or coder.tlsCertRefreshCommand. The vendor states that untrusted workspaces are affected too.",
+  "detectors": [
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Read the installed coder.coder-remote VS Code extension version. Versions from 0.1.20 through those below 1.14.6 are affected; check each extension installation used to open repositories."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Update or disable the extension",
+      "details": "Upgrade to 1.14.6 or later. Until then, disable or uninstall the extension before opening untrusted repositories.",
+      "risk": "Updating may change workspace configuration behavior; disabling interrupts Coder integration."
+    }
+  ],
+  "verification": [
+    "Confirm the installed extension version is 1.14.6 or later. The fix scopes sensitive settings to machine or application values so workspace overrides are ignored."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/coder/vscode-coder/security/advisories/GHSA-9q2g-22gh-hmgg",
+      "publisher": "Coder",
+      "tier": 1,
+      "retrieved": "2026-12-16",
+      "supports": [
+        "title",
+        "summary",
+        "ghsa",
+        "affected",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification",
+        "cve"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-9q2g-22gh-hmgg",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-16",
+      "supports": [
+        "title",
+        "summary",
+        "ghsa",
+        "affected",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification",
+        "cve"
+      ]
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-9q2g-22gh-hmgg",
+      "kind": "feed",
+      "seen": "2026-12-16"
+    }
+  ]
+}
