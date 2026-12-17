@@ -1,0 +1,122 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0248",
+  "title": "vLLM oversized image decoding can exhaust server memory",
+  "summary": "Images with excessive dimensions can exhaust memory during multimodal decoding and terminate an API worker, interrupting other requests.",
+  "status": "published",
+  "published": "2026-12-17",
+  "updated": "2026-12-17",
+  "cve": [
+    "CVE-2026-59719"
+  ],
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "An outside image submitter can disrupt a model service that accepts untrusted images. The documented impact is denial of service, so the feed rates it medium."
+  },
+  "affected": [
+    {
+      "product": "vllm",
+      "ecosystem": "PyPI",
+      "fixed": "0.25.0",
+      "note": "Versions below 0.25.0 are affected."
+    }
+  ],
+  "exposure": "Deployments accepting user-supplied images reach the vulnerable multimodal loader.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "PyPI",
+        "name": "vllm",
+        "ranges": [
+          {
+            "fixed": "0.25.0"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Apply the security update",
+      "details": "Upgrade to vllm 0.25.0 or a supported later release. Keep a finite VLLM_MAX_IMAGE_PIXELS limit enabled.",
+      "risk": "Medium. Restarting can interrupt service; check compatibility."
+    }
+  ],
+  "verification": [
+    "Confirm the running version and finite pixel limit; test normal image requests and limit rejection with bounded harmless inputs."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-v267-gpq6-pvhv",
+      "publisher": "vLLM",
+      "tier": 1,
+      "retrieved": "2026-12-17",
+      "supports": [
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-v267-gpq6-pvhv",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-17",
+      "supports": [
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "vendor_severity": [
+    {
+      "source": "vLLM",
+      "value": "Moderate"
+    },
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High, CVSS 4.0 8.2"
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-17",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-17",
+      "change": "Initial record drafted from directly inspected primary sources for independent review."
+    }
+  ],
+  "ghsa": [
+    "GHSA-v267-gpq6-pvhv"
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-v267-gpq6-pvhv",
+      "kind": "feed",
+      "seen": "2026-12-17"
+    }
+  ]
+}

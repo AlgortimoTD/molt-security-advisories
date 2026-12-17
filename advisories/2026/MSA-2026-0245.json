@@ -1,0 +1,106 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0245",
+  "title": "Exploited Argo CD settings endpoint discloses the password pattern",
+  "summary": "The unauthenticated settings endpoint exposes passwordPattern while hiding other sensitive settings. CISA lists this information-disclosure vulnerability as exploited.",
+  "status": "published",
+  "published": "2026-12-17",
+  "updated": "2026-12-17",
+  "cve": [
+    "CVE-2024-37152"
+  ],
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "An outside attacker can read a password policy without authentication. The documented concrete disclosure is limited to passwordPattern; exploitation raises this limited disclosure from low to medium."
+  },
+  "affected": [
+    {
+      "product": "Argo CD",
+      "note": "The vendor identifies v2.9.3+6eba5be as affected and lists fixes in 2.9.17, 2.10.12 and 2.11.3; its advisory does not state a complete affected range."
+    }
+  ],
+  "exposure": "An attacker must reach /api/v1/settings. The advisory does not establish disclosure of passwords, tokens or all deployment settings.",
+  "detectors": [
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Check the server version against vendor fixes; verify unauthenticated settings responses do not expose passwordPattern."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Apply the security update",
+      "details": "Upgrade to a supported release containing the 2.9.17, 2.10.12 or 2.11.3 branch fix.",
+      "risk": "Medium. Restarting can interrupt service; check compatibility."
+    }
+  ],
+  "verification": [
+    "Confirm the deployed version and verify passwordPattern is absent from unauthenticated settings responses."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-87p9-x75h-p4j2",
+      "publisher": "Argo Project",
+      "tier": 1,
+      "retrieved": "2026-12-17",
+      "supports": [
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+      "publisher": "CISA",
+      "tier": 1,
+      "retrieved": "2026-12-17",
+      "supports": [
+        "exploitation"
+      ]
+    }
+  ],
+  "vendor_severity": [
+    {
+      "source": "Argo Project",
+      "value": "Moderate, CVSS 3.1 5.3"
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6.1-sol",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-17",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-17",
+      "change": "Initial record drafted from directly inspected primary sources for independent review."
+    }
+  ],
+  "ghsa": [
+    "GHSA-87p9-x75h-p4j2"
+  ],
+  "exploitation": {
+    "status": "exploited-in-the-wild",
+    "kev": true,
+    "note": "CISA added this vulnerability on 2026-12-16."
+  },
+  "discovery": [
+    {
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-37152",
+      "kind": "feed",
+      "seen": "2026-12-17"
+    }
+  ]
+}
