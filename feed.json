@@ -2,7 +2,7 @@
   "schema": "msa-feed/1",
   "publisher": "MOLT Security Advisories",
   "homepage": "https://github.com/AlgortimoTD/molt-security-advisories",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "advisories": [
     {
       "schema": "msa/1",
@@ -26049,6 +26049,552 @@
           "url": "https://github.com/advisories/GHSA-9q2g-22gh-hmgg",
           "kind": "feed",
           "seen": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0244",
+      "title": "Exploited Tomcat trailer parsing permits HTTP request smuggling",
+      "summary": "Invalid HTTP trailer headers can make Tomcat interpret one request as several when deployed behind a reverse proxy. CISA lists this request-smuggling vulnerability as exploited.",
+      "status": "published",
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "cve": [
+        "CVE-2023-45648"
+      ],
+      "severity": {
+        "level": "high",
+        "urgency": "72h",
+        "rationale": "An outside attacker can submit crafted requests to a vulnerable server behind a reverse proxy. This conditional request-smuggling issue is raised from medium to high because CISA confirms exploitation."
+      },
+      "affected": [
+        {
+          "product": "Apache Tomcat",
+          "introduced": "8.5.0",
+          "fixed": "8.5.94"
+        },
+        {
+          "product": "Apache Tomcat",
+          "introduced": "9.0.0-M1",
+          "fixed": "9.0.81"
+        },
+        {
+          "product": "Apache Tomcat",
+          "introduced": "10.1.0-M1",
+          "fixed": "10.1.14"
+        },
+        {
+          "product": "Apache Tomcat",
+          "introduced": "11.0.0-M1",
+          "fixed": "11.0.0-M12"
+        }
+      ],
+      "exposure": "Exposure requires vulnerable Tomcat processing HTTP requests behind a reverse proxy.",
+      "detectors": [
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "Check the deployed Tomcat branch and version, including embedded copies, and whether a reverse proxy fronts it."
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Apply the security update",
+          "details": "Use a supported patched Tomcat release. This flaw was fixed in 8.5.94, 9.0.81, 10.1.14 and 11.0.0-M12; 8.5 is end of life and should migrate to a supported line.",
+          "risk": "Medium. Restarting can interrupt service; check compatibility."
+        }
+      ],
+      "verification": [
+        "Confirm the running version and test the affected workflow with harmless inputs."
+      ],
+      "sources": [
+        {
+          "url": "https://tomcat.apache.org/security-9.html",
+          "publisher": "Apache Tomcat",
+          "tier": 1,
+          "retrieved": "2026-12-17",
+          "supports": [
+            "summary",
+            "affected",
+            "cve",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://tomcat.apache.org/security-10.html",
+          "publisher": "Apache Tomcat",
+          "tier": 1,
+          "retrieved": "2026-12-17",
+          "supports": [
+            "summary",
+            "affected",
+            "cve",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://tomcat.apache.org/security-8.html",
+          "publisher": "Apache Tomcat",
+          "tier": 1,
+          "retrieved": "2026-12-17",
+          "supports": [
+            "summary",
+            "affected",
+            "cve",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://tomcat.apache.org/security-11.html",
+          "publisher": "Apache Tomcat",
+          "tier": 1,
+          "retrieved": "2026-12-17",
+          "supports": [
+            "summary",
+            "affected",
+            "cve",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "publisher": "CISA",
+          "tier": 1,
+          "retrieved": "2026-12-17",
+          "supports": [
+            "exploitation"
+          ]
+        }
+      ],
+      "vendor_severity": [
+        {
+          "source": "Apache Tomcat",
+          "value": "Important"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-17",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-17",
+          "change": "Initial record drafted from directly inspected primary sources for independent review."
+        },
+        {
+          "date": "2026-12-17",
+          "change": "Added the vendor-confirmed Tomcat 11.0.0-M1 through M11 affected range and M12 fix, including remediation and primary evidence; removed unsupported GHSA field mappings."
+        }
+      ],
+      "exploitation": {
+        "status": "exploited-in-the-wild",
+        "kev": true,
+        "note": "CISA added this vulnerability on 2026-12-16."
+      },
+      "discovery": [
+        {
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2023-45648",
+          "kind": "feed",
+          "seen": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0245",
+      "title": "Exploited Argo CD settings endpoint discloses the password pattern",
+      "summary": "The unauthenticated settings endpoint exposes passwordPattern while hiding other sensitive settings. CISA lists this information-disclosure vulnerability as exploited.",
+      "status": "published",
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "cve": [
+        "CVE-2024-37152"
+      ],
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "An outside attacker can read a password policy without authentication. The documented concrete disclosure is limited to passwordPattern; exploitation raises this limited disclosure from low to medium."
+      },
+      "affected": [
+        {
+          "product": "Argo CD",
+          "note": "The vendor identifies v2.9.3+6eba5be as affected and lists fixes in 2.9.17, 2.10.12 and 2.11.3; its advisory does not state a complete affected range."
+        }
+      ],
+      "exposure": "An attacker must reach /api/v1/settings. The advisory does not establish disclosure of passwords, tokens or all deployment settings.",
+      "detectors": [
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "Check the server version against vendor fixes; verify unauthenticated settings responses do not expose passwordPattern."
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Apply the security update",
+          "details": "Upgrade to a supported release containing the 2.9.17, 2.10.12 or 2.11.3 branch fix.",
+          "risk": "Medium. Restarting can interrupt service; check compatibility."
+        }
+      ],
+      "verification": [
+        "Confirm the deployed version and verify passwordPattern is absent from unauthenticated settings responses."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-87p9-x75h-p4j2",
+          "publisher": "Argo Project",
+          "tier": 1,
+          "retrieved": "2026-12-17",
+          "supports": [
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "publisher": "CISA",
+          "tier": 1,
+          "retrieved": "2026-12-17",
+          "supports": [
+            "exploitation"
+          ]
+        }
+      ],
+      "vendor_severity": [
+        {
+          "source": "Argo Project",
+          "value": "Moderate, CVSS 3.1 5.3"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-17",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-17",
+          "change": "Initial record drafted from directly inspected primary sources for independent review."
+        }
+      ],
+      "ghsa": [
+        "GHSA-87p9-x75h-p4j2"
+      ],
+      "exploitation": {
+        "status": "exploited-in-the-wild",
+        "kev": true,
+        "note": "CISA added this vulnerability on 2026-12-16."
+      },
+      "discovery": [
+        {
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-37152",
+          "kind": "feed",
+          "seen": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0247",
+      "title": "Exploited Next.js middleware flaw bypasses authorization checks",
+      "summary": "Requests can bypass application authorization checks implemented in Next.js middleware. CISA lists the vulnerability as exploited; Vercel-hosted deployments are automatically protected.",
+      "status": "published",
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "cve": [
+        "CVE-2025-29927"
+      ],
+      "severity": {
+        "level": "high",
+        "urgency": "72h",
+        "rationale": "An outside attacker can bypass authorization when middleware enforces it. This conditional application access-control flaw is raised from medium to high because CISA confirms exploitation."
+      },
+      "affected": [
+        {
+          "product": "next",
+          "ecosystem": "npm",
+          "introduced": "11.1.4",
+          "fixed": "12.3.5"
+        },
+        {
+          "product": "next",
+          "ecosystem": "npm",
+          "introduced": "13.0.0",
+          "fixed": "13.5.9"
+        },
+        {
+          "product": "next",
+          "ecosystem": "npm",
+          "introduced": "14.0.0",
+          "fixed": "14.2.25"
+        },
+        {
+          "product": "next",
+          "ecosystem": "npm",
+          "introduced": "15.0.0",
+          "fixed": "15.2.3"
+        }
+      ],
+      "exposure": "Applications relying on middleware for authorization are exposed. Vercel-hosted deployments are automatically protected.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "npm",
+            "name": "next",
+            "ranges": [
+              {
+                "introduced": "11.1.4",
+                "fixed": "12.3.5"
+              },
+              {
+                "introduced": "13.0.0",
+                "fixed": "13.5.9"
+              },
+              {
+                "introduced": "14.0.0",
+                "fixed": "14.2.25"
+              },
+              {
+                "introduced": "15.0.0",
+                "fixed": "15.2.3"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Apply the security update",
+          "details": "Install a supported release containing the branch fix: 12.3.5, 13.5.9, 14.2.25 or 15.2.3. Until patched, block external requests carrying x-middleware-subrequest; use this workaround for 11.x.",
+          "risk": "Medium. Restarting can interrupt service; check compatibility."
+        }
+      ],
+      "verification": [
+        "Confirm resolved versions, restart the application and verify protected routes require authorization."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/vercel/next.js/security/advisories/GHSA-f82v-jwr5-mffw",
+          "publisher": "Vercel Next.js",
+          "tier": 1,
+          "retrieved": "2026-12-17",
+          "supports": [
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "publisher": "CISA",
+          "tier": 1,
+          "retrieved": "2026-12-17",
+          "supports": [
+            "exploitation"
+          ]
+        }
+      ],
+      "vendor_severity": [
+        {
+          "source": "Vercel Next.js",
+          "value": "Critical, CVSS 3.1 9.1"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-17",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-17",
+          "change": "Initial record drafted from directly inspected primary sources for independent review."
+        }
+      ],
+      "ghsa": [
+        "GHSA-f82v-jwr5-mffw"
+      ],
+      "exploitation": {
+        "status": "exploited-in-the-wild",
+        "kev": true,
+        "note": "CISA added this vulnerability on 2026-12-16."
+      },
+      "discovery": [
+        {
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-29927",
+          "kind": "feed",
+          "seen": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0248",
+      "title": "vLLM oversized image decoding can exhaust server memory",
+      "summary": "Images with excessive dimensions can exhaust memory during multimodal decoding and terminate an API worker, interrupting other requests.",
+      "status": "published",
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "cve": [
+        "CVE-2026-59719"
+      ],
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "An outside image submitter can disrupt a model service that accepts untrusted images. The documented impact is denial of service, so the feed rates it medium."
+      },
+      "affected": [
+        {
+          "product": "vllm",
+          "ecosystem": "PyPI",
+          "fixed": "0.25.0",
+          "note": "Versions below 0.25.0 are affected."
+        }
+      ],
+      "exposure": "Deployments accepting user-supplied images reach the vulnerable multimodal loader.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "PyPI",
+            "name": "vllm",
+            "ranges": [
+              {
+                "fixed": "0.25.0"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Apply the security update",
+          "details": "Upgrade to vllm 0.25.0 or a supported later release. Keep a finite VLLM_MAX_IMAGE_PIXELS limit enabled.",
+          "risk": "Medium. Restarting can interrupt service; check compatibility."
+        }
+      ],
+      "verification": [
+        "Confirm the running version and finite pixel limit; test normal image requests and limit rejection with bounded harmless inputs."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-v267-gpq6-pvhv",
+          "publisher": "vLLM",
+          "tier": 1,
+          "retrieved": "2026-12-17",
+          "supports": [
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-v267-gpq6-pvhv",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-17",
+          "supports": [
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "vendor_severity": [
+        {
+          "source": "vLLM",
+          "value": "Moderate"
+        },
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High, CVSS 4.0 8.2"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6.1-sol",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-17",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-17",
+          "change": "Initial record drafted from directly inspected primary sources for independent review."
+        }
+      ],
+      "ghsa": [
+        "GHSA-v267-gpq6-pvhv"
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-v267-gpq6-pvhv",
+          "kind": "feed",
+          "seen": "2026-12-17"
         }
       ]
     }
