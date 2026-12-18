@@ -1,0 +1,118 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0251",
+  "title": "PHP mysqlnd gb18030 escaping bypass permits SQL injection",
+  "summary": "Invalid gb18030 input can bypass mysqlnd escaping, allowing an unauthenticated attacker to alter queries, read or modify data, and bypass SQL checks.",
+  "status": "published",
+  "published": "2026-12-18",
+  "updated": "2026-12-18",
+  "cve": [
+    "CVE-2026-151070"
+  ],
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "Outside request senders can inject SQL when a gb18030 connection uses affected escaping. The uncommon connection character set limits exposure, setting medium urgency despite serious database impact."
+  },
+  "affected": [
+    {
+      "product": "PHP mysqlnd 8.2",
+      "fixed": "8.2.37",
+      "note": "< 8.2.37"
+    },
+    {
+      "product": "PHP mysqlnd 8.3",
+      "fixed": "8.3.38",
+      "note": ">= 8.3.0, < 8.3.38"
+    },
+    {
+      "product": "PHP mysqlnd 8.4",
+      "fixed": "8.4.29",
+      "note": ">= 8.4.0, < 8.4.29"
+    },
+    {
+      "product": "PHP mysqlnd 8.5",
+      "fixed": "8.5.14",
+      "note": ">= 8.5.0, < 8.5.14"
+    },
+    {
+      "product": "PHP mysqlnd 8.6",
+      "fixed": "8.6.1",
+      "note": ">= 8.6.0, < 8.6.1"
+    }
+  ],
+  "exposure": "Requires gb18030 connections and mysqli escaping, PDO::quote or emulated prepared statements. Server-side prepared statements and other connection character sets are unaffected. PDO_MySQL built against libmysqlclient uses that library for escaping; the PHP mysqlnd patch does not fix that build, which also needs an updated client library.",
+  "detectors": [
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Check the PHP runtime branch and component configuration. Fixed releases are 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1. For distribution packages, check vendor backport revisions. Check the connection character set and prepared-statement mode. Identify whether PDO_MySQL uses mysqlnd or libmysqlclient. For libmysqlclient builds, check the client library security update separately; the PHP version alone does not establish remediation."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Install the security update",
+      "details": "For mysqlnd, upgrade the corresponding PHP branch to 8.2.37, 8.3.38, 8.4.29, 8.5.14 or 8.6.1 and restart workers. PDO_MySQL linked against libmysqlclient also requires an updated MySQL client library; the PHP patch does not change that library. Until updated, explicitly use utf8mb4 connections or server-side prepared statements.",
+      "risk": "Medium. Check charset conversion and query compatibility."
+    }
+  ],
+  "verification": [
+    "Confirm the running worker version or distribution security backport. For PDO_MySQL linked against libmysqlclient, also confirm the loaded client library contains its security fix. Test ordinary application requests."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-2pc2-jj6q-5rph",
+      "publisher": "PHP",
+      "tier": 1,
+      "retrieved": "2026-12-18",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification",
+        "ghsa",
+        "vendor_severity"
+      ]
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://radar.cloudflare.com/zero-wire/php-december-2026-security-release",
+      "kind": "feed",
+      "seen": "2026-12-18"
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-18",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-18",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    },
+    {
+      "date": "2026-12-18",
+      "change": "Clarified that PDO_MySQL using libmysqlclient requires a separate client-library update, and added driver and loaded-library checks after independent review."
+    }
+  ],
+  "ghsa": [
+    "GHSA-2pc2-jj6q-5rph"
+  ],
+  "vendor_severity": [
+    {
+      "source": "PHP",
+      "value": "Critical, CVSS 4.0 9.3"
+    }
+  ]
+}

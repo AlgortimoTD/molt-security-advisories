@@ -1,0 +1,114 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0253",
+  "title": "PHP strict-mode file sessions disclose whether paths exist",
+  "summary": "Crafted session IDs let unauthenticated callers distinguish existing files or directories outside session storage. This does not disclose contents or modify those files.",
+  "status": "published",
+  "published": "2026-12-18",
+  "updated": "2026-12-18",
+  "cve": [
+    "CVE-2026-150728"
+  ],
+  "severity": {
+    "level": "low",
+    "urgency": "next-update",
+    "rationale": "Outside callers need the files session handler and non-default strict mode. A known traversable sess_-prefixed directory is also required on POSIX, and the limited path-existence impact warrants low urgency."
+  },
+  "affected": [
+    {
+      "product": "PHP files session handler 8.2",
+      "fixed": "8.2.37",
+      "note": "< 8.2.37"
+    },
+    {
+      "product": "PHP files session handler 8.3",
+      "fixed": "8.3.38",
+      "note": ">= 8.3.0, < 8.3.38"
+    },
+    {
+      "product": "PHP files session handler 8.4",
+      "fixed": "8.4.29",
+      "note": ">= 8.4.0, < 8.4.29"
+    },
+    {
+      "product": "PHP files session handler 8.5",
+      "fixed": "8.5.14",
+      "note": ">= 8.5.0, < 8.5.14"
+    },
+    {
+      "product": "PHP files session handler 8.6",
+      "fixed": "8.6.1",
+      "note": ">= 8.6.0, < 8.6.1"
+    }
+  ],
+  "exposure": "Applications must start file-based sessions with session.use_strict_mode enabled. On POSIX, a known traversable directory starting with sess_ must exist in session storage.",
+  "detectors": [
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Check the PHP runtime branch and component configuration. Fixed releases are 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1. For distribution packages, check vendor backport revisions. Check the session handler, strict mode and storage layout."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Install the security update",
+      "details": "Upgrade the corresponding PHP branch to 8.2.37, 8.3.38, 8.4.29, 8.5.14 or 8.6.1 and restart workers. Keep session storage dedicated to sessions. Do not disable strict mode as a general workaround.",
+      "risk": "Low. Validate session continuity after updating."
+    }
+  ],
+  "verification": [
+    "Confirm the running worker version or distribution security backport and test ordinary application requests."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-8mvj-9vcm-2r68",
+      "publisher": "PHP",
+      "tier": 1,
+      "retrieved": "2026-12-18",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification",
+        "ghsa",
+        "vendor_severity"
+      ]
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://radar.cloudflare.com/zero-wire/php-december-2026-security-release",
+      "kind": "feed",
+      "seen": "2026-12-18"
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-18",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-18",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    }
+  ],
+  "ghsa": [
+    "GHSA-8mvj-9vcm-2r68"
+  ],
+  "vendor_severity": [
+    {
+      "source": "PHP",
+      "value": "Moderate, CVSS 4.0 6.3"
+    }
+  ]
+}
