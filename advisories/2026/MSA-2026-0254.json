@@ -1,0 +1,129 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0254",
+  "title": "Ubuntu curl update fixes credential disclosure, file truncation and transfer flaws",
+  "summary": "The update addresses wrong-account netrc passwords, early-data pin-check leakage, output-file truncation, cookie loading, SSH transfer handling, cross-protocol TLS reuse and memory-safety crashes.",
+  "status": "published",
+  "published": "2026-12-18",
+  "updated": "2026-12-18",
+  "cve": [
+    "CVE-2026-8926",
+    "CVE-2026-111480",
+    "CVE-2026-111481",
+    "CVE-2026-111482",
+    "CVE-2026-111878",
+    "CVE-2026-111950",
+    "CVE-2026-111951",
+    "CVE-2026-111952",
+    "CVE-2026-111954",
+    "CVE-2026-124333",
+    "CVE-2026-124334",
+    "CVE-2026-125700"
+  ],
+  "severity": {
+    "level": "high",
+    "urgency": "72h",
+    "rationale": "Outside servers or network attackers can reach credential or request-data disclosure under documented transfer conditions. Developer download and authentication workflows warrant high urgency."
+  },
+  "affected": [
+    {
+      "product": "Ubuntu curl and libcurl on 26.10",
+      "fixed": "8.20.0-2ubuntu11.2",
+      "note": "Distribution package revision; affected issues vary by Ubuntu release."
+    },
+    {
+      "product": "Ubuntu curl and libcurl on 26.04 LTS",
+      "fixed": "8.18.0-1ubuntu2.9",
+      "note": "Distribution package revision; affected issues vary by Ubuntu release."
+    },
+    {
+      "product": "Ubuntu curl and libcurl on 24.04 LTS",
+      "fixed": "8.5.0-2ubuntu10.17",
+      "note": "Distribution package revision; affected issues vary by Ubuntu release."
+    },
+    {
+      "product": "Ubuntu curl and libcurl on 22.04 LTS",
+      "fixed": "7.81.0-1ubuntu1.32",
+      "note": "Distribution package revision; affected issues vary by Ubuntu release."
+    },
+    {
+      "product": "Ubuntu curl and libcurl on 20.04 LTS",
+      "fixed": "7.68.0-1ubuntu2.25+esm12",
+      "note": "Distribution package revision; affected issues vary by Ubuntu release."
+    },
+    {
+      "product": "Ubuntu curl and libcurl on 18.04 LTS",
+      "fixed": "7.58.0-2ubuntu3.24+esm16",
+      "note": "Distribution package revision; affected issues vary by Ubuntu release."
+    },
+    {
+      "product": "Ubuntu curl and libcurl on 16.04 LTS",
+      "fixed": "7.47.0-1ubuntu2.19+esm23",
+      "note": "Distribution package revision; affected issues vary by Ubuntu release."
+    },
+    {
+      "product": "Ubuntu curl and libcurl on 14.04 LTS",
+      "fixed": "7.35.0-1ubuntu2.20+esm26",
+      "note": "Distribution package revision; affected issues vary by Ubuntu release."
+    }
+  ],
+  "exposure": "Exposure varies by release and transfer features. Wrong-account netrc handling affects 14.04 through 24.04 LTS; pin-check leakage needs early data and a network attacker with a trusted certificate on 26.04/26.10.",
+  "detectors": [
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Compare installed curl/libcurl packages against USN-9886-1 for the Ubuntu release using Debian package version ordering. Check each CVE applicability in the notice."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Install the security update",
+      "details": "Install the release-specific Ubuntu curl/libcurl security packages. Older releases require Ubuntu Pro, with Legacy Support for 14.04/16.04.",
+      "risk": "Medium. Restart dependent applications and test transfers."
+    }
+  ],
+  "verification": [
+    "Confirm package revisions meet the notice and test trusted downloads and authenticated transfers."
+  ],
+  "sources": [
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9886-1",
+      "publisher": "Canonical Ubuntu",
+      "tier": 1,
+      "retrieved": "2026-12-18",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9886-1",
+      "kind": "feed",
+      "seen": "2026-12-18"
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-5",
+    "reviewed": "2026-12-18",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-18",
+      "change": "Initial record from directly inspected primary sources; independent review pending."
+    }
+  ]
+}

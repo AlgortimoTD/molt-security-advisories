@@ -2,7 +2,7 @@
   "schema": "msa-feed/1",
   "publisher": "MOLT Security Advisories",
   "homepage": "https://github.com/AlgortimoTD/molt-security-advisories",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "advisories": [
     {
       "schema": "msa/1",
@@ -26595,6 +26595,603 @@
           "url": "https://github.com/advisories/GHSA-v267-gpq6-pvhv",
           "kind": "feed",
           "seen": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0249",
+      "title": "Node.js JSON.parse memory corruption permits crashes and conditional code execution",
+      "summary": "Malformed JSON corrupts V8 memory even when JSON.parse throws and the error is caught. The project reproduced code execution on Node.js 26.15.0.",
+      "status": "published",
+      "published": "2026-12-18",
+      "updated": "2026-12-18",
+      "cve": [
+        "CVE-2026-143945"
+      ],
+      "severity": {
+        "level": "high",
+        "urgency": "72h",
+        "rationale": "Outside attackers can supply JSON to developer services. Code execution needs response-size control, a matching binary and direct access without a reverse proxy in the demonstrated exploit, warranting high rather than unconditional critical urgency."
+      },
+      "affected": [
+        {
+          "product": "Node.js 26",
+          "introduced": "26.0.0",
+          "fixed": "26.15.1"
+        },
+        {
+          "product": "Node.js 27 alpha",
+          "fixed": "27.0.0-alpha.0.4.0",
+          "note": "Alpha releases through 27.0.0-alpha.0.3.0 are affected; 24 and 22 are unaffected."
+        }
+      ],
+      "exposure": "An endpoint parsing untrusted JSON is exposed. Echoed JSON, a build-specific exploit and no reverse proxy enabled demonstrated code execution; nginx prevented that exploit, but not crashes.",
+      "detectors": [
+        {
+          "type": "executable-version",
+          "context": "any",
+          "params": {
+            "executable": "node",
+            "ranges": [
+              {
+                "introduced": "26.0.0",
+                "fixed": "26.15.1"
+              }
+            ]
+          }
+        },
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "Check Node.js 27 alpha for releases through 27.0.0-alpha.0.3.0. Inspect embedded runtimes separately for affected Node.js 26 or 27 alpha versions."
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Install the security update",
+          "details": "Update 26.x to 26.15.1 or later, or 27 alpha to 27.0.0-alpha.0.4.0. Restart processes and rebuild containers.",
+          "risk": "Medium. Restarts interrupt services."
+        }
+      ],
+      "verification": [
+        "Confirm the running version after restart and test ordinary JSON requests."
+      ],
+      "sources": [
+        {
+          "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+          "publisher": "Node.js Project",
+          "tier": 1,
+          "retrieved": "2026-12-18",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification",
+            "vendor_severity"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+          "kind": "feed",
+          "seen": "2026-12-18"
+        },
+        {
+          "url": "https://radar.cloudflare.com/zero-wire/node-js-26-json-parse-memory-corruption",
+          "kind": "feed",
+          "seen": "2026-12-18"
+        },
+        {
+          "url": "https://github.com/nodejs/node/releases/tag/v27.0.0-alpha.0.4.0",
+          "kind": "feed",
+          "seen": "2026-12-18"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-18",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-18",
+          "change": "Initial record from directly inspected primary sources; independent review pending."
+        },
+        {
+          "date": "2026-12-18",
+          "change": "Added a machine-checkable Node.js 26 version detector; retained manual checks for alpha releases and embedded runtimes after independent review."
+        }
+      ],
+      "vendor_severity": [
+        {
+          "source": "Node.js Project",
+          "value": "Critical"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0251",
+      "title": "PHP mysqlnd gb18030 escaping bypass permits SQL injection",
+      "summary": "Invalid gb18030 input can bypass mysqlnd escaping, allowing an unauthenticated attacker to alter queries, read or modify data, and bypass SQL checks.",
+      "status": "published",
+      "published": "2026-12-18",
+      "updated": "2026-12-18",
+      "cve": [
+        "CVE-2026-151070"
+      ],
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "Outside request senders can inject SQL when a gb18030 connection uses affected escaping. The uncommon connection character set limits exposure, setting medium urgency despite serious database impact."
+      },
+      "affected": [
+        {
+          "product": "PHP mysqlnd 8.2",
+          "fixed": "8.2.37",
+          "note": "< 8.2.37"
+        },
+        {
+          "product": "PHP mysqlnd 8.3",
+          "fixed": "8.3.38",
+          "note": ">= 8.3.0, < 8.3.38"
+        },
+        {
+          "product": "PHP mysqlnd 8.4",
+          "fixed": "8.4.29",
+          "note": ">= 8.4.0, < 8.4.29"
+        },
+        {
+          "product": "PHP mysqlnd 8.5",
+          "fixed": "8.5.14",
+          "note": ">= 8.5.0, < 8.5.14"
+        },
+        {
+          "product": "PHP mysqlnd 8.6",
+          "fixed": "8.6.1",
+          "note": ">= 8.6.0, < 8.6.1"
+        }
+      ],
+      "exposure": "Requires gb18030 connections and mysqli escaping, PDO::quote or emulated prepared statements. Server-side prepared statements and other connection character sets are unaffected. PDO_MySQL built against libmysqlclient uses that library for escaping; the PHP mysqlnd patch does not fix that build, which also needs an updated client library.",
+      "detectors": [
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "Check the PHP runtime branch and component configuration. Fixed releases are 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1. For distribution packages, check vendor backport revisions. Check the connection character set and prepared-statement mode. Identify whether PDO_MySQL uses mysqlnd or libmysqlclient. For libmysqlclient builds, check the client library security update separately; the PHP version alone does not establish remediation."
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Install the security update",
+          "details": "For mysqlnd, upgrade the corresponding PHP branch to 8.2.37, 8.3.38, 8.4.29, 8.5.14 or 8.6.1 and restart workers. PDO_MySQL linked against libmysqlclient also requires an updated MySQL client library; the PHP patch does not change that library. Until updated, explicitly use utf8mb4 connections or server-side prepared statements.",
+          "risk": "Medium. Check charset conversion and query compatibility."
+        }
+      ],
+      "verification": [
+        "Confirm the running worker version or distribution security backport. For PDO_MySQL linked against libmysqlclient, also confirm the loaded client library contains its security fix. Test ordinary application requests."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/php/php-src/security/advisories/GHSA-2pc2-jj6q-5rph",
+          "publisher": "PHP",
+          "tier": 1,
+          "retrieved": "2026-12-18",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification",
+            "ghsa",
+            "vendor_severity"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://radar.cloudflare.com/zero-wire/php-december-2026-security-release",
+          "kind": "feed",
+          "seen": "2026-12-18"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-18",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-18",
+          "change": "Initial record from directly inspected primary sources; independent review pending."
+        },
+        {
+          "date": "2026-12-18",
+          "change": "Clarified that PDO_MySQL using libmysqlclient requires a separate client-library update, and added driver and loaded-library checks after independent review."
+        }
+      ],
+      "ghsa": [
+        "GHSA-2pc2-jj6q-5rph"
+      ],
+      "vendor_severity": [
+        {
+          "source": "PHP",
+          "value": "Critical, CVSS 4.0 9.3"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0252",
+      "title": "PHP Apache internal redirects can free active request memory",
+      "summary": "Nested request shutdown in mod_php frees memory still used by an earlier request. Unauthenticated requests can crash workers and potentially execute code.",
+      "status": "published",
+      "published": "2026-12-18",
+      "updated": "2026-12-18",
+      "cve": [
+        "CVE-2026-151113"
+      ],
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "Outside attackers need a reachable internal-redirect path in mod_php. The demonstrated chain requires PHP-backed error handling and known runtime addresses, with an ASLR bypass still needed; these preconditions warrant medium urgency."
+      },
+      "affected": [
+        {
+          "product": "PHP Apache module 8.2",
+          "fixed": "8.2.37",
+          "note": "< 8.2.37"
+        },
+        {
+          "product": "PHP Apache module 8.3",
+          "fixed": "8.3.38",
+          "note": ">= 8.3.0, < 8.3.38"
+        },
+        {
+          "product": "PHP Apache module 8.4",
+          "fixed": "8.4.29",
+          "note": ">= 8.4.0, < 8.4.29"
+        },
+        {
+          "product": "PHP Apache module 8.5",
+          "fixed": "8.5.14",
+          "note": ">= 8.5.0, < 8.5.14"
+        },
+        {
+          "product": "PHP Apache module 8.6",
+          "fixed": "8.6.1",
+          "note": ">= 8.6.0, < 8.6.1"
+        }
+      ],
+      "exposure": "The multipart chain needs mod_php, multipart parsing, a PHP-backed ErrorDocument 400 and malformed framing reaching Apache. PHP-FPM and PHP-CGI are unaffected; other redirects need separate reachable triggers.",
+      "detectors": [
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "Check the PHP runtime branch and component configuration. Fixed releases are 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1. For distribution packages, check vendor backport revisions. Inspect Apache error handlers and request routing."
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Install the security update",
+          "details": "Upgrade the corresponding PHP branch to 8.2.37, 8.3.38, 8.4.29, 8.5.14 or 8.6.1 and restart workers. Static or default error responses mitigate demonstrated ErrorDocument paths, but not every internal redirect.",
+          "risk": "Medium. Test error handling and uploads."
+        }
+      ],
+      "verification": [
+        "Confirm the running worker version or distribution security backport and test ordinary application requests."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/php/php-src/security/advisories/GHSA-6mvj-rw88-vq2q",
+          "publisher": "PHP",
+          "tier": 1,
+          "retrieved": "2026-12-18",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification",
+            "ghsa",
+            "vendor_severity"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://radar.cloudflare.com/zero-wire/php-december-2026-security-release",
+          "kind": "feed",
+          "seen": "2026-12-18"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-18",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-18",
+          "change": "Initial record from directly inspected primary sources; independent review pending."
+        }
+      ],
+      "ghsa": [
+        "GHSA-6mvj-rw88-vq2q"
+      ],
+      "vendor_severity": [
+        {
+          "source": "PHP",
+          "value": "Critical, CVSS 4.0 9.2"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0253",
+      "title": "PHP strict-mode file sessions disclose whether paths exist",
+      "summary": "Crafted session IDs let unauthenticated callers distinguish existing files or directories outside session storage. This does not disclose contents or modify those files.",
+      "status": "published",
+      "published": "2026-12-18",
+      "updated": "2026-12-18",
+      "cve": [
+        "CVE-2026-150728"
+      ],
+      "severity": {
+        "level": "low",
+        "urgency": "next-update",
+        "rationale": "Outside callers need the files session handler and non-default strict mode. A known traversable sess_-prefixed directory is also required on POSIX, and the limited path-existence impact warrants low urgency."
+      },
+      "affected": [
+        {
+          "product": "PHP files session handler 8.2",
+          "fixed": "8.2.37",
+          "note": "< 8.2.37"
+        },
+        {
+          "product": "PHP files session handler 8.3",
+          "fixed": "8.3.38",
+          "note": ">= 8.3.0, < 8.3.38"
+        },
+        {
+          "product": "PHP files session handler 8.4",
+          "fixed": "8.4.29",
+          "note": ">= 8.4.0, < 8.4.29"
+        },
+        {
+          "product": "PHP files session handler 8.5",
+          "fixed": "8.5.14",
+          "note": ">= 8.5.0, < 8.5.14"
+        },
+        {
+          "product": "PHP files session handler 8.6",
+          "fixed": "8.6.1",
+          "note": ">= 8.6.0, < 8.6.1"
+        }
+      ],
+      "exposure": "Applications must start file-based sessions with session.use_strict_mode enabled. On POSIX, a known traversable directory starting with sess_ must exist in session storage.",
+      "detectors": [
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "Check the PHP runtime branch and component configuration. Fixed releases are 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1. For distribution packages, check vendor backport revisions. Check the session handler, strict mode and storage layout."
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Install the security update",
+          "details": "Upgrade the corresponding PHP branch to 8.2.37, 8.3.38, 8.4.29, 8.5.14 or 8.6.1 and restart workers. Keep session storage dedicated to sessions. Do not disable strict mode as a general workaround.",
+          "risk": "Low. Validate session continuity after updating."
+        }
+      ],
+      "verification": [
+        "Confirm the running worker version or distribution security backport and test ordinary application requests."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/php/php-src/security/advisories/GHSA-8mvj-9vcm-2r68",
+          "publisher": "PHP",
+          "tier": 1,
+          "retrieved": "2026-12-18",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification",
+            "ghsa",
+            "vendor_severity"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://radar.cloudflare.com/zero-wire/php-december-2026-security-release",
+          "kind": "feed",
+          "seen": "2026-12-18"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-18",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-18",
+          "change": "Initial record from directly inspected primary sources; independent review pending."
+        }
+      ],
+      "ghsa": [
+        "GHSA-8mvj-9vcm-2r68"
+      ],
+      "vendor_severity": [
+        {
+          "source": "PHP",
+          "value": "Moderate, CVSS 4.0 6.3"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0254",
+      "title": "Ubuntu curl update fixes credential disclosure, file truncation and transfer flaws",
+      "summary": "The update addresses wrong-account netrc passwords, early-data pin-check leakage, output-file truncation, cookie loading, SSH transfer handling, cross-protocol TLS reuse and memory-safety crashes.",
+      "status": "published",
+      "published": "2026-12-18",
+      "updated": "2026-12-18",
+      "cve": [
+        "CVE-2026-8926",
+        "CVE-2026-111480",
+        "CVE-2026-111481",
+        "CVE-2026-111482",
+        "CVE-2026-111878",
+        "CVE-2026-111950",
+        "CVE-2026-111951",
+        "CVE-2026-111952",
+        "CVE-2026-111954",
+        "CVE-2026-124333",
+        "CVE-2026-124334",
+        "CVE-2026-125700"
+      ],
+      "severity": {
+        "level": "high",
+        "urgency": "72h",
+        "rationale": "Outside servers or network attackers can reach credential or request-data disclosure under documented transfer conditions. Developer download and authentication workflows warrant high urgency."
+      },
+      "affected": [
+        {
+          "product": "Ubuntu curl and libcurl on 26.10",
+          "fixed": "8.20.0-2ubuntu11.2",
+          "note": "Distribution package revision; affected issues vary by Ubuntu release."
+        },
+        {
+          "product": "Ubuntu curl and libcurl on 26.04 LTS",
+          "fixed": "8.18.0-1ubuntu2.9",
+          "note": "Distribution package revision; affected issues vary by Ubuntu release."
+        },
+        {
+          "product": "Ubuntu curl and libcurl on 24.04 LTS",
+          "fixed": "8.5.0-2ubuntu10.17",
+          "note": "Distribution package revision; affected issues vary by Ubuntu release."
+        },
+        {
+          "product": "Ubuntu curl and libcurl on 22.04 LTS",
+          "fixed": "7.81.0-1ubuntu1.32",
+          "note": "Distribution package revision; affected issues vary by Ubuntu release."
+        },
+        {
+          "product": "Ubuntu curl and libcurl on 20.04 LTS",
+          "fixed": "7.68.0-1ubuntu2.25+esm12",
+          "note": "Distribution package revision; affected issues vary by Ubuntu release."
+        },
+        {
+          "product": "Ubuntu curl and libcurl on 18.04 LTS",
+          "fixed": "7.58.0-2ubuntu3.24+esm16",
+          "note": "Distribution package revision; affected issues vary by Ubuntu release."
+        },
+        {
+          "product": "Ubuntu curl and libcurl on 16.04 LTS",
+          "fixed": "7.47.0-1ubuntu2.19+esm23",
+          "note": "Distribution package revision; affected issues vary by Ubuntu release."
+        },
+        {
+          "product": "Ubuntu curl and libcurl on 14.04 LTS",
+          "fixed": "7.35.0-1ubuntu2.20+esm26",
+          "note": "Distribution package revision; affected issues vary by Ubuntu release."
+        }
+      ],
+      "exposure": "Exposure varies by release and transfer features. Wrong-account netrc handling affects 14.04 through 24.04 LTS; pin-check leakage needs early data and a network attacker with a trusted certificate on 26.04/26.10.",
+      "detectors": [
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "Compare installed curl/libcurl packages against USN-9886-1 for the Ubuntu release using Debian package version ordering. Check each CVE applicability in the notice."
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Install the security update",
+          "details": "Install the release-specific Ubuntu curl/libcurl security packages. Older releases require Ubuntu Pro, with Legacy Support for 14.04/16.04.",
+          "risk": "Medium. Restart dependent applications and test transfers."
+        }
+      ],
+      "verification": [
+        "Confirm package revisions meet the notice and test trusted downloads and authenticated transfers."
+      ],
+      "sources": [
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9886-1",
+          "publisher": "Canonical Ubuntu",
+          "tier": 1,
+          "retrieved": "2026-12-18",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9886-1",
+          "kind": "feed",
+          "seen": "2026-12-18"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-18",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-18",
+          "change": "Initial record from directly inspected primary sources; independent review pending."
         }
       ]
     }
