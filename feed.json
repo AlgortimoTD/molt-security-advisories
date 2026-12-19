@@ -2,7 +2,7 @@
   "schema": "msa-feed/1",
   "publisher": "MOLT Security Advisories",
   "homepage": "https://github.com/AlgortimoTD/molt-security-advisories",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "advisories": [
     {
       "schema": "msa/1",
@@ -27192,6 +27192,138 @@
         {
           "date": "2026-12-18",
           "change": "Initial record from directly inspected primary sources; independent review pending."
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0255",
+      "title": "Plumber untrusted repository scans permit code execution and file disclosure",
+      "summary": "Repository-controlled configuration can execute a binary during analysis. GitLab local includes can also read outside the checkout, potentially disclosing credentials through findings.",
+      "status": "published",
+      "published": "2026-12-19",
+      "updated": "2026-12-19",
+      "ghsa": [
+        "GHSA-w2xj-4v44-6rqr"
+      ],
+      "severity": {
+        "level": "high",
+        "urgency": "72h",
+        "rationale": "Outside contributors can control scanned repositories. Scanning untrusted branches is common in CI; exposed job credentials or a developer's local access make these flaws high severity."
+      },
+      "vendor_severity": [
+        {
+          "source": "Plumber",
+          "value": "High, CVSS 3.1 8.8"
+        }
+      ],
+      "affected": [
+        {
+          "product": "github.com/getplumber/plumber",
+          "ecosystem": "Go",
+          "fixed": "0.3.87",
+          "note": "Versions through 0.3.86 are affected. Code execution was fixed in 0.3.86; arbitrary file read in 0.3.87."
+        },
+        {
+          "product": "getplumber/plumber",
+          "ecosystem": "GitHub Actions",
+          "fixed": "0.3.87",
+          "note": "Versions through 0.3.86 are affected. Code execution was fixed in 0.3.86; arbitrary file read in 0.3.87."
+        }
+      ],
+      "exposure": "Requires analysis of untrusted repository configuration. Secret-bearing jobs, self-hosted runners and local scans carry greater impact. Ordinary GitHub fork pull_request jobs have read-only tokens and no repository secrets. File contents must parse into reported configuration fields for the documented disclosure path.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "Go",
+            "name": "github.com/getplumber/plumber",
+            "ranges": [
+              {
+                "fixed": "0.3.87"
+              }
+            ]
+          }
+        },
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "Check the getplumber/plumber binary, container or GitHub Action pin for a version through 0.3.86; inspect whether it analyzes untrusted branches using repository configuration."
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Upgrade Plumber",
+          "details": "Use 0.3.87 or later for both fixes. Until upgraded, restrict analysis to trusted branch content.",
+          "risk": "Medium. Gitleaks scanning is disabled by the code execution fix; check secret-scanning coverage separately."
+        }
+      ],
+      "verification": [
+        "Confirm the scanner version or action revision and test analysis on a trusted repository."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/getplumber/plumber/security/advisories/GHSA-w2xj-4v44-6rqr",
+          "publisher": "Plumber",
+          "tier": 1,
+          "retrieved": "2026-12-19",
+          "supports": [
+            "title",
+            "summary",
+            "ghsa",
+            "affected",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-w2xj-4v44-6rqr",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-19",
+          "supports": [
+            "title",
+            "summary",
+            "ghsa",
+            "affected",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-w2xj-4v44-6rqr",
+          "kind": "feed",
+          "seen": "2026-12-19"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-5",
+        "reviewed": "2026-12-19",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-19",
+          "change": "Initial record from directly read primary sources; independent review pending."
+        },
+        {
+          "date": "2026-12-19",
+          "change": "Clarified the affected Go module and GitHub Action package identities and added a Go package-version detector after re-reading both primary advisories. Retained manual checks for binaries, containers and Action pins."
         }
       ]
     }
