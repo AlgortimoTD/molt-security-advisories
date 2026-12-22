@@ -1,0 +1,130 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0257",
+  "title": "mysql2 text-protocol escaping permits SQL injection with NO_BACKSLASH_ESCAPES",
+  "summary": "mysql2 can mishandle untrusted query values when the server session enables NO_BACKSLASH_ESCAPES. Prepared statements through connection.execute() are unaffected.",
+  "status": "published",
+  "published": "2026-12-22",
+  "updated": "2026-12-22",
+  "cve": [
+    "CVE-2026-139877"
+  ],
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "SQL injection can expose or alter database data. The server must enable a non-default SQL mode, so this receives medium urgency under the uncommon-configuration rule."
+  },
+  "affected": [
+    {
+      "product": "mysql2",
+      "ecosystem": "npm",
+      "fixed": "3.25.0",
+      "note": "Affected through 3.24.6; standalone and pool escaping still require explicit mode configuration after upgrading."
+    }
+  ],
+  "exposure": "Outside callers must control values passed through text-protocol escaping while NO_BACKSLASH_ESCAPES is active.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "name": "mysql2",
+        "ecosystem": "npm",
+        "ranges": [
+          {
+            "fixed": "3.25.0"
+          }
+        ]
+      }
+    },
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Check session SQL mode and standalone or pool escape/format calls, including explicit noBackslashEscapes configuration."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Upgrade and configure escaping",
+      "details": "Use 3.25.0 or later. Set noBackslashEscapes explicitly for standalone and pool escaping when needed, or use connection.execute() prepared statements.",
+      "risk": "Medium. Test query behavior and mode configuration."
+    }
+  ],
+  "verification": [
+    "Verify the installed version, session mode and escaping behavior with benign quoted values."
+  ],
+  "ghsa": [
+    "GHSA-f763-mv98-7rv9"
+  ],
+  "vendor_severity": [
+    {
+      "source": "mysql2",
+      "value": "High, CVSS 3.1 7.4"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/sidorares/node-mysql2/security/advisories/GHSA-f763-mv98-7rv9",
+      "publisher": "mysql2",
+      "tier": 1,
+      "retrieved": "2026-12-22",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-f763-mv98-7rv9",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-22",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-f763-mv98-7rv9",
+      "kind": "feed",
+      "seen": "2026-12-22"
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-6",
+    "reviewed": "2026-12-22",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-22",
+      "change": "Initial record from directly read primary sources; independent review pending."
+    },
+    {
+      "date": "2026-12-22",
+      "change": "Corrected CVE evidence mapping: only the GitHub Reviewed Advisory Database source supports the CVE identifier; the repository advisory reports no known CVE."
+    }
+  ]
+}

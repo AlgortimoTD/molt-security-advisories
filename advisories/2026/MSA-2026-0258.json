@@ -1,0 +1,161 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0258",
+  "title": "Docker Engine malicious DNS responses expose registry credentials and permit image substitution",
+  "summary": "Mixed loopback and attacker-address DNS answers can disable registry certificate verification and enable HTTP fallback, exposing registry credentials or substituting images.",
+  "status": "published",
+  "published": "2026-12-22",
+  "updated": "2026-12-22",
+  "cve": [
+    "CVE-2026-92543"
+  ],
+  "severity": {
+    "level": "high",
+    "urgency": "72h",
+    "rationale": "An outside attacker must influence registry DNS answers and the destination connection. Credential exposure and image integrity compromise warrant high urgency for developer and CI daemons."
+  },
+  "affected": [
+    {
+      "product": "Docker Engine",
+      "fixed": "29.8.2",
+      "note": "Vendor lists versions below 29.8.2."
+    },
+    {
+      "product": "github.com/moby/moby/v2",
+      "ecosystem": "Go",
+      "fixed": "2.0.0-beta.25"
+    },
+    {
+      "product": "github.com/docker/docker",
+      "ecosystem": "Go",
+      "note": "Versions through 28.5.2 are affected. No patched version is listed for this module path."
+    }
+  ],
+  "exposure": "Registry connections are exposed when malicious DNS answers include loopback and attacker-controlled addresses. Removing configured insecure registries alone is insufficient.",
+  "detectors": [
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Check the Docker server version, not only the CLI, against Engine 29.8.2; inspect registry DNS trust and daemon egress restrictions."
+      }
+    },
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "name": "github.com/moby/moby/v2",
+        "ecosystem": "Go",
+        "ranges": [
+          {
+            "fixed": "2.0.0-beta.25"
+          }
+        ]
+      }
+    },
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Check Go dependencies for github.com/docker/docker at versions through 28.5.2. The reviewed advisory lists no patched version for this module path; assess registry DNS and egress mitigations."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Upgrade Docker Engine",
+      "details": "Use 29.8.2 or later. Until upgraded, restrict daemon registry egress to trusted endpoints or ensure registry DNS resolves only to trusted non-loopback addresses.",
+      "risk": "Medium. Plan daemon maintenance and validate registry connectivity."
+    }
+  ],
+  "verification": [
+    "Confirm the server version and successful pulls from trusted registries."
+  ],
+  "ghsa": [
+    "GHSA-7cfq-22r6-qp73"
+  ],
+  "vendor_severity": [
+    {
+      "source": "Moby",
+      "value": "High, CVSS 4.0 7.6"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/moby/moby/security/advisories/GHSA-7cfq-22r6-qp73",
+      "publisher": "Moby",
+      "tier": 1,
+      "retrieved": "2026-12-22",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/moby/moby/releases/tag/docker-v29.8.2",
+      "publisher": "Moby release notes",
+      "tier": 1,
+      "retrieved": "2026-12-22",
+      "supports": [
+        "title",
+        "summary",
+        "cve",
+        "ghsa",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-7cfq-22r6-qp73",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-22",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-7cfq-22r6-qp73",
+      "kind": "feed",
+      "seen": "2026-12-22"
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-6",
+    "reviewed": "2026-12-22",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-22",
+      "change": "Initial record from directly read primary sources; independent review pending."
+    },
+    {
+      "date": "2026-12-22",
+      "change": "Added the affected github.com/docker/docker Go module and a manual dependency check because the reviewed advisory lists no patched version for that module path."
+    }
+  ]
+}
