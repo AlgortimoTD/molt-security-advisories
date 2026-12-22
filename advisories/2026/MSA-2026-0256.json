@@ -1,0 +1,96 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0256",
+  "title": "Ubuntu Raspberry Pi kernel updates fix memory exhaustion and subsystem flaws",
+  "summary": "Ubuntu fixes local memory exhaustion through POSIX file locks and flaws in IOMMU, NVME, BTRFS and Ethernet bridging.",
+  "status": "published",
+  "published": "2026-12-22",
+  "updated": "2026-12-22",
+  "cve": [
+    "CVE-2022-0480",
+    "CVE-2022-50300",
+    "CVE-2025-38676",
+    "CVE-2026-53266",
+    "CVE-2026-64320"
+  ],
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "Local denial of service is documented. Other subsystem impacts are described only as possible system compromise, without an established unconditional remote execution path."
+  },
+  "affected": [
+    {
+      "product": "Ubuntu linux-raspi",
+      "fixed": "5.4.0-1153.166",
+      "note": "Ubuntu 20.04 LTS. Fixed revision is for linux-image-5.4.0-1153-raspi; kernel metapackage versions differ."
+    },
+    {
+      "product": "Ubuntu linux-raspi-5.4",
+      "fixed": "5.4.0-1153.166~18.04.1",
+      "note": "Ubuntu 18.04 LTS. Fixed revision is for linux-image-5.4.0-1153-raspi; kernel metapackage versions differ."
+    }
+  ],
+  "exposure": "Applies when developer or agent workloads rely on the listed Raspberry Pi kernel packages.",
+  "detectors": [
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Compare installed and running kernel packages against the matching release and flavor in USN-9847-2."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Apply Ubuntu kernel updates",
+      "details": "Install the listed security packages and reboot. Third-party kernel modules require recompilation and reinstallation after the ABI change.",
+      "risk": "Medium. Plan reboot downtime and module compatibility checks; listed fixes require Ubuntu Pro."
+    }
+  ],
+  "verification": [
+    "After reboot, confirm the running kernel corresponds to the updated package and required modules load."
+  ],
+  "sources": [
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9847-2",
+      "publisher": "Ubuntu",
+      "tier": 1,
+      "retrieved": "2026-12-22",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9847-2",
+      "kind": "feed",
+      "seen": "2026-12-22"
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-6",
+    "reviewed": "2026-12-22",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-22",
+      "change": "Initial record from directly read primary sources; independent review pending."
+    },
+    {
+      "date": "2026-12-22",
+      "change": "Split affected Ubuntu releases and kernel packages, adding the fixed image package revisions published in USN-9847-2 and distinguishing metapackage versions."
+    }
+  ]
+}
