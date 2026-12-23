@@ -17,6 +17,12 @@ publishing operation is part of the offline tests.
 
 1. `run.mjs` validates its private config and takes the host `acquireLock` flock on
    `stateDir/scout.lock`. A second run writes a skipped ledger event and exits 75.
+   With `author.gate` configured, it then asks that command whether the author account has
+   quota. No quota (exit 75) ends the run before collecting: a `skipped` ledger event with
+   reason `author-quota`, no failure count and no cursor acknowledgement, so the first run
+   after the limit renews starts from the old cursor. KEV and the GitHub advisories cover
+   the whole gap; the other feeds and X cover what they still list. Any other gate failure is a failed run. More than seven
+   consecutive skips, or a count that cannot be written, notify a blocker, because a weekly limit renews sooner.
 2. Require a clean canonical checkout and a GitHub SSH push remote. Fetch main and create
    a fresh worktree from the remote's main revision on `scout/YYYY-MM-DD`, using Bogotá's
    calendar date. Existing local or remote branches get `-2`, `-3`, and so on.
@@ -133,6 +139,7 @@ The configuration contract is:
 | `reviewer.provider` | Exactly `claude` |
 | `author.profile`, `reviewer.profile` | Absolute provider profile paths |
 | `author.model`, `reviewer.model` | Explicit model identifiers, different from each other |
+| `author.gate` | Optional command array with an absolute executable. Runs with `CODEX_HOME` set to the author profile; exit 0 admits the run, 75 means no quota |
 | `author.timeoutS`, `reviewer.timeoutS` | Integer seconds, 1 to 3000 per invocation; combined four-run deadlines at most 9000 seconds |
 | `github.remote` | Named Git remote with a `git@github.com:OWNER/REPO.git` push URL |
 | `github.base` | Exactly `main` |
@@ -181,7 +188,7 @@ The worktree is removed but its local branch and commit remain for inspection. D
 also acknowledges its cursor, so always use a separate state directory and ledger from
 production to avoid consuming unpublished leads. It is not an offline or free mode.
 
-Exit codes: 0 for completed work, 75 for a busy lock, 1 for every other failure.
+Exit codes: 0 for completed work, 75 for a busy lock or an author without quota, 1 for every other failure.
 Auth and merge failures need operator review, not an automatic provider/account switch.
 The script never changes profiles or falls back to another model.
 
