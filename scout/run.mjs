@@ -81,6 +81,8 @@ export function loadConfig(file = defaultConfigFile()) {
     const spec = config[role];
     if (spec?.provider !== provider || !absolute(spec.profile) || typeof spec.model !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,79}$/.test(spec.model) || !Number.isInteger(spec.timeoutS) || spec.timeoutS < 1 || spec.timeoutS > 3000) throw Error(`Invalid ${role} launch specification`);
   }
+  const gate = config.author.gate;
+  if (gate !== undefined && (!Array.isArray(gate) || !gate.length || !absolute(gate[0]) || gate.some(part => typeof part !== 'string' || !part))) throw Error('author.gate must be a command array with an absolute executable');
   if (config.author.model.toLowerCase() === config.reviewer.model.toLowerCase()) throw Error('Author and reviewer must use different models');
   if (!/^\w[\w.-]*$/.test(config.github?.remote ?? '') || config.github.base !== 'main') throw Error('GitHub remote and main base are required');
   if (!/^[a-z0-9][a-z0-9-]{0,53}$/.test(config.notify?.agent ?? '') || typeof config.notify.project !== 'string' || !config.notify.project.trim()) throw Error('Invalid notification identity');
@@ -113,6 +115,17 @@ export function recordRunHealth(stateDir, phase) {
   return { consecutiveFailures, notify };
 }
 
+// A weekly limit renews within seven days, so an eighth daily skip in a row means the gate or the
+// account needs a person.
+export const QUOTA_SKIP_LIMIT = 7;
+/** Counts consecutive runs skipped for lack of author quota; an admitted run resets the count. */
+export function recordQuotaSkips(stateDir, skipped) {
+  const file = path.join(stateDir, 'quota-skips.json');
+  const consecutive = skipped ? (readJson(file, { consecutive: 0 }).consecutive || 0) + 1 : 0;
+  if (skipped || fs.existsSync(file)) writeJson(file, { consecutive });
+  return consecutive;
+}
+
 export async function noLeads({ config, cursor, run, cleanup, log = () => {} }) {
   log('no-leads: model-free completion');
   // Keep acknowledgement after cleanup: a failed cleanup must not consume leads.
@@ -138,8 +151,27 @@ export async function runScout(config, dependencies = {}) {
     fs.appendFileSync(config.ledgerPath, JSON.stringify({ schema: 'agent-run/1', event: 'skipped', runId: randomUUID(), agent: config.notify.agent, at: now().toISOString(), trigger: { kind: 'timer' }, reason: held.busy ? 'lock-busy' : 'lock-unavailable' }) + '\n', { mode: 0o600 });
     return { exitCode: held.busy ? 75 : 1, outcome: held.busy ? 'busy' : 'lock-unavailable' };
   }
-  let run, runDir;
+  let run, runDir, gateFailure;
   const date = todayBogota(now());
+  // Without author quota nothing is collected or acknowledged, so the first run after the limit
+  // renews picks up the whole gap. A gate that cannot answer is a failed run, never permission.
+  if (config.author.gate) {
+    let spent = false;
+    try {
+      const { code } = await exec(config.author.gate[0], config.author.gate.slice(1), { env: { ...process.env, CODEX_HOME: config.author.profile }, timeoutMs: 90_000, allowFailure: true });
+      spent = code === 75;
+      if (code !== 0 && !spent) gateFailure = Error('author quota gate failed');
+    } catch { gateFailure = Error('author quota gate failed'); }
+    if (spent) {
+      try {
+        fs.appendFileSync(config.ledgerPath, JSON.stringify({ schema: 'agent-run/1', event: 'skipped', runId: randomUUID(), agent: config.notify.agent, at: now().toISOString(), trigger: { kind: 'timer' }, reason: 'author-quota' }) + '\n', { mode: 0o600 });
+        log('skipped: the author has no quota; cursor not acknowledged');
+        if (!config.dryRun && recordQuotaSkips(config.stateDir, true) > QUOTA_SKIP_LIMIT) await exec('agent-approval', ['notify', '--agent', config.notify.agent, '--project', config.notify.project, '--kind', 'blocker', '--title', 'Security scout has skipped more than a week', '--need', 'More than seven consecutive runs were skipped because the author has no quota. A weekly limit renews sooner, so check the author account and its quota gate. The cursor was not acknowledged.', '--key', 'molt-security-scout:author-quota'], { timeoutMs: 30_000 });
+      } finally { closeSync(held.fd); }
+      return { exitCode: 75, outcome: 'author-quota' };
+    }
+    if (!gateFailure && !config.dryRun) recordQuotaSkips(config.stateDir, false);
+  }
   try {
     run = ledgerStart(config.ledgerPath, { agent: config.notify.agent, cwd: config.repo, now: now() });
     runDir = privateDir(path.join(config.stateDir, 'runs', `${date}-${run.runId}`));
@@ -201,6 +233,7 @@ export async function runScout(config, dependencies = {}) {
     return { result, observedModel: end.model };
   };
   try {
+    if (gateFailure) { phase = 'author-quota'; throw gateFailure; }
     log('preflight: verify repository and SSH remote');
     privateDir(path.dirname(config.ledgerPath));
     const remote = (await git(['remote', 'get-url', '--push', config.github.remote])).stdout.trim();
