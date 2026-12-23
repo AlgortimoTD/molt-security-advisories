@@ -203,7 +203,7 @@ function rejectedRecord(id = 'MSR-2026-0001') {
     review: { author_model: 'codex-exact', reviewer_model: 'PENDING', reviewed: '2026-11-03', verdict: 'approve', notes: 'PENDING' },
     history: [{ date: '2026-11-03', change: 'Initial publication.' }] };
 }
-async function harness(t, { dryRun = true, decisions = ['approve'], noItems = false, modelFailure = false, busy = false, authFailure = false, looseFeature = null, gate = null, skips = null } = {}) {
+async function harness(t, { dryRun = true, decisions = ['approve'], noItems = false, modelFailure = false, busy = false, authFailure = false, looseFeature = null, gate = null, skips = null, cursor = null, noticeFails = false } = {}) {
   const root = temporary(t), repo = path.join(root, 'repo'); fs.mkdirSync(repo);
   await command('git', ['init', '-b', 'main', '--quiet'], { cwd: repo });
   await command('git', ['config', 'user.email', 'test@example.invalid'], { cwd: repo });
@@ -213,8 +213,10 @@ async function harness(t, { dryRun = true, decisions = ['approve'], noItems = fa
   const head = (await command('git', ['rev-parse', 'HEAD'], { cwd: repo })).stdout.trim();
   const config = { repo, worktreesDir: path.join(root, 'trees'), stateDir: path.join(root, 'state'), ledgerPath: path.join(root, 'state/runs.jsonl'), llmControlPanelPath: '/example/panel', author: { provider: 'codex', profile: '/example/codex', model: 'codex-exact', timeoutS: 10 }, reviewer: { provider: 'claude', profile: '/example/claude', model: 'claude-exact', timeoutS: 10 }, github: { remote: 'origin', base: 'main' }, notify: { agent: 'test-scout', project: 'example-feed' }, x: { enabled: false, searches: [] }, dryRun };
   if (gate !== null) config.author.gate = ['/example/quota-gate', 'exec'];
-  if (skips !== null) { fs.mkdirSync(config.stateDir, { mode: 0o700 }); fs.writeFileSync(path.join(config.stateDir, 'quota-skips.json'), JSON.stringify({ consecutive: skips }), { mode: 0o600 }); }
-  const calls = []; let reviews = 0, authors = 0, lastWorktree, lastRunDir;
+  if (skips !== null || cursor) fs.mkdirSync(config.stateDir, { mode: 0o700 });
+  if (cursor) fs.writeFileSync(path.join(config.stateDir, 'cursor.json'), JSON.stringify(cursor), { mode: 0o600 });
+  if (skips !== null) { fs.writeFileSync(path.join(config.stateDir, 'quota-skips.json'), typeof skips === 'string' ? skips : JSON.stringify({ consecutive: skips }), { mode: 0o600 }); }
+  const collected = [], calls = []; let reviews = 0, authors = 0, lastWorktree, lastRunDir;
   const scopes = { started: [], killed: [] };
   const exec = async (file, args, options = {}) => {
     calls.push([file, args]);
@@ -275,6 +277,7 @@ async function harness(t, { dryRun = true, decisions = ['approve'], noItems = fa
       throw Error('Unexpected GitHub command');
     }
     if (file === '/example/quota-gate') { assert.equal(options.env.CODEX_HOME, config.author.profile); if (gate === 'broken') throw Error('gate could not start'); return { stdout: '', stderr: '', code: gate }; }
+    if (file === 'agent-approval' && noticeFails) throw Error('notice failed');
     if (file === 'agent-approval') return { stdout: '{"id":"simulated-notice"}', code: 0 };
     if (file === 'codex' && args[0] === 'features') return { stdout: AUTHOR_DISABLED_FEATURES.map(name => `${name}  stable  ${name === looseFeature ? 'true' : 'false'}`).join('\n'), code: 0 };
     if (file === 'codex' && args[0] === 'mcp') { lastRunDir = path.dirname(options.env.CODEX_HOME); return { stdout: '[]', code: 0 }; }
@@ -282,8 +285,8 @@ async function harness(t, { dryRun = true, decisions = ['approve'], noItems = fa
     if (file !== 'git') throw Error('Unexpected external action in offline harness');
     return command(file, args, options);
   };
-  const outcome = await runScout(config, { exec, codexRoot: '/example/codex-root', now: () => now, log: () => {}, acquireLock: () => busy ? { busy: true } : { fd: fs.openSync(path.join(root, 'lock'), 'w', 0o600) }, collect: async () => ({ items: noItems ? [] : [{ source: 'test', id: 'lead' }], sourceErrors: [], nextCursor: { sources: { test: { through: now.toISOString(), seen: ['lead'] } } } }), readX: async () => ({ status: 'unavailable', reason: 'disabled', posts: [] }) });
-  return { root, repo, config, calls, outcome, authors, reviews, scopes };
+  const outcome = await runScout(config, { exec, codexRoot: '/example/codex-root', now: () => now, log: () => {}, acquireLock: () => busy ? { busy: true } : { fd: fs.openSync(path.join(root, 'lock'), 'w', 0o600) }, collect: async given => { collected.push(given.cursor); return { items: noItems ? [] : [{ source: 'test', id: 'lead' }], sourceErrors: [], nextCursor: { sources: { test: { through: now.toISOString(), seen: ['lead'] } } } }; }, readX: async () => ({ status: 'unavailable', reason: 'disabled', posts: [] }) });
+  return { root, repo, config, calls, collected, outcome, authors, reviews, scopes };
 }
 test('offline orchestration commits only approved records locally in dry-run and removes its worktree', async t => {
   const h = await harness(t);
@@ -328,24 +331,30 @@ test('busy lock returns 75 before git, browser or model execution', async t => {
   assert.equal(h.outcome.exitCode, 75); assert.equal(h.calls.length, 0);
 });
 const quotaSkips = h => JSON.parse(fs.readFileSync(path.join(h.config.stateDir, 'quota-skips.json'), 'utf8')).consecutive;
-test('a run without author quota is recorded as skipped, touches nothing and resumes when the gate opens', async t => {
-  const h = await harness(t, { gate: 75, dryRun: false });
+test('a run without author quota is recorded as skipped, touches nothing and the next admitted run starts from the old cursor', async t => {
+  const cursor = { sources: { test: { through: '2026-11-01T12:00:00.000Z', seen: [] } } };
+  const cursorOf = h => JSON.parse(fs.readFileSync(path.join(h.config.stateDir, 'cursor.json'), 'utf8'));
+  const h = await harness(t, { gate: 75, dryRun: false, cursor });
   assert.deepEqual(h.outcome, { exitCode: 75, outcome: 'author-quota' });
-  assert.deepEqual(h.calls.map(([file]) => file), ['/example/quota-gate']); assert.equal(h.authors, 0);
+  assert.deepEqual(h.calls.map(([file]) => file), ['/example/quota-gate']); assert.equal(h.authors, 0); assert.deepEqual(h.collected, []);
   const rows = fs.readFileSync(h.config.ledgerPath, 'utf8').trim().split('\n').map(line => JSON.parse(line));
   assert.deepEqual(rows.map(row => [row.event, row.reason]), [['skipped', 'author-quota']]);
-  assert.equal(fs.existsSync(path.join(h.config.stateDir, 'cursor.json')), false);
+  assert.deepEqual(cursorOf(h), cursor);
   assert.equal(fs.existsSync(path.join(h.config.stateDir, 'run-health.json')), false);
   assert.equal(quotaSkips(h), 1);
-  const open = await harness(t, { gate: 0, dryRun: false, skips: 4 });
+  const open = await harness(t, { gate: 0, dryRun: false, skips: 4, cursor: cursorOf(h) });
   assert.equal(open.outcome.exitCode, 0); assert.equal(open.authors, 1); assert.equal(quotaSkips(open), 0);
+  assert.deepEqual(open.collected, [cursor]); assert.notDeepEqual(cursorOf(open), cursor);
 });
-test('skips notify only past a whole weekly window', async t => {
+test('skips notify only past a whole weekly window or when they cannot be counted, and stay skips', async t => {
   const week = await harness(t, { gate: 75, dryRun: false, skips: 6 });
   assert.equal(week.calls.some(([file]) => file === 'agent-approval'), false);
-  const longer = await harness(t, { gate: 75, dryRun: false, skips: 7 });
-  const notices = longer.calls.filter(([file]) => file === 'agent-approval');
-  assert.equal(notices.length, 1); assert.ok(notices[0][1].includes('molt-security-scout:author-quota'));
+  for (const options of [{ skips: 7 }, { skips: 'not json' }, { skips: 7, noticeFails: true }]) {
+    const h = await harness(t, { gate: 75, dryRun: false, ...options });
+    const notices = h.calls.filter(([file]) => file === 'agent-approval');
+    assert.equal(notices.length, 1); assert.ok(notices[0][1].includes('molt-security-scout:author-quota'));
+    assert.deepEqual(h.outcome, { exitCode: 75, outcome: 'author-quota' });
+  }
 });
 test('a quota gate that cannot answer is a failed run and never reaches the author', async t => {
   for (const gate of ['broken', 1]) {
@@ -353,6 +362,17 @@ test('a quota gate that cannot answer is a failed run and never reaches the auth
     assert.equal(h.outcome.exitCode, 1); assert.equal(h.outcome.phase, 'author-quota'); assert.equal(h.authors, 0);
     assert.equal(fs.existsSync(path.join(h.config.stateDir, 'cursor.json')), false);
   }
+});
+test('the quota gate is a command array with an absolute executable', t => {
+  const file = path.join(temporary(t), 'config.json');
+  const load = gate => {
+    fs.writeFileSync(file, JSON.stringify({ repo: '/example/repo', worktreesDir: '/example/trees', stateDir: '/example/state', ledgerPath: '/example/runs.jsonl',
+      author: { provider: 'codex', profile: '/example/codex', model: 'codex-exact', timeoutS: 10, gate }, reviewer: { provider: 'claude', profile: '/example/claude', model: 'claude-exact', timeoutS: 10 },
+      github: { remote: 'origin', base: 'main' }, notify: { agent: 'test-scout', project: 'example' }, x: { enabled: false, searches: [] }, dryRun: true }), { mode: 0o600 });
+    fs.chmodSync(file, 0o600); return loadConfig(file);
+  };
+  assert.deepEqual(load(['/example/gate', 'exec']).author.gate, ['/example/gate', 'exec']); assert.equal(load(undefined).author.gate, undefined);
+  for (const gate of [[], ['gate'], '/example/gate', ['/example/gate', 7]]) assert.throws(() => load(gate), /author\.gate/);
 });
 test('configuration requires private permissions and validates launch boundaries', t => {
   const root = temporary(t), file = path.join(root, 'config.json');

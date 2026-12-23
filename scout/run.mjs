@@ -154,7 +154,7 @@ export async function runScout(config, dependencies = {}) {
   let run, runDir, gateFailure;
   const date = todayBogota(now());
   // Without author quota nothing is collected or acknowledged, so the first run after the limit
-  // renews picks up the whole gap. A gate that cannot answer is a failed run, never permission.
+  // renews starts from the old cursor. A gate that cannot answer is a failed run, never permission.
   if (config.author.gate) {
     let spent = false;
     try {
@@ -166,11 +166,14 @@ export async function runScout(config, dependencies = {}) {
       try {
         fs.appendFileSync(config.ledgerPath, JSON.stringify({ schema: 'agent-run/1', event: 'skipped', runId: randomUUID(), agent: config.notify.agent, at: now().toISOString(), trigger: { kind: 'timer' }, reason: 'author-quota' }) + '\n', { mode: 0o600 });
         log('skipped: the author has no quota; cursor not acknowledged');
-        if (!config.dryRun && recordQuotaSkips(config.stateDir, true) > QUOTA_SKIP_LIMIT) await exec('agent-approval', ['notify', '--agent', config.notify.agent, '--project', config.notify.project, '--kind', 'blocker', '--title', 'Security scout has skipped more than a week', '--need', 'More than seven consecutive runs were skipped because the author has no quota. A weekly limit renews sooner, so check the author account and its quota gate. The cursor was not acknowledged.', '--key', 'molt-security-scout:author-quota'], { timeoutMs: 30_000 });
+        // The skip is already recorded: neither the count nor a lost notice turns it into a failure.
+        let skips = 0;
+        if (!config.dryRun) try { skips = recordQuotaSkips(config.stateDir, true); } catch { skips = Infinity; log('health: could not record the quota skip count'); }
+        if (skips > QUOTA_SKIP_LIMIT) try { await exec('agent-approval', ['notify', '--agent', config.notify.agent, '--project', config.notify.project, '--kind', 'blocker', '--title', 'Security scout has skipped more than a week', '--need', 'More than seven consecutive runs were skipped because the author has no quota, or their count could not be recorded. A weekly limit renews sooner, so check the author account and its quota gate. The cursor was not acknowledged.', '--key', 'molt-security-scout:author-quota'], { timeoutMs: 30_000 }); } catch { log('notify: failed to deliver the quota notice'); }
       } finally { closeSync(held.fd); }
       return { exitCode: 75, outcome: 'author-quota' };
     }
-    if (!gateFailure && !config.dryRun) recordQuotaSkips(config.stateDir, false);
+    if (!gateFailure && !config.dryRun) try { recordQuotaSkips(config.stateDir, false); } catch { log('health: could not reset the quota skip count'); }
   }
   try {
     run = ledgerStart(config.ledgerPath, { agent: config.notify.agent, cwd: config.repo, now: now() });

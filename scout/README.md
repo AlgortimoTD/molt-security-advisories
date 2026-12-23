@@ -20,9 +20,9 @@ publishing operation is part of the offline tests.
    With `author.gate` configured, it then asks that command whether the author account has
    quota. No quota (exit 75) ends the run before collecting: a `skipped` ledger event with
    reason `author-quota`, no failure count and no cursor acknowledgement, so the first run
-   after the limit renews covers the whole gap for the official sources (X timelines keep
-   only their latest posts). Any other gate failure is a failed run. More than seven
-   consecutive skips notify a blocker, because a weekly limit renews sooner.
+   after the limit renews starts from the old cursor. KEV and the GitHub advisories cover
+   the whole gap; the other feeds and X cover what they still list. Any other gate failure is a failed run. More than seven
+   consecutive skips, or a count that cannot be written, notify a blocker, because a weekly limit renews sooner.
 2. Require a clean canonical checkout and a GitHub SSH push remote. Fetch main and create
    a fresh worktree from the remote's main revision on `scout/YYYY-MM-DD`, using Bogotá's
    calendar date. Existing local or remote branches get `-2`, `-3`, and so on.
