@@ -1,0 +1,100 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0274",
+  "title": "Ubuntu legacy kernel updates fix filesystem and networking vulnerabilities",
+  "summary": "Ubuntu notices USN-9920-1 and USN-9921-1 address kernel flaws in network drivers and filesystems, with NFS and IPv6 fixes in USN-9920-1. Ubuntu warns these issues could compromise the system.",
+  "status": "published",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "cve": [
+    "CVE-2022-49349",
+    "CVE-2026-139281",
+    "CVE-2026-68121",
+    "CVE-2026-99362",
+    "CVE-2025-39743"
+  ],
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "These notices concern legacy Ubuntu kernel configurations. They describe possible system compromise but do not establish a specific remote agent-content execution path."
+  },
+  "affected": [
+    {
+      "product": "Ubuntu Linux kernel",
+      "note": "USN-9920-1: Ubuntu 16.04 and 14.04 linux, linux-aws, linux-fips, linux-kvm and linux-lts-xenial, as listed per release. USN-9921-1: Ubuntu 14.04 linux. Compare the exact package and flavor against each notice."
+    }
+  ],
+  "exposure": "Developer and agent hosts using the listed legacy Ubuntu kernels need package-specific checks. These notices do not apply to every Ubuntu kernel.",
+  "detectors": [
+    {
+      "type": "manual",
+      "params": {
+        "instructions": "Check the Ubuntu release, installed kernel package revision and running kernel flavor against USN-9920-1 or USN-9921-1."
+      },
+      "context": "any"
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Apply the matching Ubuntu kernel update",
+      "details": "Install the package revision listed for the release and flavor in the applicable notice, then reboot. Every fixed package in both notices requires Ubuntu Pro: the Legacy Support add-on, or FIPS Updates for the 16.04 FIPS kernel.",
+      "risk": "Reboot interrupts workloads. Ubuntu warns the ABI change requires rebuilding and reinstalling third-party kernel modules."
+    }
+  ],
+  "verification": [
+    "Confirm the installed kernel package meets the applicable notice revision and that the updated kernel is running after reboot."
+  ],
+  "sources": [
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9920-1",
+      "publisher": "Ubuntu",
+      "tier": 1,
+      "retrieved": "2026-12-26",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "exposure",
+        "severity.rationale",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9921-1",
+      "publisher": "Ubuntu",
+      "tier": 1,
+      "retrieved": "2026-12-26",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "exposure",
+        "severity.rationale",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-6",
+    "reviewed": "2026-12-26",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-26",
+      "change": "Initial record from directly read Ubuntu notices; independent review pending."
+    },
+    {
+      "date": "2026-12-26",
+      "change": "Corrected update access requirements after re-reading both Ubuntu notices: every listed fixed package requires Ubuntu Pro, through Legacy Support or FIPS Updates."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0272",
+  "title": "OpenClaw OpenShell path races permit mutations outside the mirror root",
+  "summary": "OpenShell remove, mkdir, or rename can act on a different target after sandbox path validation. Winning a concurrent path race can mutate host paths outside the intended mirror.",
+  "status": "published",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "cve": [
+    "CVE-2026-100597"
+  ],
+  "ghsa": [
+    "GHSA-crg9-c62w-j2p5"
+  ],
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "The flaw crosses filesystem containment but requires winning a local concurrent path race. This precondition supports medium urgency."
+  },
+  "vendor_severity": [
+    {
+      "source": "GitHub Advisory Database",
+      "value": "High",
+      "applies_to": "GHSA-crg9-c62w-j2p5"
+    }
+  ],
+  "affected": [
+    {
+      "product": "openclaw",
+      "ecosystem": "npm",
+      "fixed": "2026.7.1"
+    }
+  ],
+  "exposure": "Applies to OpenShell local mirror mutations during concurrent path changes, without an intentional host-filesystem grant outside the sandbox.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "params": {
+        "ecosystem": "npm",
+        "name": "openclaw",
+        "ranges": [
+          {
+            "fixed": "2026.7.1"
+          }
+        ]
+      },
+      "context": "any"
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Upgrade openclaw",
+      "details": "Upgrade to OpenClaw 2026.7.1 or later. Until then, disable OpenShell mutations for lower-trust workloads and avoid concurrent mirror path changes.",
+      "risk": "Check compatibility before deployment."
+    }
+  ],
+  "verification": [
+    "Confirm the consuming process resolves openclaw 2026.7.1 or later and test its normal workflow."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-crg9-c62w-j2p5",
+      "publisher": "GitHub Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-26",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "exposure",
+        "severity.rationale",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-6",
+    "reviewed": "2026-12-26",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-26",
+      "change": "Initial record from directly read primary sources; independent review pending."
+    }
+  ]
+}

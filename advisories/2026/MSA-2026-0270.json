@@ -1,0 +1,94 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0270",
+  "title": "OpenClaw message actions can accept spoofed requester identity",
+  "summary": "A write-scoped caller can supply another sender identifier to channel authorization checks. This can permit channel actions denied to the real caller.",
+  "status": "published",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "cve": [
+    "CVE-2026-100579"
+  ],
+  "ghsa": [
+    "GHSA-4wvr-f35r-f8w4"
+  ],
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "The flaw requires a write-scoped caller and an identity-bearing Gateway deployment. Impact is limited by enabled channel actions and target permissions."
+  },
+  "vendor_severity": [
+    {
+      "source": "GitHub Advisory Database",
+      "value": "High",
+      "applies_to": "GHSA-4wvr-f35r-f8w4"
+    }
+  ],
+  "affected": [
+    {
+      "product": "openclaw",
+      "ecosystem": "npm",
+      "fixed": "2026.7.1"
+    }
+  ],
+  "exposure": "Applies to Gateway modes honoring individual identity and narrower operator scopes. Shared-secret token and password callers remain fully trusted operators.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "params": {
+        "ecosystem": "npm",
+        "name": "openclaw",
+        "ranges": [
+          {
+            "fixed": "2026.7.1"
+          }
+        ]
+      },
+      "context": "any"
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Upgrade openclaw",
+      "details": "Upgrade to OpenClaw 2026.7.1 or later. Until then, restrict message.action to administrators and disable sensitive identity-dependent channel actions.",
+      "risk": "Check compatibility before deployment."
+    }
+  ],
+  "verification": [
+    "Confirm the consuming process resolves openclaw 2026.7.1 or later and test its normal workflow."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-4wvr-f35r-f8w4",
+      "publisher": "GitHub Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-26",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "exposure",
+        "severity.rationale",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-6",
+    "reviewed": "2026-12-26",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-26",
+      "change": "Initial record from directly read primary sources; independent review pending."
+    }
+  ]
+}
