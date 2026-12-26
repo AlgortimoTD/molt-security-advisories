@@ -1,0 +1,123 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0266",
+  "title": "domutils untrusted documents and feeds can exhaust CPU or memory",
+  "summary": "removeSubsets() can consume excessive CPU on wide or deeply nested documents. getFeed() repeatedly collects media under nested feed items, multiplying objects and potentially exhausting the Node.js heap.",
+  "status": "published",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "cve": [
+    "CVE-2026-145165",
+    "CVE-2026-145164"
+  ],
+  "ghsa": [
+    "GHSA-42h4-gpjh-8xhf",
+    "GHSA-67qx-9g9r-35qr"
+  ],
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "Untrusted HTML, XML, RSS, or Atom can block or terminate parsing workers. Both documented impacts are denial of service."
+  },
+  "vendor_severity": [
+    {
+      "source": "GitHub Advisory Database",
+      "value": "High",
+      "applies_to": "GHSA-42h4-gpjh-8xhf"
+    },
+    {
+      "source": "GitHub Advisory Database",
+      "value": "High",
+      "applies_to": "GHSA-67qx-9g9r-35qr"
+    }
+  ],
+  "affected": [
+    {
+      "product": "domutils",
+      "ecosystem": "npm",
+      "fixed": "4.1.0",
+      "introduced": "1.3.0",
+      "note": "The getFeed flaw starts at 2.8.0; the removeSubsets flaw starts at 1.3.0."
+    }
+  ],
+  "exposure": "removeSubsets() affects versions 1.3.0 through 4.0.2, including css-select multi-root queries and cheerio find operations. getFeed() affects versions 2.8.0 through 4.0.2, including htmlparser2 parseFeed().",
+  "detectors": [
+    {
+      "type": "package-version",
+      "params": {
+        "ecosystem": "npm",
+        "name": "domutils",
+        "ranges": [
+          {
+            "fixed": "4.1.0",
+            "introduced": "1.3.0"
+          }
+        ]
+      },
+      "context": "any"
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Upgrade domutils",
+      "details": "Use domutils 4.1.0 or later. For incompatible cheerio 1.2.0, limit node count and depth; reject nested feed items before getFeed().",
+      "risk": "cheerio 1.2.0 requires domutils 3 and does not work with domutils 4. No domutils 3 fix is listed."
+    }
+  ],
+  "verification": [
+    "Check resolved versions and consumer compatibility; exercise normal queries and feed parsing."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-42h4-gpjh-8xhf",
+      "publisher": "GitHub Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-26",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "exposure",
+        "severity.rationale",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-67qx-9g9r-35qr",
+      "publisher": "GitHub Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-26",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "exposure",
+        "severity.rationale",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-6",
+    "reviewed": "2026-12-26",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-26",
+      "change": "Initial record from directly read primary sources; independent review pending."
+    }
+  ]
+}

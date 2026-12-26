@@ -2,15 +2,17 @@
   "schema": "msa/1",
   "id": "MSA-2026-0156",
   "title": "svglib nested SVG references can exhaust rendering resources",
-  "summary": "svglib expands nested SVG use references without a total expansion limit. Small untrusted SVG documents can consume excessive CPU and memory during rendering, including through xhtml2pdf.",
+  "summary": "svglib expands nested SVG references without adequate resource limits. Version 2.3.1 limits use-reference expansion, but internal image references bypass those limits through 2.4.0, allowing CPU or memory exhaustion and recursion crashes.",
   "status": "published",
   "published": "2026-11-22",
-  "updated": "2026-11-22",
+  "updated": "2026-12-26",
   "cve": [
-    "CVE-2026-132275"
+    "CVE-2026-132275",
+    "CVE-2026-137952"
   ],
   "ghsa": [
-    "GHSA-555j-qj3j-c8jv"
+    "GHSA-555j-qj3j-c8jv",
+    "GHSA-cmj4-5g24-pp37"
   ],
   "severity": {
     "level": "medium",
@@ -22,6 +24,11 @@
       "source": "svglib",
       "value": "High",
       "applies_to": "GHSA-555j-qj3j-c8jv"
+    },
+    {
+      "source": "GitHub Advisory Database",
+      "value": "High",
+      "applies_to": "GHSA-cmj4-5g24-pp37"
     }
   ],
   "affected": [
@@ -29,7 +36,13 @@
       "product": "svglib",
       "ecosystem": "PyPI",
       "fixed": "2.3.1",
-      "note": "The advisory lists versions through 2.3.0 as affected."
+      "note": "CVE-2026-132275: versions through 2.3.0; fixed in 2.3.1."
+    },
+    {
+      "product": "svglib",
+      "ecosystem": "PyPI",
+      "fixed": "2.5.0",
+      "note": "CVE-2026-137952: internal image-reference expansion affects versions through 2.4.0."
     }
   ],
   "exposure": "Workflows rendering untrusted SVG with svg2rlg are exposed. xhtml2pdf also reaches this dependency when converting HTML containing embedded SVG images.",
@@ -41,29 +54,30 @@
         "name": "svglib",
         "ranges": [
           {
-            "fixed": "2.3.1"
+            "fixed": "2.5.0"
           }
         ]
       },
-      "context": "any"
+      "context": "any",
+      "note": "Checks both reference-expansion flaws; 2.3.1 fixes only the earlier use-reference issue."
     }
   ],
   "remediation": [
     {
       "action": "Upgrade svglib",
-      "details": "Install svglib 2.3.1 or later in the environment used for conversion.",
+      "details": "Install svglib 2.5.0 or later to address both reference-expansion paths.",
       "risk": "Low. Check representative SVG and PDF output for compatibility."
     }
   ],
   "verification": [
-    "Confirm the converter resolves svglib 2.3.1 or later; render a normal SVG and check its output."
+    "Confirm the converter resolves svglib 2.5.0 or later; render a normal SVG and check its output."
   ],
   "sources": [
     {
       "url": "https://github.com/deeplook/svglib/security/advisories/GHSA-555j-qj3j-c8jv",
       "publisher": "svglib",
       "tier": 1,
-      "retrieved": "2026-11-22",
+      "retrieved": "2026-12-26",
       "supports": [
         "summary",
         "affected",
@@ -73,12 +87,31 @@
         "exposure",
         "remediation"
       ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-cmj4-5g24-pp37",
+      "publisher": "GitHub Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-26",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "exposure",
+        "severity.rationale",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
     }
   ],
   "review": {
-    "author_model": "gpt-6.2-sol",
-    "reviewer_model": "claude-opus-5-5",
-    "reviewed": "2026-11-22",
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-6",
+    "reviewed": "2026-12-26",
     "verdict": "approve",
     "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
   },
@@ -86,6 +119,10 @@
     {
       "date": "2026-11-22",
       "change": "Initial record from directly inspected primary sources; independent review pending."
+    },
+    {
+      "date": "2026-12-26",
+      "change": "Added CVE-2026-137952: internal image references bypass the earlier expansion limits. Raised the combined remediation and detector threshold to 2.5.0; retained the original 2.3.1 fix mapping."
     }
   ]
 }

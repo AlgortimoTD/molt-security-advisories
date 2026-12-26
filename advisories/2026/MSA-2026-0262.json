@@ -1,0 +1,96 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0262",
+  "title": "axios fetch signal cleanup can crash a prototype-polluted Node.js process",
+  "summary": "After separate prototype pollution, fetch-adapter cleanup can treat inherited unsubscribe as a signal method. A non-callable value causes an uncaught exception that can terminate Node.js; axios alone does not establish arbitrary code execution.",
+  "status": "published",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "cve": [
+    "CVE-2026-139876"
+  ],
+  "ghsa": [
+    "GHSA-6746-99mh-37fc"
+  ],
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "The demonstrated impact is conditional denial of service. It requires separate prototype pollution and a specific adapter and signal configuration."
+  },
+  "vendor_severity": [
+    {
+      "source": "GitHub Advisory Database",
+      "value": "High",
+      "applies_to": "GHSA-6746-99mh-37fc"
+    }
+  ],
+  "affected": [
+    {
+      "product": "axios",
+      "ecosystem": "npm",
+      "fixed": "1.21.0",
+      "introduced": "1.7.6"
+    }
+  ],
+  "exposure": "Requires polluted Object.prototype.unsubscribe, the fetch adapter, a real AbortSignal, and signal cleanup. Normal Node.js HTTP-adapter requests do not reach this path.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "params": {
+        "ecosystem": "npm",
+        "name": "axios",
+        "ranges": [
+          {
+            "fixed": "1.21.0",
+            "introduced": "1.7.6"
+          }
+        ]
+      },
+      "context": "any"
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Upgrade axios",
+      "details": "Install axios 1.21.0 or later.",
+      "risk": "Check compatibility before deployment."
+    }
+  ],
+  "verification": [
+    "Confirm axios resolves to 1.21.0 or later; check normal fetch-adapter cancellation and cleanup."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-6746-99mh-37fc",
+      "publisher": "GitHub Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-26",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "exposure",
+        "severity.rationale",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-6",
+    "reviewed": "2026-12-26",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-26",
+      "change": "Initial record from directly read primary sources; independent review pending."
+    }
+  ]
+}

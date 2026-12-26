@@ -1,0 +1,94 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0265",
+  "title": "pypdf crafted CMap entries can exhaust memory",
+  "summary": "A crafted PDF can cause excessive memory use when pypdf loads CMaps. Oversized entries are rejected only after splitting has already allocated memory.",
+  "status": "published",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "cve": [
+    "CVE-2026-150312"
+  ],
+  "ghsa": [
+    "GHSA-vxwm-8m4v-3m2w"
+  ],
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "Untrusted PDFs can exhaust a document-processing worker. The documented impact is memory consumption, so the denial-of-service level applies."
+  },
+  "vendor_severity": [
+    {
+      "source": "GitHub Advisory Database",
+      "value": "High",
+      "applies_to": "GHSA-vxwm-8m4v-3m2w"
+    }
+  ],
+  "affected": [
+    {
+      "product": "pypdf",
+      "ecosystem": "PyPI",
+      "fixed": "7.2.0"
+    }
+  ],
+  "exposure": "Agent document workflows are exposed when they load CMaps from attacker-controlled PDFs using an affected pypdf version.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "params": {
+        "ecosystem": "PyPI",
+        "name": "pypdf",
+        "ranges": [
+          {
+            "fixed": "7.2.0"
+          }
+        ]
+      },
+      "context": "any"
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Upgrade pypdf",
+      "details": "Install pypdf 7.2.0 or later.",
+      "risk": "Check compatibility before deployment."
+    }
+  ],
+  "verification": [
+    "Confirm the consuming process resolves pypdf 7.2.0 or later and test its normal workflow."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-vxwm-8m4v-3m2w",
+      "publisher": "GitHub Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-26",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "exposure",
+        "severity.rationale",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-6",
+    "reviewed": "2026-12-26",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-26",
+      "change": "Initial record from directly read primary sources; independent review pending."
+    }
+  ]
+}
