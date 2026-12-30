@@ -1,0 +1,102 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0279",
+  "title": "node-tar interrupted gzip streams can terminate the process",
+  "summary": "A gzip input stream that fails partway through extraction can trigger an uncaught exception from the decoder event handler, outside the caller's extraction error handling.",
+  "status": "published",
+  "published": "2026-12-30",
+  "updated": "2026-12-30",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "An outside upload client or download origin can interrupt an archive stream and terminate a worker. The documented impact is denial of service."
+  },
+  "affected": [
+    {
+      "product": "tar",
+      "ecosystem": "npm",
+      "fixed": "8.1.5",
+      "introduced": "8.0.0"
+    }
+  ],
+  "exposure": "Applies to streaming gzip extraction from untrusted uploads or origins; normal caller try/catch does not contain the event-handler exception.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "tar",
+        "ranges": [
+          {
+            "fixed": "8.1.5",
+            "introduced": "8.0.0"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Update or contain the affected component",
+      "details": "Upgrade tar to 8.1.5 or later.",
+      "risk": "Medium. Updating or restricting access can interrupt dependent workflows; test compatibility."
+    }
+  ],
+  "verification": [
+    "Confirm the resolved tar version and verify normal trusted gzip extraction."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-qxp6-2fh7-hvwj",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-30",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-6",
+    "reviewed": "2026-12-30",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-30",
+      "change": "Initial record from directly read primary sources; independent review pending."
+    }
+  ],
+  "ghsa": [
+    "GHSA-qxp6-2fh7-hvwj"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ],
+  "cve": [
+    "CVE-2026-162048"
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-qxp6-2fh7-hvwj",
+      "kind": "feed",
+      "seen": "2026-12-30"
+    }
+  ]
+}

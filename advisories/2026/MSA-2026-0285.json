@@ -1,0 +1,234 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0285",
+  "title": "node-forge untrusted certificates and encrypted keys can exhaust CPU",
+  "summary": "Parsing, key derivation and certificate verification can block the JavaScript thread on untrusted input. Separate fixes bound key sizes, iteration counts, speculative parsing, hostname work and aggregate chain verification.",
+  "status": "published",
+  "published": "2026-12-30",
+  "updated": "2026-12-30",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "An outside peer or file supplier can stall applications processing untrusted certificates or encrypted keys. The documented effect is denial of service rather than a failure of the underlying cryptographic algorithms."
+  },
+  "affected": [
+    {
+      "product": "node-forge",
+      "ecosystem": "npm",
+      "fixed": "1.4.5",
+      "note": "Versions through 1.4.4: unbounded public-key sizes can block synchronous verification or encryption (GHSA-fmgx-xj44-xhxr)."
+    },
+    {
+      "product": "node-forge",
+      "ecosystem": "npm",
+      "fixed": "1.4.5",
+      "note": "Versions through 1.4.4: unbounded iteration counts can block PKCS#12 or encrypted-key processing (GHSA-6pgf-8pq2-6hv6)."
+    },
+    {
+      "product": "node-forge",
+      "ecosystem": "npm",
+      "fixed": "1.4.5",
+      "note": "Versions through 1.4.4: speculative BIT STRING decoding can take quadratic time (GHSA-hvfg-x766-5wj9)."
+    },
+    {
+      "product": "node-forge",
+      "ecosystem": "npm",
+      "fixed": "1.4.6",
+      "note": "Only 1.4.5: long hostnames cause excessive name-constraint processing; earlier versions are unaffected by this regression (GHSA-54mv-5qqw-jjmg).",
+      "introduced": "1.4.5"
+    },
+    {
+      "product": "node-forge",
+      "ecosystem": "npm",
+      "fixed": "1.5.0",
+      "note": "Versions below 1.5.0: certificate-chain verification permits excessive aggregate signature and directory-name checks (GHSA-6jp5-wpxx-g65c)."
+    }
+  ],
+  "exposure": "Applies to DER/PEM and encrypted-key imports or certificate-chain checks, including forge.tls peer verification. Several paths perform work before determining that a chain or file is invalid.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "node-forge",
+        "ranges": [
+          {
+            "fixed": "1.5.0"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Update or contain the affected component",
+      "details": "Upgrade node-forge to 1.5.0 or later. Keep the default bounded PBE iteration setting unless a trusted compatibility requirement justifies changing it.",
+      "risk": "Medium. Updating or restricting access can interrupt dependent workflows; test compatibility."
+    }
+  ],
+  "verification": [
+    "Confirm the resolved package version and normal certificate, key-import and TLS workflows."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-fmgx-xj44-xhxr",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-30",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-6pgf-8pq2-6hv6",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-30",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-hvfg-x766-5wj9",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-30",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-54mv-5qqw-jjmg",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-30",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-6jp5-wpxx-g65c",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-30",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-6",
+    "reviewed": "2026-12-30",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-30",
+      "change": "Initial record from directly read primary sources; independent review pending."
+    }
+  ],
+  "ghsa": [
+    "GHSA-fmgx-xj44-xhxr",
+    "GHSA-6pgf-8pq2-6hv6",
+    "GHSA-hvfg-x766-5wj9",
+    "GHSA-54mv-5qqw-jjmg",
+    "GHSA-6jp5-wpxx-g65c"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ],
+  "cve": [
+    "CVE-2026-161304",
+    "CVE-2026-161292",
+    "CVE-2026-161291",
+    "CVE-2026-161287",
+    "CVE-2026-159083"
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-fmgx-xj44-xhxr",
+      "kind": "feed",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-6pgf-8pq2-6hv6",
+      "kind": "feed",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-hvfg-x766-5wj9",
+      "kind": "feed",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-54mv-5qqw-jjmg",
+      "kind": "feed",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-6jp5-wpxx-g65c",
+      "kind": "feed",
+      "seen": "2026-12-30"
+    }
+  ],
+  "related": [
+    "MSA-2026-0069",
+    "MSA-2026-0284"
+  ]
+}
