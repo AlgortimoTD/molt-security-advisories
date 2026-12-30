@@ -2,7 +2,7 @@
   "schema": "msa-feed/1",
   "publisher": "MOLT Security Advisories",
   "homepage": "https://github.com/AlgortimoTD/molt-security-advisories",
-  "updated": "2026-12-26",
+  "updated": "2026-12-30",
   "advisories": [
     {
       "schema": "msa/1",
@@ -679,15 +679,15 @@
     {
       "schema": "msa/1",
       "id": "MSA-2026-0005",
-      "title": "Node.js Brotli decoding can corrupt memory and permit remote code execution",
-      "summary": "Malformed Brotli input can overrun an internal decoder buffer through node:zlib, causing crashes, memory disclosure or remote code execution.",
+      "title": "Brotli decoding in Node.js, Bun and bundled developer tools can permit code execution",
+      "summary": "Malformed Brotli content can corrupt decoder memory. Node.js and Bun applications, code-server request bodies, Xum network traffic and Blink agent traffic can reach the affected component.",
       "status": "published",
       "published": "2026-11-03",
-      "updated": "2026-11-04",
+      "updated": "2026-12-30",
       "severity": {
         "level": "critical",
         "urgency": "24h",
-        "rationale": "Handling attacker-controlled Brotli content is a common developer and agent runtime exposure and can permit code execution. CISA lists this component flaw as exploited, raising the previous high rating one level; this does not establish exploitation of every Node.js deployment."
+        "rationale": "Outside servers or clients can supply compressed content to affected runtime paths; compromised Blink agent code can also reach its server. CISA lists the component flaw as exploited, warranting critical urgency without asserting attacks against every consuming product."
       },
       "affected": [
         {
@@ -706,9 +706,30 @@
           "introduced": "25.0.0",
           "fixed": "26.12.1",
           "note": "Includes end-of-life lines. The Node.js notice states that end-of-life versions are affected when a security release occurs."
+        },
+        {
+          "product": "Bun",
+          "fixed": "1.4.4",
+          "note": "Affected from 1.0.21 through 1.4.3. Rebuild compiled executables with a fixed runtime.",
+          "introduced": "1.0.21"
+        },
+        {
+          "product": "code-server",
+          "fixed": "4.141.1",
+          "note": "Affected through 4.141.0 when vulnerable Node.js handles compressed bodies before authentication; standalone archives and images bundle the runtime."
+        },
+        {
+          "product": "@coder/xum and mux",
+          "fixed": "0.31.1",
+          "note": "Request-body fix in 0.31.1; outbound response guard in 0.32.0; desktop runtime fixed in 0.32.1. npm installations also require a fixed system Node.js."
+        },
+        {
+          "product": "blink-server Docker image",
+          "fixed": "0.1.6",
+          "note": "Images through 0.1.5 bundle vulnerable Node.js. npm users must update system Node.js; updating the npm package alone is insufficient."
         }
       ],
-      "exposure": "Relevant when Node.js applications decode attacker-controlled Brotli data with node:zlib. Check embedded runtimes separately from the command on PATH.",
+      "exposure": "Node.js applications are exposed when they decode attacker-controlled Brotli data with node:zlib; check embedded runtimes separately from the command on PATH. Bun fetch and decompression APIs accept untrusted Brotli data. code-server and Xum can decode unauthenticated request bodies; local-only binding limits outside reach. Xum also decodes responses from connected servers. Blink processes agent telemetry and responses, requiring agent code execution or applicable tokens. Exploitation against these specific products is not established here.",
       "detectors": [
         {
           "type": "executable-version",
@@ -729,6 +750,26 @@
             ]
           },
           "context": "any"
+        },
+        {
+          "type": "executable-version",
+          "context": "any",
+          "params": {
+            "executable": "bun",
+            "ranges": [
+              {
+                "introduced": "1.0.21",
+                "fixed": "1.4.4"
+              }
+            ]
+          }
+        },
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "Check bundled runtimes and distribution versions: code-server 4.141.1; Xum request fix 0.31.1, outbound guard 0.32.0, desktop 0.32.1; Blink image 0.1.6. npm installations must also use fixed system runtimes."
+          }
         }
       ],
       "remediation": [
@@ -736,17 +777,23 @@
           "action": "Remediate the affected component",
           "details": "Update supported lines to 22.23.4, 24.22.1 or 26.12.1, respectively, or a later patched release on that line. Move end-of-life installations to a supported patched line. Restart dependent processes.",
           "risk": "Low. Test dependent workflows after updating."
+        },
+        {
+          "action": "Update bundled developer tools and Bun",
+          "details": "Use Bun 1.4.4 and rebuild compiled executables. Use code-server 4.141.1 or later. Xum desktop users need 0.32.1; other distributions need request and outbound protection plus fixed system Node.js. Use Blink image 0.1.6; npm deployments require a fixed Node.js or Bun runtime.",
+          "risk": "Medium. Restart services and check integrations."
         }
       ],
       "verification": [
-        "Confirm the installed version or revision and exercise the affected workflow with trusted inputs."
+        "Confirm the installed version or revision and exercise the affected workflow with trusted inputs.",
+        "Verify the runtime actually used by each distribution, not only the shell runtime; check trusted requests and connections after restarting."
       ],
       "sources": [
         {
           "url": "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases",
           "publisher": "Node.js Project",
           "tier": 1,
-          "retrieved": "2026-11-04",
+          "retrieved": "2026-12-30",
           "supports": [
             "affected",
             "cve",
@@ -763,7 +810,7 @@
           "url": "https://nodejs.org/en/blog/release/v22.23.4/",
           "publisher": "Node.js Project",
           "tier": 1,
-          "retrieved": "2026-11-04",
+          "retrieved": "2026-12-30",
           "supports": [
             "affected",
             "remediation"
@@ -773,7 +820,7 @@
           "url": "https://nodejs.org/en/blog/release/v24.22.1/",
           "publisher": "Node.js Project",
           "tier": 1,
-          "retrieved": "2026-11-04",
+          "retrieved": "2026-12-30",
           "supports": [
             "affected",
             "remediation"
@@ -783,7 +830,7 @@
           "url": "https://nodejs.org/en/blog/release/v26.12.1/",
           "publisher": "Node.js Project",
           "tier": 1,
-          "retrieved": "2026-11-04",
+          "retrieved": "2026-12-30",
           "supports": [
             "affected",
             "remediation"
@@ -793,17 +840,93 @@
           "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
           "publisher": "CISA",
           "tier": 1,
-          "retrieved": "2026-11-04",
+          "retrieved": "2026-12-30",
           "supports": [
             "exploitation",
             "severity"
           ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-663w-cv8g-jj2p",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-gcvg-jpfh-4xm8",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-jc59-wq3q-r794",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-fqv4-87wh-p5jg",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
         }
       ],
       "review": {
-        "author_model": "gpt-6.1-sol",
-        "reviewer_model": "claude-opus-5-5",
-        "reviewed": "2026-11-04",
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-6",
+        "reviewed": "2026-12-30",
         "verdict": "approve",
         "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
       },
@@ -819,6 +942,14 @@
         {
           "date": "2026-11-04",
           "change": "Added CISA KEV evidence for the bundled Brotli flaw and raised urgency from high/72h to critical/24h without asserting Node.js-specific exploitation."
+        },
+        {
+          "date": "2026-12-30",
+          "change": "Added directly verified Bun, code-server, Xum and Blink exposure and distribution-specific fixes for the existing Brotli CVE; preserved the original publication date and component-level exploitation qualification."
+        },
+        {
+          "date": "2026-12-30",
+          "change": "Restored the Node.js node:zlib exposure condition and added the four bundled-product advisory ratings after independent review and primary-source verification."
         }
       ],
       "cve": [
@@ -828,6 +959,26 @@
         {
           "source": "Node.js Project",
           "value": "High"
+        },
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High",
+          "applies_to": "GHSA-663w-cv8g-jj2p"
+        },
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High, CVSS 3.1 8.1",
+          "applies_to": "GHSA-gcvg-jpfh-4xm8"
+        },
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High, CVSS 3.1 8.1",
+          "applies_to": "GHSA-jc59-wq3q-r794"
+        },
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High, CVSS 3.1 7.5",
+          "applies_to": "GHSA-fqv4-87wh-p5jg"
         }
       ],
       "discovery": [
@@ -840,13 +991,39 @@
           "url": "https://x.com/heygalatea/status/2116897906410078472",
           "kind": "social",
           "seen": "2026-11-04"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-663w-cv8g-jj2p",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-gcvg-jpfh-4xm8",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-jc59-wq3q-r794",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-fqv4-87wh-p5jg",
+          "kind": "feed",
+          "seen": "2026-12-30"
         }
       ],
       "exploitation": {
         "status": "exploited-in-the-wild",
         "kev": true,
         "note": "CISA KEV lists CVE-2026-111497 in Google Brotli, added October 27, 2026. This is component-level exploitation evidence, not a claim of confirmed attacks on Node.js specifically."
-      }
+      },
+      "ghsa": [
+        "GHSA-663w-cv8g-jj2p",
+        "GHSA-gcvg-jpfh-4xm8",
+        "GHSA-jc59-wq3q-r794",
+        "GHSA-fqv4-87wh-p5jg"
+      ]
     },
     {
       "schema": "msa/1",
@@ -29318,6 +29495,1770 @@
           "date": "2026-12-26",
           "change": "Corrected update access requirements after re-reading both Ubuntu notices: every listed fixed package requires Ubuntu Pro, through Legacy Support or FIPS Updates."
         }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0275",
+      "title": "Ubuntu curl regression leaves connection reuse with mismatched TLS settings",
+      "summary": "Incomplete Ubuntu curl fixes can reuse connections with the wrong client certificate settings on Ubuntu 22.04 LTS or an unintended TLS configuration during STARTTLS transfers on Ubuntu 24.04 LTS.",
+      "status": "published",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "Exposure requires the uncommon configuration of reusing connections while changing client certificate or STARTTLS settings. The documented effects are use of the wrong client certificate or an unintended TLS configuration, supporting medium urgency for affected automated transfers."
+      },
+      "affected": [
+        {
+          "product": "Ubuntu 22.04 LTS libcurl3-gnutls, libcurl3-nss and libcurl4",
+          "fixed": "7.81.0-1ubuntu1.33"
+        },
+        {
+          "product": "Ubuntu 24.04 LTS libcurl3t64-gnutls and libcurl4t64",
+          "fixed": "8.5.0-2ubuntu10.18"
+        }
+      ],
+      "exposure": "Applies to libcurl workflows that reuse connections while changing client certificates or STARTTLS settings on the listed Ubuntu releases.",
+      "detectors": [
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "Identify the Ubuntu release and compare installed libcurl package revisions using Debian version ordering with the corresponding USN-9929-1 fixed revision."
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Update or contain the affected component",
+          "details": "Apply the Ubuntu libcurl updates listed in USN-9929-1 through the normal system update mechanism.",
+          "risk": "Medium. Updating or restricting access can interrupt dependent workflows; test compatibility."
+        }
+      ],
+      "verification": [
+        "Confirm the installed libcurl revision meets the fixed revision for the Ubuntu release; check normal certificate and STARTTLS transfers with trusted endpoints."
+      ],
+      "sources": [
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9929-1",
+          "publisher": "Canonical Ubuntu Security",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-6",
+        "reviewed": "2026-12-30",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-30",
+          "change": "Initial record from directly read primary sources; independent review pending."
+        },
+        {
+          "date": "2026-12-30",
+          "change": "Lowered severity to medium/30d to reflect the uncommon connection-reuse preconditions and documented impact; removed unsupported source field labels after independent review."
+        }
+      ],
+      "cve": [
+        "CVE-2026-8932",
+        "CVE-2026-8286"
+      ],
+      "discovery": [
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9929-1",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0276",
+      "title": "Tapflow relay requests can exhaust memory or crash upload handling",
+      "summary": "Unbounded login request bodies can exhaust relay memory before authentication. Separately, truncated multipart file uploads can terminate the relay through unhandled stream errors.",
+      "status": "published",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "An outside client that can reach the relay can disrupt every active session without signing in. The documented impact is availability loss for the relay service."
+      },
+      "affected": [
+        {
+          "product": "@tapflowio/relay",
+          "ecosystem": "npm",
+          "fixed": "0.33.0",
+          "note": "Login-body exhaustion affects versions through 0.32.0; multipart crashes affect versions below 0.27.1, fixed in 0.27.1."
+        },
+        {
+          "product": "tapflow",
+          "ecosystem": "npm",
+          "fixed": "0.33.0",
+          "note": "Same login and multipart ranges as @tapflowio/relay."
+        }
+      ],
+      "exposure": "Relay deployments reachable by untrusted clients are exposed. The invitation upload path requires no session; login parsing occurs before credentials are checked.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "npm",
+            "name": "@tapflowio/relay",
+            "ranges": [
+              {
+                "fixed": "0.33.0"
+              }
+            ]
+          }
+        },
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "npm",
+            "name": "tapflow",
+            "ranges": [
+              {
+                "fixed": "0.33.0"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Update or contain the affected component",
+          "details": "Upgrade both applicable packages or the deployed relay image to 0.33.0 or later to cover both flaws. Restrict relay reachability while updating.",
+          "risk": "Medium. Updating or restricting access can interrupt dependent workflows; test compatibility."
+        }
+      ],
+      "verification": [
+        "Confirm the deployed relay version and verify normal login and upload handling with harmless inputs."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-3rhv-q43w-vpjg",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-9q7f-p82q-6r7x",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-6",
+        "reviewed": "2026-12-30",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-30",
+          "change": "Initial record from directly read primary sources; independent review pending."
+        }
+      ],
+      "ghsa": [
+        "GHSA-3rhv-q43w-vpjg",
+        "GHSA-9q7f-p82q-6r7x"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ],
+      "cve": [
+        "CVE-2026-161176",
+        "CVE-2026-161183"
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-3rhv-q43w-vpjg",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-9q7f-p82q-6r7x",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0277",
+      "title": "Exploited Nu Validator schema requests permit checker service code execution",
+      "summary": "Untrusted schema and preset parameters let the checker service compile attacker-provided schemas. Bundled Saxon permits command execution; Maven deployments with Saxon-HE still permit local file reads.",
+      "status": "published",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "severity": {
+        "level": "critical",
+        "urgency": "24h",
+        "rationale": "An outside unauthenticated requester can reach code execution in exposed checker services. CISA confirms exploitation, and the service can expose credentials readable by its process."
+      },
+      "affected": [
+        {
+          "product": "vnu-jar",
+          "ecosystem": "npm",
+          "fixed": "26.12.22"
+        },
+        {
+          "product": "Nu Validator checker service, WAR and Docker image",
+          "fixed": "26.12.22",
+          "note": "Vendor identifies 26.12.22 as fixed."
+        },
+        {
+          "product": "nu.validator:validator",
+          "ecosystem": "Maven",
+          "note": "Reviewed package header lists versions through 26.12.12 with no patched Maven version; do not infer Maven publication from the service release."
+        }
+      ],
+      "exposure": "Exposed web services and wrappers passing untrusted schemas to the CLI or SimpleDocumentValidator are affected. Standalone CLI use with schemas chosen by its operator is not affected by itself.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "npm",
+            "name": "vnu-jar",
+            "ranges": [
+              {
+                "fixed": "26.12.22"
+              }
+            ]
+          }
+        },
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "Check the checker service image, WAR or JAR release against 26.12.22 and inspect wrappers accepting untrusted schema URLs; assess Maven deployments separately."
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Update or contain the affected component",
+          "details": "Upgrade service distributions to 26.12.22. If unavailable, remove untrusted access or reject non-preset schema and preset values in query strings and POST bodies. For previously exposed services, follow vendor guidance to investigate and rotate credentials readable by the checker.",
+          "risk": "Medium. Updating or restricting access can interrupt dependent workflows; test compatibility."
+        }
+      ],
+      "verification": [
+        "Confirm the deployed service release and that a harmless non-built-in schema URL is rejected."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-h42g-x9f9-rgvr",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "publisher": "CISA",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "exploitation",
+            "severity"
+          ]
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-6",
+        "reviewed": "2026-12-30",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-30",
+          "change": "Initial record from directly read primary sources; independent review pending."
+        }
+      ],
+      "ghsa": [
+        "GHSA-h42g-x9f9-rgvr"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "Critical, CVSS 3.1 9.8"
+        }
+      ],
+      "cve": [
+        "CVE-2026-161211"
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-h42g-x9f9-rgvr",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        }
+      ],
+      "exploitation": {
+        "status": "exploited-in-the-wild",
+        "kev": true,
+        "note": "CISA added CVE-2026-161211 on December 29, 2026."
+      }
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0278",
+      "title": "node-tar entry buffer APIs can disclose unrelated process memory",
+      "summary": "ReadEntry.arrayBuffer() and bytes() can expose the backing memory allocation rather than only the archive entry, including unrelated uploads or sensitive process data.",
+      "status": "published",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "severity": {
+        "level": "high",
+        "urgency": "72h",
+        "rationale": "An outside archive supplier can expose process data when an application returns affected entry buffers. Potential disclosure of tokens or keys warrants prompt remediation."
+      },
+      "affected": [
+        {
+          "product": "tar",
+          "ecosystem": "npm",
+          "fixed": "8.1.4",
+          "introduced": "8.0.0"
+        }
+      ],
+      "exposure": "Requires tar 8.x entry buffer APIs with Buffer-backed input, including compressed archives, and an application that exposes the returned data. Version 7.x lacks arrayBuffer().",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "npm",
+            "name": "tar",
+            "ranges": [
+              {
+                "fixed": "8.1.4",
+                "introduced": "8.0.0"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Update or contain the affected component",
+          "details": "Upgrade tar to 8.1.4 or later.",
+          "risk": "Medium. Updating or restricting access can interrupt dependent workflows; test compatibility."
+        }
+      ],
+      "verification": [
+        "Confirm the resolved tar version and check that harmless small entries return only their own bytes."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-q6pp-gp3x-fc7h",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-6",
+        "reviewed": "2026-12-30",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-30",
+          "change": "Initial record from directly read primary sources; independent review pending."
+        }
+      ],
+      "ghsa": [
+        "GHSA-q6pp-gp3x-fc7h"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ],
+      "cve": [
+        "CVE-2026-162092"
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-q6pp-gp3x-fc7h",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0279",
+      "title": "node-tar interrupted gzip streams can terminate the process",
+      "summary": "A gzip input stream that fails partway through extraction can trigger an uncaught exception from the decoder event handler, outside the caller's extraction error handling.",
+      "status": "published",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "An outside upload client or download origin can interrupt an archive stream and terminate a worker. The documented impact is denial of service."
+      },
+      "affected": [
+        {
+          "product": "tar",
+          "ecosystem": "npm",
+          "fixed": "8.1.5",
+          "introduced": "8.0.0"
+        }
+      ],
+      "exposure": "Applies to streaming gzip extraction from untrusted uploads or origins; normal caller try/catch does not contain the event-handler exception.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "npm",
+            "name": "tar",
+            "ranges": [
+              {
+                "fixed": "8.1.5",
+                "introduced": "8.0.0"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Update or contain the affected component",
+          "details": "Upgrade tar to 8.1.5 or later.",
+          "risk": "Medium. Updating or restricting access can interrupt dependent workflows; test compatibility."
+        }
+      ],
+      "verification": [
+        "Confirm the resolved tar version and verify normal trusted gzip extraction."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-qxp6-2fh7-hvwj",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-6",
+        "reviewed": "2026-12-30",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-30",
+          "change": "Initial record from directly read primary sources; independent review pending."
+        }
+      ],
+      "ghsa": [
+        "GHSA-qxp6-2fh7-hvwj"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ],
+      "cve": [
+        "CVE-2026-162048"
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-qxp6-2fh7-hvwj",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0280",
+      "title": "ReactNative Run package service executes untrusted lifecycle scripts",
+      "summary": "reactnative-esm installs user-selected packages with lifecycle scripts enabled. Its default all-interface binding can expose this package execution service beyond the intended reverse proxy.",
+      "status": "published",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "severity": {
+        "level": "critical",
+        "urgency": "24h",
+        "rationale": "An outside requester can supply a package whose installation runs code on the service. No authentication or user interaction is required in the reviewed network attack model."
+      },
+      "affected": [
+        {
+          "product": "rnrun",
+          "ecosystem": "npm",
+          "fixed": "0.4.0",
+          "note": "Self-hosted reactnative-esm before the rnrun-v0.4.0 fix is affected."
+        }
+      ],
+      "exposure": "Applies to self-hosted reactnative-esm accepting untrusted package requests before the fix.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "npm",
+            "name": "rnrun",
+            "ranges": [
+              {
+                "fixed": "0.4.0"
+              }
+            ]
+          }
+        },
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "Check self-hosted reactnative-esm against rnrun-v0.4.0 or fix commit f9b8a5b5ba6290720ccbf50a86b9c89fa98e746e."
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Update or contain the affected component",
+          "details": "Upgrade to rnrun-v0.4.0 or later. The fix disables lifecycle scripts, defaults to loopback binding and uses an unprivileged sandboxed user. Until upgraded, disable scripts in service npm configuration and restrict port 5200 externally.",
+          "risk": "Medium. Updating or restricting access can interrupt dependent workflows; test compatibility."
+        }
+      ],
+      "verification": [
+        "Confirm the deployed revision, script suppression and intended network binding; test trusted package requests."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-g8j9-wcpg-fwqf",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-6",
+        "reviewed": "2026-12-30",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-30",
+          "change": "Initial record from directly read primary sources; independent review pending."
+        }
+      ],
+      "ghsa": [
+        "GHSA-g8j9-wcpg-fwqf"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ],
+      "cve": [
+        "CVE-2026-161965"
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-g8j9-wcpg-fwqf",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0281",
+      "title": "Vite+ untrusted repositories can execute code during inspection and package-manager resolution",
+      "summary": "Repository-controlled completion packages and Plug'n'Play metadata can execute code during inspection. Repository registry settings can also redirect managed package-manager downloads and contaminate shared unpinned caches; npm-forwarded settings remain dangerous through 1.11.1.",
+      "status": "published",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "severity": {
+        "level": "high",
+        "urgency": "72h",
+        "rationale": "An outside repository author can reach developer or CI permissions through routine inspection and installation commands. Dynamic completion, metadata lookup or an uncached package manager are meaningful but common preconditions."
+      },
+      "affected": [
+        {
+          "product": "vite-plus",
+          "ecosystem": "npm",
+          "fixed": "1.11.1",
+          "introduced": "0.1.15",
+          "note": "Shell task completion: affected through 1.11.0."
+        },
+        {
+          "product": "vite-plus",
+          "ecosystem": "npm",
+          "fixed": "1.11.1",
+          "introduced": "0.2.2",
+          "note": "Plug'n'Play metadata execution: affected through 1.11.0."
+        },
+        {
+          "product": "vite-plus",
+          "ecosystem": "npm",
+          "fixed": "1.11.1",
+          "introduced": "1.2.0",
+          "note": "Project registry download redirection: affected through 1.11.0."
+        },
+        {
+          "product": "vite-plus",
+          "ecosystem": "npm",
+          "fixed": "1.11.1",
+          "introduced": "0.1.0",
+          "note": "Shared unpinned package-manager cache poisoning: affected through 1.11.0."
+        },
+        {
+          "product": "vite-plus",
+          "ecosystem": "npm",
+          "fixed": "1.12.0",
+          "introduced": "0.1.0",
+          "note": "npm-forwarded registry settings: affected through 1.11.1."
+        }
+      ],
+      "exposure": "Triggers include dynamic task completion, vp migrate, project-local version queries, and managed package-manager provisioning in untrusted repositories. The cache issue can affect later commands in other projects.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "npm",
+            "name": "vite-plus",
+            "ranges": [
+              {
+                "fixed": "1.12.0",
+                "introduced": "0.1.0"
+              }
+            ]
+          }
+        },
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "Check the global Vite+ CLI as well as project dependencies; review whether untrusted repositories influenced shared managed package-manager downloads."
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Update or contain the affected component",
+          "details": "Upgrade global and project Vite+ installations to 1.12.0 or later. Until updated, avoid launching Vite+ through npm in untrusted projects.",
+          "risk": "Medium. Updating or restricting access can interrupt dependent workflows; test compatibility."
+        }
+      ],
+      "verification": [
+        "Confirm global and project versions and exercise trusted package-manager resolution."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-h9gv-f842-2hfx",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-9hp4-wvx6-pwcw",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-w3fr-4c3g-xhw3",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-ff83-cvp9-h5h3",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-wjh6-3hx9-jchm",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-6",
+        "reviewed": "2026-12-30",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-30",
+          "change": "Initial record from directly read primary sources; independent review pending."
+        }
+      ],
+      "ghsa": [
+        "GHSA-h9gv-f842-2hfx",
+        "GHSA-9hp4-wvx6-pwcw",
+        "GHSA-w3fr-4c3g-xhw3",
+        "GHSA-ff83-cvp9-h5h3",
+        "GHSA-wjh6-3hx9-jchm"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ],
+      "cve": [
+        "CVE-2026-162169",
+        "CVE-2026-162180",
+        "CVE-2026-162119",
+        "CVE-2026-162142",
+        "CVE-2026-162118"
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-h9gv-f842-2hfx",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-9hp4-wvx6-pwcw",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-w3fr-4c3g-xhw3",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-ff83-cvp9-h5h3",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-wjh6-3hx9-jchm",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        }
+      ],
+      "related": [
+        "MSA-2026-0170"
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0282",
+      "title": "HTML minifier crafted documents can exhaust processing time",
+      "summary": "Several HTML minification paths take excessive CPU time on crafted input, including default processing. Related next and terser packages also have affected releases without listed fixes.",
+      "status": "published",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "An outside document supplier can stall a build worker or request process that minifies untrusted HTML. The established impact is denial of service."
+      },
+      "affected": [
+        {
+          "product": "html-minifier",
+          "ecosystem": "npm",
+          "fixed": "5.6.1",
+          "note": "Affected through 5.6.0."
+        },
+        {
+          "product": "html-minifier-next",
+          "ecosystem": "npm",
+          "note": "Affected through 9.1.4; deprecated with no patch planned."
+        },
+        {
+          "product": "html-minifier-terser",
+          "ecosystem": "npm",
+          "note": "Affected through 8.0.0; no known patched version, later releases may also be affected."
+        }
+      ],
+      "exposure": "Untrusted HTML can reach costly processing even with default options; optional CSS, JavaScript and whitespace processing add further paths.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "npm",
+            "name": "html-minifier",
+            "ranges": [
+              {
+                "fixed": "5.6.1"
+              }
+            ]
+          }
+        },
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "Check for html-minifier-next through 9.1.4 or html-minifier-terser through 8.0.0; no fixed release is listed for these packages."
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Update or contain the affected component",
+          "details": "Use html-minifier 5.6.1 or later; migrate deprecated html-minifier-next to the maintained package. Limit untrusted input size and use a worker that can be stopped after a timeout.",
+          "risk": "Medium. Updating or restricting access can interrupt dependent workflows; test compatibility."
+        }
+      ],
+      "verification": [
+        "Confirm package resolution, enforced input limits and normal trusted document output."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-8hjf-fpv2-qp3w",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-6",
+        "reviewed": "2026-12-30",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-30",
+          "change": "Initial record from directly read primary sources; independent review pending."
+        }
+      ],
+      "ghsa": [
+        "GHSA-8hjf-fpv2-qp3w"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ],
+      "cve": [
+        "CVE-2026-162110"
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-8hjf-fpv2-qp3w",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        }
+      ],
+      "related": [
+        "MSA-2026-0181"
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0283",
+      "title": "HTML minification can restore escaped template delimiters",
+      "summary": "Minification can decode or join escaped template delimiters. When the output is subsequently evaluated by a template engine, previously escaped untrusted text can execute as template code.",
+      "status": "published",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "severity": {
+        "level": "high",
+        "urgency": "72h",
+        "rationale": "An outside text supplier can inject template code where minification precedes template evaluation. The required pipeline order and processing options are meaningful preconditions."
+      },
+      "affected": [
+        {
+          "product": "html-minifier",
+          "ecosystem": "npm",
+          "fixed": "5.6.4",
+          "note": "Affected through 5.6.3; affected options vary by release."
+        },
+        {
+          "product": "html-minifier-next",
+          "ecosystem": "npm",
+          "note": "Affected through 9.1.4; deprecated and unpatched."
+        },
+        {
+          "product": "html-minifier-terser",
+          "ecosystem": "npm",
+          "note": "Affected through 8.0.0; no known patched version, later versions may be affected."
+        }
+      ],
+      "exposure": "Requires escaped untrusted text before minification, an affected option, and subsequent template evaluation. Default options are affected only in viewport meta content; comment removal and optional entity or script processing add other paths.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "npm",
+            "name": "html-minifier",
+            "ranges": [
+              {
+                "fixed": "5.6.4"
+              }
+            ]
+          }
+        },
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "Check minification-before-template pipelines using html-minifier-next through 9.1.4 or html-minifier-terser through 8.0.0; no fix is listed for these packages."
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Update or contain the affected component",
+          "details": "Upgrade or migrate to html-minifier 5.6.4 or later. Alternatively, minify only after template evaluation and do not evaluate the output again.",
+          "risk": "Medium. Updating or restricting access can interrupt dependent workflows; test compatibility."
+        }
+      ],
+      "verification": [
+        "Confirm the resolved package version and ensure harmless escaped delimiters remain literal through the full template pipeline."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-fqqw-8w82-9whr",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-6",
+        "reviewed": "2026-12-30",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-30",
+          "change": "Initial record from directly read primary sources; independent review pending."
+        }
+      ],
+      "ghsa": [
+        "GHSA-fqqw-8w82-9whr"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ],
+      "cve": [
+        "CVE-2026-162103"
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-fqqw-8w82-9whr",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0284",
+      "title": "node-forge certificate and TLS checks can accept unauthorized peers",
+      "summary": "Separate flaws in certificate parsing, extension and name-constraint enforcement, hostname checks and TLS session handling can accept certificates or peers that should be rejected. Fixed releases differ by flaw; 1.5.0 covers all listed issues.",
+      "status": "published",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "severity": {
+        "level": "high",
+        "urgency": "72h",
+        "rationale": "An outside peer may impersonate a trusted endpoint and access application data when the specific certificate or TLS preconditions hold. Credential-bearing developer connections warrant prompt updates; these are conditional exposures."
+      },
+      "affected": [
+        {
+          "product": "node-forge",
+          "ecosystem": "npm",
+          "fixed": "1.4.6",
+          "note": "Versions through 1.4.5: malformed PEM base64 can alter parsed certificate data while signature verification succeeds (GHSA-q5xr-2c22-5qfr)."
+        },
+        {
+          "product": "node-forge",
+          "ecosystem": "npm",
+          "fixed": "1.5.0",
+          "note": "Versions below 1.5.0: default forge.http and forge.xhr hostname checks ignore subjectAltName; copied forge.tls examples may also be affected (GHSA-9qhm-wq3j-j774).",
+          "introduced": "1.4.3"
+        },
+        {
+          "product": "node-forge",
+          "ecosystem": "npm",
+          "fixed": "1.4.5",
+          "note": "Versions through 1.4.4: duplicate certificate extensions can bypass CA constraints (GHSA-4f2g-8g52-xpr2)."
+        },
+        {
+          "product": "node-forge",
+          "ecosystem": "npm",
+          "fixed": "1.4.5",
+          "note": "Versions below 1.4.5: self-issued chain endings can skip trust-anchor name constraints (GHSA-m29p-c7xq-xwj3).",
+          "introduced": "1.4.3"
+        },
+        {
+          "product": "node-forge",
+          "ecosystem": "npm",
+          "fixed": "1.4.5",
+          "note": "Versions through 1.4.4: deprecated subjectAltName identifiers can bypass name constraints (GHSA-3749-gxg9-4qm7).",
+          "introduced": "1.4.3"
+        },
+        {
+          "product": "node-forge",
+          "ecosystem": "npm",
+          "fixed": "1.4.5",
+          "note": "Versions through 1.4.4: wildcard certificate names can bypass excluded name subtrees (GHSA-v534-89xw-5wvm).",
+          "introduced": "1.4.3"
+        },
+        {
+          "product": "node-forge",
+          "ecosystem": "npm",
+          "fixed": "1.4.5",
+          "note": "Versions through 1.4.4: trailing-dot names can bypass excluded name subtrees (GHSA-g43v-85q5-vxpx).",
+          "introduced": "1.4.3"
+        },
+        {
+          "product": "node-forge",
+          "ecosystem": "npm",
+          "fixed": "1.4.6",
+          "note": "Versions through 1.4.5: synchronous peer-reply processing during fatal TLS alerts can bypass certificate rejection (GHSA-7v6x-962f-pq9p)."
+        },
+        {
+          "product": "node-forge",
+          "ecosystem": "npm",
+          "fixed": "1.4.6",
+          "note": "Versions through 1.4.5: sharing a forge.tls session cache across hosts can bypass server authentication (GHSA-wh4r-fjr5-fj52)."
+        }
+      ],
+      "exposure": "Check applications verifying untrusted chains or using forge TLS/HTTP. Constraint issues require suitable trusted CA relationships. The PEM case requires an unusual explicitly false CA flag. Synchronous-reply TLS and cross-host session-cache issues require their particular transport or cache configuration.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "npm",
+            "name": "node-forge",
+            "ranges": [
+              {
+                "fixed": "1.5.0"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Update or contain the affected component",
+          "details": "Upgrade node-forge to 1.5.0 or later. Check custom hostname callbacks against the corrected vendor example; a library update alone does not rewrite copied application code.",
+          "risk": "Medium. Updating or restricting access can interrupt dependent workflows; test compatibility."
+        }
+      ],
+      "verification": [
+        "Confirm node-forge resolution and verify trusted connections work while invalid peer certificates are rejected."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-q5xr-2c22-5qfr",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-9qhm-wq3j-j774",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-4f2g-8g52-xpr2",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-m29p-c7xq-xwj3",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-3749-gxg9-4qm7",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-v534-89xw-5wvm",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-g43v-85q5-vxpx",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-7v6x-962f-pq9p",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-wh4r-fjr5-fj52",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-6",
+        "reviewed": "2026-12-30",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-30",
+          "change": "Initial record from directly read primary sources; independent review pending."
+        }
+      ],
+      "ghsa": [
+        "GHSA-q5xr-2c22-5qfr",
+        "GHSA-9qhm-wq3j-j774",
+        "GHSA-4f2g-8g52-xpr2",
+        "GHSA-m29p-c7xq-xwj3",
+        "GHSA-3749-gxg9-4qm7",
+        "GHSA-v534-89xw-5wvm",
+        "GHSA-g43v-85q5-vxpx",
+        "GHSA-7v6x-962f-pq9p",
+        "GHSA-wh4r-fjr5-fj52"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ],
+      "cve": [
+        "CVE-2026-161164",
+        "CVE-2026-159117",
+        "CVE-2026-161320",
+        "CVE-2026-161319",
+        "CVE-2026-161318",
+        "CVE-2026-161288",
+        "CVE-2026-161290",
+        "CVE-2026-161286",
+        "CVE-2026-161284"
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-q5xr-2c22-5qfr",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-9qhm-wq3j-j774",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-4f2g-8g52-xpr2",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-m29p-c7xq-xwj3",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-3749-gxg9-4qm7",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-v534-89xw-5wvm",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-g43v-85q5-vxpx",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-7v6x-962f-pq9p",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-wh4r-fjr5-fj52",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        }
+      ],
+      "related": [
+        "MSA-2026-0069"
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0285",
+      "title": "node-forge untrusted certificates and encrypted keys can exhaust CPU",
+      "summary": "Parsing, key derivation and certificate verification can block the JavaScript thread on untrusted input. Separate fixes bound key sizes, iteration counts, speculative parsing, hostname work and aggregate chain verification.",
+      "status": "published",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "An outside peer or file supplier can stall applications processing untrusted certificates or encrypted keys. The documented effect is denial of service rather than a failure of the underlying cryptographic algorithms."
+      },
+      "affected": [
+        {
+          "product": "node-forge",
+          "ecosystem": "npm",
+          "fixed": "1.4.5",
+          "note": "Versions through 1.4.4: unbounded public-key sizes can block synchronous verification or encryption (GHSA-fmgx-xj44-xhxr)."
+        },
+        {
+          "product": "node-forge",
+          "ecosystem": "npm",
+          "fixed": "1.4.5",
+          "note": "Versions through 1.4.4: unbounded iteration counts can block PKCS#12 or encrypted-key processing (GHSA-6pgf-8pq2-6hv6)."
+        },
+        {
+          "product": "node-forge",
+          "ecosystem": "npm",
+          "fixed": "1.4.5",
+          "note": "Versions through 1.4.4: speculative BIT STRING decoding can take quadratic time (GHSA-hvfg-x766-5wj9)."
+        },
+        {
+          "product": "node-forge",
+          "ecosystem": "npm",
+          "fixed": "1.4.6",
+          "note": "Only 1.4.5: long hostnames cause excessive name-constraint processing; earlier versions are unaffected by this regression (GHSA-54mv-5qqw-jjmg).",
+          "introduced": "1.4.5"
+        },
+        {
+          "product": "node-forge",
+          "ecosystem": "npm",
+          "fixed": "1.5.0",
+          "note": "Versions below 1.5.0: certificate-chain verification permits excessive aggregate signature and directory-name checks (GHSA-6jp5-wpxx-g65c)."
+        }
+      ],
+      "exposure": "Applies to DER/PEM and encrypted-key imports or certificate-chain checks, including forge.tls peer verification. Several paths perform work before determining that a chain or file is invalid.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "npm",
+            "name": "node-forge",
+            "ranges": [
+              {
+                "fixed": "1.5.0"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Update or contain the affected component",
+          "details": "Upgrade node-forge to 1.5.0 or later. Keep the default bounded PBE iteration setting unless a trusted compatibility requirement justifies changing it.",
+          "risk": "Medium. Updating or restricting access can interrupt dependent workflows; test compatibility."
+        }
+      ],
+      "verification": [
+        "Confirm the resolved package version and normal certificate, key-import and TLS workflows."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-fmgx-xj44-xhxr",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-6pgf-8pq2-6hv6",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-hvfg-x766-5wj9",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-54mv-5qqw-jjmg",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-6jp5-wpxx-g65c",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-30",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-6",
+        "reviewed": "2026-12-30",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-30",
+          "change": "Initial record from directly read primary sources; independent review pending."
+        }
+      ],
+      "ghsa": [
+        "GHSA-fmgx-xj44-xhxr",
+        "GHSA-6pgf-8pq2-6hv6",
+        "GHSA-hvfg-x766-5wj9",
+        "GHSA-54mv-5qqw-jjmg",
+        "GHSA-6jp5-wpxx-g65c"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ],
+      "cve": [
+        "CVE-2026-161304",
+        "CVE-2026-161292",
+        "CVE-2026-161291",
+        "CVE-2026-161287",
+        "CVE-2026-159083"
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-fmgx-xj44-xhxr",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-6pgf-8pq2-6hv6",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-hvfg-x766-5wj9",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-54mv-5qqw-jjmg",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-6jp5-wpxx-g65c",
+          "kind": "feed",
+          "seen": "2026-12-30"
+        }
+      ],
+      "related": [
+        "MSA-2026-0069",
+        "MSA-2026-0284"
       ]
     }
   ],

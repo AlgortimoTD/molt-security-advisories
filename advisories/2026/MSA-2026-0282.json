@@ -1,0 +1,121 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0282",
+  "title": "HTML minifier crafted documents can exhaust processing time",
+  "summary": "Several HTML minification paths take excessive CPU time on crafted input, including default processing. Related next and terser packages also have affected releases without listed fixes.",
+  "status": "published",
+  "published": "2026-12-30",
+  "updated": "2026-12-30",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "An outside document supplier can stall a build worker or request process that minifies untrusted HTML. The established impact is denial of service."
+  },
+  "affected": [
+    {
+      "product": "html-minifier",
+      "ecosystem": "npm",
+      "fixed": "5.6.1",
+      "note": "Affected through 5.6.0."
+    },
+    {
+      "product": "html-minifier-next",
+      "ecosystem": "npm",
+      "note": "Affected through 9.1.4; deprecated with no patch planned."
+    },
+    {
+      "product": "html-minifier-terser",
+      "ecosystem": "npm",
+      "note": "Affected through 8.0.0; no known patched version, later releases may also be affected."
+    }
+  ],
+  "exposure": "Untrusted HTML can reach costly processing even with default options; optional CSS, JavaScript and whitespace processing add further paths.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "html-minifier",
+        "ranges": [
+          {
+            "fixed": "5.6.1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Check for html-minifier-next through 9.1.4 or html-minifier-terser through 8.0.0; no fixed release is listed for these packages."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Update or contain the affected component",
+      "details": "Use html-minifier 5.6.1 or later; migrate deprecated html-minifier-next to the maintained package. Limit untrusted input size and use a worker that can be stopped after a timeout.",
+      "risk": "Medium. Updating or restricting access can interrupt dependent workflows; test compatibility."
+    }
+  ],
+  "verification": [
+    "Confirm package resolution, enforced input limits and normal trusted document output."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-8hjf-fpv2-qp3w",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-30",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-6",
+    "reviewed": "2026-12-30",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-30",
+      "change": "Initial record from directly read primary sources; independent review pending."
+    }
+  ],
+  "ghsa": [
+    "GHSA-8hjf-fpv2-qp3w"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ],
+  "cve": [
+    "CVE-2026-162110"
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-8hjf-fpv2-qp3w",
+      "kind": "feed",
+      "seen": "2026-12-30"
+    }
+  ],
+  "related": [
+    "MSA-2026-0181"
+  ]
+}

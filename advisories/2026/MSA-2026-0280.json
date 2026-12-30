@@ -1,0 +1,108 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0280",
+  "title": "ReactNative Run package service executes untrusted lifecycle scripts",
+  "summary": "reactnative-esm installs user-selected packages with lifecycle scripts enabled. Its default all-interface binding can expose this package execution service beyond the intended reverse proxy.",
+  "status": "published",
+  "published": "2026-12-30",
+  "updated": "2026-12-30",
+  "severity": {
+    "level": "critical",
+    "urgency": "24h",
+    "rationale": "An outside requester can supply a package whose installation runs code on the service. No authentication or user interaction is required in the reviewed network attack model."
+  },
+  "affected": [
+    {
+      "product": "rnrun",
+      "ecosystem": "npm",
+      "fixed": "0.4.0",
+      "note": "Self-hosted reactnative-esm before the rnrun-v0.4.0 fix is affected."
+    }
+  ],
+  "exposure": "Applies to self-hosted reactnative-esm accepting untrusted package requests before the fix.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "rnrun",
+        "ranges": [
+          {
+            "fixed": "0.4.0"
+          }
+        ]
+      }
+    },
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Check self-hosted reactnative-esm against rnrun-v0.4.0 or fix commit f9b8a5b5ba6290720ccbf50a86b9c89fa98e746e."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Update or contain the affected component",
+      "details": "Upgrade to rnrun-v0.4.0 or later. The fix disables lifecycle scripts, defaults to loopback binding and uses an unprivileged sandboxed user. Until upgraded, disable scripts in service npm configuration and restrict port 5200 externally.",
+      "risk": "Medium. Updating or restricting access can interrupt dependent workflows; test compatibility."
+    }
+  ],
+  "verification": [
+    "Confirm the deployed revision, script suppression and intended network binding; test trusted package requests."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-g8j9-wcpg-fwqf",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-30",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-6",
+    "reviewed": "2026-12-30",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-30",
+      "change": "Initial record from directly read primary sources; independent review pending."
+    }
+  ],
+  "ghsa": [
+    "GHSA-g8j9-wcpg-fwqf"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ],
+  "cve": [
+    "CVE-2026-161965"
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-g8j9-wcpg-fwqf",
+      "kind": "feed",
+      "seen": "2026-12-30"
+    }
+  ]
+}

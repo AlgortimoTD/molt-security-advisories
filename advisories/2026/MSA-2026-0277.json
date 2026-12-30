@@ -1,0 +1,132 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0277",
+  "title": "Exploited Nu Validator schema requests permit checker service code execution",
+  "summary": "Untrusted schema and preset parameters let the checker service compile attacker-provided schemas. Bundled Saxon permits command execution; Maven deployments with Saxon-HE still permit local file reads.",
+  "status": "published",
+  "published": "2026-12-30",
+  "updated": "2026-12-30",
+  "severity": {
+    "level": "critical",
+    "urgency": "24h",
+    "rationale": "An outside unauthenticated requester can reach code execution in exposed checker services. CISA confirms exploitation, and the service can expose credentials readable by its process."
+  },
+  "affected": [
+    {
+      "product": "vnu-jar",
+      "ecosystem": "npm",
+      "fixed": "26.12.22"
+    },
+    {
+      "product": "Nu Validator checker service, WAR and Docker image",
+      "fixed": "26.12.22",
+      "note": "Vendor identifies 26.12.22 as fixed."
+    },
+    {
+      "product": "nu.validator:validator",
+      "ecosystem": "Maven",
+      "note": "Reviewed package header lists versions through 26.12.12 with no patched Maven version; do not infer Maven publication from the service release."
+    }
+  ],
+  "exposure": "Exposed web services and wrappers passing untrusted schemas to the CLI or SimpleDocumentValidator are affected. Standalone CLI use with schemas chosen by its operator is not affected by itself.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "vnu-jar",
+        "ranges": [
+          {
+            "fixed": "26.12.22"
+          }
+        ]
+      }
+    },
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Check the checker service image, WAR or JAR release against 26.12.22 and inspect wrappers accepting untrusted schema URLs; assess Maven deployments separately."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Update or contain the affected component",
+      "details": "Upgrade service distributions to 26.12.22. If unavailable, remove untrusted access or reject non-preset schema and preset values in query strings and POST bodies. For previously exposed services, follow vendor guidance to investigate and rotate credentials readable by the checker.",
+      "risk": "Medium. Updating or restricting access can interrupt dependent workflows; test compatibility."
+    }
+  ],
+  "verification": [
+    "Confirm the deployed service release and that a harmless non-built-in schema URL is rejected."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-h42g-x9f9-rgvr",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-30",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+      "publisher": "CISA",
+      "tier": 1,
+      "retrieved": "2026-12-30",
+      "supports": [
+        "exploitation",
+        "severity"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-6",
+    "reviewed": "2026-12-30",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-30",
+      "change": "Initial record from directly read primary sources; independent review pending."
+    }
+  ],
+  "ghsa": [
+    "GHSA-h42g-x9f9-rgvr"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "Critical, CVSS 3.1 9.8"
+    }
+  ],
+  "cve": [
+    "CVE-2026-161211"
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-h42g-x9f9-rgvr",
+      "kind": "feed",
+      "seen": "2026-12-30"
+    }
+  ],
+  "exploitation": {
+    "status": "exploited-in-the-wild",
+    "kev": true,
+    "note": "CISA added CVE-2026-161211 on December 29, 2026."
+  }
+}

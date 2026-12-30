@@ -1,0 +1,146 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0276",
+  "title": "Tapflow relay requests can exhaust memory or crash upload handling",
+  "summary": "Unbounded login request bodies can exhaust relay memory before authentication. Separately, truncated multipart file uploads can terminate the relay through unhandled stream errors.",
+  "status": "published",
+  "published": "2026-12-30",
+  "updated": "2026-12-30",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "An outside client that can reach the relay can disrupt every active session without signing in. The documented impact is availability loss for the relay service."
+  },
+  "affected": [
+    {
+      "product": "@tapflowio/relay",
+      "ecosystem": "npm",
+      "fixed": "0.33.0",
+      "note": "Login-body exhaustion affects versions through 0.32.0; multipart crashes affect versions below 0.27.1, fixed in 0.27.1."
+    },
+    {
+      "product": "tapflow",
+      "ecosystem": "npm",
+      "fixed": "0.33.0",
+      "note": "Same login and multipart ranges as @tapflowio/relay."
+    }
+  ],
+  "exposure": "Relay deployments reachable by untrusted clients are exposed. The invitation upload path requires no session; login parsing occurs before credentials are checked.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "@tapflowio/relay",
+        "ranges": [
+          {
+            "fixed": "0.33.0"
+          }
+        ]
+      }
+    },
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "tapflow",
+        "ranges": [
+          {
+            "fixed": "0.33.0"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Update or contain the affected component",
+      "details": "Upgrade both applicable packages or the deployed relay image to 0.33.0 or later to cover both flaws. Restrict relay reachability while updating.",
+      "risk": "Medium. Updating or restricting access can interrupt dependent workflows; test compatibility."
+    }
+  ],
+  "verification": [
+    "Confirm the deployed relay version and verify normal login and upload handling with harmless inputs."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-3rhv-q43w-vpjg",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-30",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-9q7f-p82q-6r7x",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-30",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-6",
+    "reviewed": "2026-12-30",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-30",
+      "change": "Initial record from directly read primary sources; independent review pending."
+    }
+  ],
+  "ghsa": [
+    "GHSA-3rhv-q43w-vpjg",
+    "GHSA-9q7f-p82q-6r7x"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ],
+  "cve": [
+    "CVE-2026-161176",
+    "CVE-2026-161183"
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-3rhv-q43w-vpjg",
+      "kind": "feed",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-9q7f-p82q-6r7x",
+      "kind": "feed",
+      "seen": "2026-12-30"
+    }
+  ]
+}

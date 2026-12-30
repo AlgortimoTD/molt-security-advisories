@@ -1,15 +1,15 @@
 {
   "schema": "msa/1",
   "id": "MSA-2026-0005",
-  "title": "Node.js Brotli decoding can corrupt memory and permit remote code execution",
-  "summary": "Malformed Brotli input can overrun an internal decoder buffer through node:zlib, causing crashes, memory disclosure or remote code execution.",
+  "title": "Brotli decoding in Node.js, Bun and bundled developer tools can permit code execution",
+  "summary": "Malformed Brotli content can corrupt decoder memory. Node.js and Bun applications, code-server request bodies, Xum network traffic and Blink agent traffic can reach the affected component.",
   "status": "published",
   "published": "2026-11-03",
-  "updated": "2026-11-04",
+  "updated": "2026-12-30",
   "severity": {
     "level": "critical",
     "urgency": "24h",
-    "rationale": "Handling attacker-controlled Brotli content is a common developer and agent runtime exposure and can permit code execution. CISA lists this component flaw as exploited, raising the previous high rating one level; this does not establish exploitation of every Node.js deployment."
+    "rationale": "Outside servers or clients can supply compressed content to affected runtime paths; compromised Blink agent code can also reach its server. CISA lists the component flaw as exploited, warranting critical urgency without asserting attacks against every consuming product."
   },
   "affected": [
     {
@@ -28,9 +28,30 @@
       "introduced": "25.0.0",
       "fixed": "26.12.1",
       "note": "Includes end-of-life lines. The Node.js notice states that end-of-life versions are affected when a security release occurs."
+    },
+    {
+      "product": "Bun",
+      "fixed": "1.4.4",
+      "note": "Affected from 1.0.21 through 1.4.3. Rebuild compiled executables with a fixed runtime.",
+      "introduced": "1.0.21"
+    },
+    {
+      "product": "code-server",
+      "fixed": "4.141.1",
+      "note": "Affected through 4.141.0 when vulnerable Node.js handles compressed bodies before authentication; standalone archives and images bundle the runtime."
+    },
+    {
+      "product": "@coder/xum and mux",
+      "fixed": "0.31.1",
+      "note": "Request-body fix in 0.31.1; outbound response guard in 0.32.0; desktop runtime fixed in 0.32.1. npm installations also require a fixed system Node.js."
+    },
+    {
+      "product": "blink-server Docker image",
+      "fixed": "0.1.6",
+      "note": "Images through 0.1.5 bundle vulnerable Node.js. npm users must update system Node.js; updating the npm package alone is insufficient."
     }
   ],
-  "exposure": "Relevant when Node.js applications decode attacker-controlled Brotli data with node:zlib. Check embedded runtimes separately from the command on PATH.",
+  "exposure": "Node.js applications are exposed when they decode attacker-controlled Brotli data with node:zlib; check embedded runtimes separately from the command on PATH. Bun fetch and decompression APIs accept untrusted Brotli data. code-server and Xum can decode unauthenticated request bodies; local-only binding limits outside reach. Xum also decodes responses from connected servers. Blink processes agent telemetry and responses, requiring agent code execution or applicable tokens. Exploitation against these specific products is not established here.",
   "detectors": [
     {
       "type": "executable-version",
@@ -51,6 +72,26 @@
         ]
       },
       "context": "any"
+    },
+    {
+      "type": "executable-version",
+      "context": "any",
+      "params": {
+        "executable": "bun",
+        "ranges": [
+          {
+            "introduced": "1.0.21",
+            "fixed": "1.4.4"
+          }
+        ]
+      }
+    },
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Check bundled runtimes and distribution versions: code-server 4.141.1; Xum request fix 0.31.1, outbound guard 0.32.0, desktop 0.32.1; Blink image 0.1.6. npm installations must also use fixed system runtimes."
+      }
     }
   ],
   "remediation": [
@@ -58,17 +99,23 @@
       "action": "Remediate the affected component",
       "details": "Update supported lines to 22.23.4, 24.22.1 or 26.12.1, respectively, or a later patched release on that line. Move end-of-life installations to a supported patched line. Restart dependent processes.",
       "risk": "Low. Test dependent workflows after updating."
+    },
+    {
+      "action": "Update bundled developer tools and Bun",
+      "details": "Use Bun 1.4.4 and rebuild compiled executables. Use code-server 4.141.1 or later. Xum desktop users need 0.32.1; other distributions need request and outbound protection plus fixed system Node.js. Use Blink image 0.1.6; npm deployments require a fixed Node.js or Bun runtime.",
+      "risk": "Medium. Restart services and check integrations."
     }
   ],
   "verification": [
-    "Confirm the installed version or revision and exercise the affected workflow with trusted inputs."
+    "Confirm the installed version or revision and exercise the affected workflow with trusted inputs.",
+    "Verify the runtime actually used by each distribution, not only the shell runtime; check trusted requests and connections after restarting."
   ],
   "sources": [
     {
       "url": "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases",
       "publisher": "Node.js Project",
       "tier": 1,
-      "retrieved": "2026-11-04",
+      "retrieved": "2026-12-30",
       "supports": [
         "affected",
         "cve",
@@ -85,7 +132,7 @@
       "url": "https://nodejs.org/en/blog/release/v22.23.4/",
       "publisher": "Node.js Project",
       "tier": 1,
-      "retrieved": "2026-11-04",
+      "retrieved": "2026-12-30",
       "supports": [
         "affected",
         "remediation"
@@ -95,7 +142,7 @@
       "url": "https://nodejs.org/en/blog/release/v24.22.1/",
       "publisher": "Node.js Project",
       "tier": 1,
-      "retrieved": "2026-11-04",
+      "retrieved": "2026-12-30",
       "supports": [
         "affected",
         "remediation"
@@ -105,7 +152,7 @@
       "url": "https://nodejs.org/en/blog/release/v26.12.1/",
       "publisher": "Node.js Project",
       "tier": 1,
-      "retrieved": "2026-11-04",
+      "retrieved": "2026-12-30",
       "supports": [
         "affected",
         "remediation"
@@ -115,17 +162,93 @@
       "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
       "publisher": "CISA",
       "tier": 1,
-      "retrieved": "2026-11-04",
+      "retrieved": "2026-12-30",
       "supports": [
         "exploitation",
         "severity"
       ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-663w-cv8g-jj2p",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-30",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-gcvg-jpfh-4xm8",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-30",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-jc59-wq3q-r794",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-30",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-fqv4-87wh-p5jg",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-30",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
     }
   ],
   "review": {
-    "author_model": "gpt-6.1-sol",
-    "reviewer_model": "claude-opus-5-5",
-    "reviewed": "2026-11-04",
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-6",
+    "reviewed": "2026-12-30",
     "verdict": "approve",
     "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
   },
@@ -141,6 +264,14 @@
     {
       "date": "2026-11-04",
       "change": "Added CISA KEV evidence for the bundled Brotli flaw and raised urgency from high/72h to critical/24h without asserting Node.js-specific exploitation."
+    },
+    {
+      "date": "2026-12-30",
+      "change": "Added directly verified Bun, code-server, Xum and Blink exposure and distribution-specific fixes for the existing Brotli CVE; preserved the original publication date and component-level exploitation qualification."
+    },
+    {
+      "date": "2026-12-30",
+      "change": "Restored the Node.js node:zlib exposure condition and added the four bundled-product advisory ratings after independent review and primary-source verification."
     }
   ],
   "cve": [
@@ -150,6 +281,26 @@
     {
       "source": "Node.js Project",
       "value": "High"
+    },
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High",
+      "applies_to": "GHSA-663w-cv8g-jj2p"
+    },
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High, CVSS 3.1 8.1",
+      "applies_to": "GHSA-gcvg-jpfh-4xm8"
+    },
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High, CVSS 3.1 8.1",
+      "applies_to": "GHSA-jc59-wq3q-r794"
+    },
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High, CVSS 3.1 7.5",
+      "applies_to": "GHSA-fqv4-87wh-p5jg"
     }
   ],
   "discovery": [
@@ -162,11 +313,37 @@
       "url": "https://x.com/heygalatea/status/2116897906410078472",
       "kind": "social",
       "seen": "2026-11-04"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-663w-cv8g-jj2p",
+      "kind": "feed",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-gcvg-jpfh-4xm8",
+      "kind": "feed",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-jc59-wq3q-r794",
+      "kind": "feed",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-fqv4-87wh-p5jg",
+      "kind": "feed",
+      "seen": "2026-12-30"
     }
   ],
   "exploitation": {
     "status": "exploited-in-the-wild",
     "kev": true,
     "note": "CISA KEV lists CVE-2026-111497 in Google Brotli, added October 27, 2026. This is component-level exploitation evidence, not a claim of confirmed attacks on Node.js specifically."
-  }
+  },
+  "ghsa": [
+    "GHSA-663w-cv8g-jj2p",
+    "GHSA-gcvg-jpfh-4xm8",
+    "GHSA-jc59-wq3q-r794",
+    "GHSA-fqv4-87wh-p5jg"
+  ]
 }
