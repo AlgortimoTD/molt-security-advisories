@@ -1,0 +1,132 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0291",
+  "title": "Ubuntu real-time kernel updates fix filesystem and networking flaws",
+  "summary": "Three Ubuntu notices address real-time kernel vulnerabilities across filesystem, networking and other subsystems that could compromise systems.",
+  "status": "published",
+  "published": "2026-12-31",
+  "updated": "2026-12-31",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "Developer and agent hosts using these kernel flavors need updates. The notices do not establish a specific remote agent-content execution path, so 30-day action is appropriate."
+  },
+  "affected": [
+    {
+      "product": "Ubuntu real-time Linux kernel",
+      "note": "24.04 LTS linux-realtime-7.0: USN-9897-2 lists 7.0.0-56.56.1~24.04.1, available with Ubuntu Pro."
+    },
+    {
+      "product": "Ubuntu real-time Linux kernel",
+      "note": "26.04 LTS linux-realtime: USN-9940-1 lists 7.0.0-56.56.1."
+    },
+    {
+      "product": "Ubuntu real-time Linux kernel",
+      "note": "26.10 linux-realtime: USN-9939-1 lists 7.3.0-23.23.1."
+    }
+  ],
+  "exposure": "Only the listed Ubuntu releases and real-time kernel packages are covered; match the exact flavor and package revision. Individual CVEs are not enumerated here; they are listed in the three cited Ubuntu notices.",
+  "detectors": [
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Compare the Ubuntu release, installed real-time kernel package revision and running kernel against the applicable notice."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Apply the documented security update",
+      "details": "Install the package revision listed in the matching notice and reboot. The 24.04 real-time packages require Ubuntu Pro.",
+      "risk": "Reboot interrupts workloads; the ABI change requires rebuilding and reinstalling third-party kernel modules."
+    }
+  ],
+  "verification": [
+    "Confirm installed package revision and that the updated kernel is running after reboot."
+  ],
+  "sources": [
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9897-2",
+      "publisher": "Ubuntu",
+      "tier": 1,
+      "retrieved": "2026-12-31",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9940-1",
+      "publisher": "Ubuntu",
+      "tier": 1,
+      "retrieved": "2026-12-31",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9939-1",
+      "publisher": "Ubuntu",
+      "tier": 1,
+      "retrieved": "2026-12-31",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9897-2",
+      "kind": "feed",
+      "seen": "2026-12-31"
+    },
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9940-1",
+      "kind": "feed",
+      "seen": "2026-12-31"
+    },
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9939-1",
+      "kind": "feed",
+      "seen": "2026-12-31"
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-6",
+    "reviewed": "2026-12-31",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-31",
+      "change": "Initial record from directly read primary sources; independent review pending."
+    },
+    {
+      "date": "2026-12-31",
+      "change": "Removed source support labels for absent identifier and vendor-severity fields, and disclosed that individual CVEs are listed in the cited Ubuntu notices, after independent review."
+    }
+  ]
+}

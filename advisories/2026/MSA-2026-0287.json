@@ -1,0 +1,207 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0287",
+  "title": "ws frame processing can exhaust memory, block the event loop or crash peers",
+  "summary": "Four ws advisories describe retained fragment buffers, an uncaught TypeError, excessive frame-parsing work and decompression continuing after payload limits.",
+  "status": "published",
+  "published": "2026-12-31",
+  "updated": "2026-12-31",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "An outside WebSocket peer can disrupt developer tools using this transport. These flaws affect availability rather than establishing code execution or credential disclosure."
+  },
+  "affected": [
+    {
+      "product": "ws",
+      "ecosystem": "npm",
+      "note": "Retained buffers: <5.2.9; >=6.0.0,<6.2.8; >=7.0.0,<7.5.15; >=8.0.0,<8.23.2."
+    },
+    {
+      "product": "ws",
+      "ecosystem": "npm",
+      "note": "Uncaught TypeError: >=5.0.0,<5.2.9; >=6.0.0,<6.2.8; >=7.0.0,<7.5.15; >=8.0.0,<8.23.2."
+    },
+    {
+      "product": "ws",
+      "ecosystem": "npm",
+      "note": "Event-loop blocking and unaborted decompression: >=2.0.0,<5.2.10; >=6.0.0,<6.2.9; >=7.0.0,<7.5.16; >=8.0.0,<8.23.4."
+    }
+  ],
+  "exposure": "Clients and servers receiving untrusted WebSocket traffic are relevant. The decompression flaw requires permessage-deflate. Event-loop blocking is easier over TLS; the advisory describes plain TCP triggering as impractical. In vulnerable versions outside the 8.17.0 to 8.23.2 range, disabling permessage-deflate also prevents the TypeError crash; the extension is disabled by default on the server.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "ws",
+        "ranges": [
+          {
+            "fixed": "5.2.10"
+          },
+          {
+            "introduced": "6.0.0",
+            "fixed": "6.2.9"
+          },
+          {
+            "introduced": "7.0.0",
+            "fixed": "7.5.16"
+          },
+          {
+            "introduced": "8.0.0",
+            "fixed": "8.23.4"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Apply the documented security update",
+      "details": "Upgrade the applicable line to 5.2.10, 6.2.9, 7.5.16 or 8.23.4 or later to cover all four flaws.",
+      "risk": "Dependency upgrades can affect connection handling; test normal compressed and uncompressed sessions."
+    }
+  ],
+  "verification": [
+    "Confirm resolved versions and exercise normal WebSocket messaging."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-rx28-c24h-x234",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-31",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-w7p6-25gg-jppr",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-31",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-25qv-j4h4-x525",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-31",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-8862-65x6-997w",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-31",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-rx28-c24h-x234",
+      "kind": "feed",
+      "seen": "2026-12-31"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-w7p6-25gg-jppr",
+      "kind": "feed",
+      "seen": "2026-12-31"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-25qv-j4h4-x525",
+      "kind": "feed",
+      "seen": "2026-12-31"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-8862-65x6-997w",
+      "kind": "feed",
+      "seen": "2026-12-31"
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-6",
+    "reviewed": "2026-12-31",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-31",
+      "change": "Initial record from directly read primary sources; independent review pending."
+    },
+    {
+      "date": "2026-12-31",
+      "change": "Clarified the compression-dependent TypeError workaround and the server default from the primary advisory after independent review."
+    }
+  ],
+  "cve": [
+    "CVE-2026-162253",
+    "CVE-2026-162252",
+    "CVE-2026-162251",
+    "CVE-2026-162250"
+  ],
+  "ghsa": [
+    "GHSA-rx28-c24h-x234",
+    "GHSA-w7p6-25gg-jppr",
+    "GHSA-25qv-j4h4-x525",
+    "GHSA-8862-65x6-997w"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ],
+  "related": [
+    "MSA-2026-0178"
+  ]
+}
