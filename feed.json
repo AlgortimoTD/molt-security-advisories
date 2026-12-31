@@ -2,7 +2,7 @@
   "schema": "msa-feed/1",
   "publisher": "MOLT Security Advisories",
   "homepage": "https://github.com/AlgortimoTD/molt-security-advisories",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "advisories": [
     {
       "schema": "msa/1",
@@ -31259,6 +31259,761 @@
       "related": [
         "MSA-2026-0069",
         "MSA-2026-0284"
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0286",
+      "title": "js-yaml complex mapping keys can exhaust parsing resources",
+      "summary": "Untrusted YAML with aliases in sequence mapping keys can exhaust CPU and memory, crashing the process even with default loaders.",
+      "status": "published",
+      "published": "2026-12-31",
+      "updated": "2026-12-31",
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "An outside document supplier can deny service to tooling parsing YAML. The documented impact is resource exhaustion, supporting 30-day action."
+      },
+      "affected": [
+        {
+          "product": "js-yaml",
+          "ecosystem": "npm",
+          "introduced": "3.0.0",
+          "fixed": "3.15.3"
+        },
+        {
+          "product": "js-yaml",
+          "ecosystem": "npm",
+          "introduced": "4.0.0",
+          "fixed": "4.3.3"
+        }
+      ],
+      "exposure": "Applies to untrusted YAML processed with safeLoad in 3.x or load in 4.x.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "npm",
+            "name": "js-yaml",
+            "ranges": [
+              {
+                "introduced": "3.0.0",
+                "fixed": "3.15.3"
+              },
+              {
+                "introduced": "4.0.0",
+                "fixed": "4.3.3"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Apply the documented security update",
+          "details": "Upgrade the applicable line to 3.15.3 or 4.3.3 or later.",
+          "risk": "Updating may change parsing behavior; test trusted configuration files."
+        }
+      ],
+      "verification": [
+        "Confirm resolved versions and parse normal configuration files."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-2xrw-5p2q-h55j",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-31",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-2xrw-5p2q-h55j",
+          "kind": "feed",
+          "seen": "2026-12-31"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-6",
+        "reviewed": "2026-12-31",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-31",
+          "change": "Initial record from directly read primary sources; independent review pending."
+        }
+      ],
+      "cve": [
+        "CVE-2026-162278"
+      ],
+      "ghsa": [
+        "GHSA-2xrw-5p2q-h55j"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0287",
+      "title": "ws frame processing can exhaust memory, block the event loop or crash peers",
+      "summary": "Four ws advisories describe retained fragment buffers, an uncaught TypeError, excessive frame-parsing work and decompression continuing after payload limits.",
+      "status": "published",
+      "published": "2026-12-31",
+      "updated": "2026-12-31",
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "An outside WebSocket peer can disrupt developer tools using this transport. These flaws affect availability rather than establishing code execution or credential disclosure."
+      },
+      "affected": [
+        {
+          "product": "ws",
+          "ecosystem": "npm",
+          "note": "Retained buffers: <5.2.9; >=6.0.0,<6.2.8; >=7.0.0,<7.5.15; >=8.0.0,<8.23.2."
+        },
+        {
+          "product": "ws",
+          "ecosystem": "npm",
+          "note": "Uncaught TypeError: >=5.0.0,<5.2.9; >=6.0.0,<6.2.8; >=7.0.0,<7.5.15; >=8.0.0,<8.23.2."
+        },
+        {
+          "product": "ws",
+          "ecosystem": "npm",
+          "note": "Event-loop blocking and unaborted decompression: >=2.0.0,<5.2.10; >=6.0.0,<6.2.9; >=7.0.0,<7.5.16; >=8.0.0,<8.23.4."
+        }
+      ],
+      "exposure": "Clients and servers receiving untrusted WebSocket traffic are relevant. The decompression flaw requires permessage-deflate. Event-loop blocking is easier over TLS; the advisory describes plain TCP triggering as impractical. In vulnerable versions outside the 8.17.0 to 8.23.2 range, disabling permessage-deflate also prevents the TypeError crash; the extension is disabled by default on the server.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "npm",
+            "name": "ws",
+            "ranges": [
+              {
+                "fixed": "5.2.10"
+              },
+              {
+                "introduced": "6.0.0",
+                "fixed": "6.2.9"
+              },
+              {
+                "introduced": "7.0.0",
+                "fixed": "7.5.16"
+              },
+              {
+                "introduced": "8.0.0",
+                "fixed": "8.23.4"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Apply the documented security update",
+          "details": "Upgrade the applicable line to 5.2.10, 6.2.9, 7.5.16 or 8.23.4 or later to cover all four flaws.",
+          "risk": "Dependency upgrades can affect connection handling; test normal compressed and uncompressed sessions."
+        }
+      ],
+      "verification": [
+        "Confirm resolved versions and exercise normal WebSocket messaging."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-rx28-c24h-x234",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-31",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-w7p6-25gg-jppr",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-31",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-25qv-j4h4-x525",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-31",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-8862-65x6-997w",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-31",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-rx28-c24h-x234",
+          "kind": "feed",
+          "seen": "2026-12-31"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-w7p6-25gg-jppr",
+          "kind": "feed",
+          "seen": "2026-12-31"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-25qv-j4h4-x525",
+          "kind": "feed",
+          "seen": "2026-12-31"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-8862-65x6-997w",
+          "kind": "feed",
+          "seen": "2026-12-31"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-6",
+        "reviewed": "2026-12-31",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-31",
+          "change": "Initial record from directly read primary sources; independent review pending."
+        },
+        {
+          "date": "2026-12-31",
+          "change": "Clarified the compression-dependent TypeError workaround and the server default from the primary advisory after independent review."
+        }
+      ],
+      "cve": [
+        "CVE-2026-162253",
+        "CVE-2026-162252",
+        "CVE-2026-162251",
+        "CVE-2026-162250"
+      ],
+      "ghsa": [
+        "GHSA-rx28-c24h-x234",
+        "GHSA-w7p6-25gg-jppr",
+        "GHSA-25qv-j4h4-x525",
+        "GHSA-8862-65x6-997w"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ],
+      "related": [
+        "MSA-2026-0178"
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0288",
+      "title": "Kamal deployment proxy connections can exhaust service resources",
+      "summary": "kamal-proxy through 0.10.1 lacks client timeouts, allowing stalled or idle connections to exhaust resources and make applications unavailable.",
+      "status": "published",
+      "published": "2026-12-31",
+      "updated": "2026-12-31",
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "An outside unauthenticated client can deny service to applications behind this deployment proxy. Availability-only impact warrants 30-day action."
+      },
+      "affected": [
+        {
+          "product": "kamal-proxy",
+          "ecosystem": "Go",
+          "fixed": "0.10.2",
+          "note": "Affected through 0.10.1. Kamal 2.0.0.beta1 through 2.12.0 defaults to a vulnerable proxy."
+        }
+      ],
+      "exposure": "Relevant to Kamal 2 deployments with reachable HTTP, HTTPS or optional metrics listeners.",
+      "detectors": [
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "Check the running kamal-proxy version and client timeout settings; versions through 0.10.1 are affected."
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Apply the documented security update",
+          "details": "Use kamal-proxy 0.10.2 or later. Kamal 2.10 or later can pin v0.10.2 under proxy: run: version, then reboot the proxy. Older Kamal releases require the version-specific upgrade procedure in the advisory.",
+          "risk": "Proxy reboot interrupts traffic; preserve existing boot options and test long uploads."
+        }
+      ],
+      "verification": [
+        "Confirm the running proxy version and enabled client timeouts."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-g8jf-9mcc-x4f2",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-31",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-g8jf-9mcc-x4f2",
+          "kind": "feed",
+          "seen": "2026-12-31"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-6",
+        "reviewed": "2026-12-31",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-31",
+          "change": "Initial record from directly read primary sources; independent review pending."
+        }
+      ],
+      "cve": [
+        "CVE-2026-162295"
+      ],
+      "ghsa": [
+        "GHSA-g8jf-9mcc-x4f2"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0289",
+      "title": "SGLang server-info responses can disclose configured credentials",
+      "summary": "SGLang server-info endpoints expose configured API keys and SSL key-file passwords. From 0.5.20, the launch command can also contain secrets.",
+      "status": "published",
+      "published": "2026-12-31",
+      "updated": "2026-12-31",
+      "severity": {
+        "level": "high",
+        "urgency": "72h",
+        "rationale": "An outside client able to reach server-info responses can obtain credentials with additional privileges. Credential disclosure warrants 72-hour action."
+      },
+      "affected": [
+        {
+          "product": "sglang",
+          "ecosystem": "PyPI",
+          "introduced": "0.5.8",
+          "fixed": "1.0.0"
+        }
+      ],
+      "exposure": "Applies to /server_info, deprecated /get_server_info and native gRPC GetServerInfo when enabled.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "PyPI",
+            "name": "sglang",
+            "ranges": [
+              {
+                "introduced": "0.5.8",
+                "fixed": "1.0.0"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Apply the documented security update",
+          "details": "Upgrade to 1.0.0 or later and rotate potentially exposed credentials. Until upgraded, block both HTTP routes and restrict native gRPC to trusted clients.",
+          "risk": "Upgrade and key rotation can interrupt clients."
+        }
+      ],
+      "verification": [
+        "Confirm the resolved version and credential redaction without logging secret responses."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-r8xv-p3w3-58q4",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-31",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-r8xv-p3w3-58q4",
+          "kind": "feed",
+          "seen": "2026-12-31"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-6",
+        "reviewed": "2026-12-31",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-31",
+          "change": "Initial record from directly read primary sources; independent review pending."
+        }
+      ],
+      "cve": [
+        "CVE-2026-15977",
+        "CVE-2026-105245"
+      ],
+      "ghsa": [
+        "GHSA-r8xv-p3w3-58q4"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "High"
+        }
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0290",
+      "title": "SGLang weight-transfer endpoints permit model disclosure and tampering",
+      "summary": "SGLang weight-management routes can disclose or replace model weights on reachable servers without API keys, the default before 1.0.0.",
+      "status": "published",
+      "published": "2026-12-31",
+      "updated": "2026-12-31",
+      "severity": {
+        "level": "high",
+        "urgency": "72h",
+        "rationale": "An outside caller can steal or alter model weights in an agent inference runtime. Model integrity and confidentiality justify 72-hour action; code execution is not established."
+      },
+      "affected": [
+        {
+          "product": "sglang",
+          "ecosystem": "PyPI",
+          "introduced": "0.4.0",
+          "fixed": "1.0.0",
+          "note": "Read and replacement routes start at 0.4.0; broadcast routes start at 0.5.3rc0, first stable 0.5.3."
+        }
+      ],
+      "exposure": "Applies to reachable weight-management routes on servers without API keys.",
+      "detectors": [
+        {
+          "type": "package-version",
+          "context": "any",
+          "params": {
+            "ecosystem": "PyPI",
+            "name": "sglang",
+            "ranges": [
+              {
+                "introduced": "0.4.0",
+                "fixed": "1.0.0"
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Apply the documented security update",
+          "details": "Upgrade to 1.0.0 or later, which requires an admin key and rejects these routes when none is configured. Restrict routes to trusted administrators; on older releases also block server-info disclosure and rotate exposed keys.",
+          "risk": "Administrator workflows require authentication after updating."
+        }
+      ],
+      "verification": [
+        "Confirm version and verify unauthenticated weight-management requests are refused."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-cpqq-22v3-2wfm",
+          "publisher": "GitHub Reviewed Advisory Database",
+          "tier": 1,
+          "retrieved": "2026-12-31",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "cve",
+            "ghsa",
+            "vendor_severity",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://github.com/advisories/GHSA-cpqq-22v3-2wfm",
+          "kind": "feed",
+          "seen": "2026-12-31"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-6",
+        "reviewed": "2026-12-31",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-31",
+          "change": "Initial record from directly read primary sources; independent review pending."
+        }
+      ],
+      "cve": [
+        "CVE-2026-15978"
+      ],
+      "ghsa": [
+        "GHSA-cpqq-22v3-2wfm"
+      ],
+      "vendor_severity": [
+        {
+          "source": "GitHub Reviewed Advisory Database",
+          "value": "Critical"
+        }
+      ],
+      "related": [
+        "MSA-2026-0289"
+      ]
+    },
+    {
+      "schema": "msa/1",
+      "id": "MSA-2026-0291",
+      "title": "Ubuntu real-time kernel updates fix filesystem and networking flaws",
+      "summary": "Three Ubuntu notices address real-time kernel vulnerabilities across filesystem, networking and other subsystems that could compromise systems.",
+      "status": "published",
+      "published": "2026-12-31",
+      "updated": "2026-12-31",
+      "severity": {
+        "level": "medium",
+        "urgency": "30d",
+        "rationale": "Developer and agent hosts using these kernel flavors need updates. The notices do not establish a specific remote agent-content execution path, so 30-day action is appropriate."
+      },
+      "affected": [
+        {
+          "product": "Ubuntu real-time Linux kernel",
+          "note": "24.04 LTS linux-realtime-7.0: USN-9897-2 lists 7.0.0-56.56.1~24.04.1, available with Ubuntu Pro."
+        },
+        {
+          "product": "Ubuntu real-time Linux kernel",
+          "note": "26.04 LTS linux-realtime: USN-9940-1 lists 7.0.0-56.56.1."
+        },
+        {
+          "product": "Ubuntu real-time Linux kernel",
+          "note": "26.10 linux-realtime: USN-9939-1 lists 7.3.0-23.23.1."
+        }
+      ],
+      "exposure": "Only the listed Ubuntu releases and real-time kernel packages are covered; match the exact flavor and package revision. Individual CVEs are not enumerated here; they are listed in the three cited Ubuntu notices.",
+      "detectors": [
+        {
+          "type": "manual",
+          "context": "any",
+          "params": {
+            "instructions": "Compare the Ubuntu release, installed real-time kernel package revision and running kernel against the applicable notice."
+          }
+        }
+      ],
+      "remediation": [
+        {
+          "action": "Apply the documented security update",
+          "details": "Install the package revision listed in the matching notice and reboot. The 24.04 real-time packages require Ubuntu Pro.",
+          "risk": "Reboot interrupts workloads; the ABI change requires rebuilding and reinstalling third-party kernel modules."
+        }
+      ],
+      "verification": [
+        "Confirm installed package revision and that the updated kernel is running after reboot."
+      ],
+      "sources": [
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9897-2",
+          "publisher": "Ubuntu",
+          "tier": 1,
+          "retrieved": "2026-12-31",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9940-1",
+          "publisher": "Ubuntu",
+          "tier": 1,
+          "retrieved": "2026-12-31",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9939-1",
+          "publisher": "Ubuntu",
+          "tier": 1,
+          "retrieved": "2026-12-31",
+          "supports": [
+            "title",
+            "summary",
+            "affected",
+            "severity",
+            "exposure",
+            "detectors",
+            "remediation",
+            "verification"
+          ]
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9897-2",
+          "kind": "feed",
+          "seen": "2026-12-31"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9940-1",
+          "kind": "feed",
+          "seen": "2026-12-31"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9939-1",
+          "kind": "feed",
+          "seen": "2026-12-31"
+        }
+      ],
+      "review": {
+        "author_model": "gpt-6",
+        "reviewer_model": "claude-opus-5-6",
+        "reviewed": "2026-12-31",
+        "verdict": "approve",
+        "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+      },
+      "history": [
+        {
+          "date": "2026-12-31",
+          "change": "Initial record from directly read primary sources; independent review pending."
+        },
+        {
+          "date": "2026-12-31",
+          "change": "Removed source support labels for absent identifier and vendor-severity fields, and disclosed that individual CVEs are listed in the cited Ubuntu notices, after independent review."
+        }
       ]
     }
   ],

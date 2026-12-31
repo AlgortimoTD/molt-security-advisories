@@ -1,0 +1,112 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0286",
+  "title": "js-yaml complex mapping keys can exhaust parsing resources",
+  "summary": "Untrusted YAML with aliases in sequence mapping keys can exhaust CPU and memory, crashing the process even with default loaders.",
+  "status": "published",
+  "published": "2026-12-31",
+  "updated": "2026-12-31",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "An outside document supplier can deny service to tooling parsing YAML. The documented impact is resource exhaustion, supporting 30-day action."
+  },
+  "affected": [
+    {
+      "product": "js-yaml",
+      "ecosystem": "npm",
+      "introduced": "3.0.0",
+      "fixed": "3.15.3"
+    },
+    {
+      "product": "js-yaml",
+      "ecosystem": "npm",
+      "introduced": "4.0.0",
+      "fixed": "4.3.3"
+    }
+  ],
+  "exposure": "Applies to untrusted YAML processed with safeLoad in 3.x or load in 4.x.",
+  "detectors": [
+    {
+      "type": "package-version",
+      "context": "any",
+      "params": {
+        "ecosystem": "npm",
+        "name": "js-yaml",
+        "ranges": [
+          {
+            "introduced": "3.0.0",
+            "fixed": "3.15.3"
+          },
+          {
+            "introduced": "4.0.0",
+            "fixed": "4.3.3"
+          }
+        ]
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Apply the documented security update",
+      "details": "Upgrade the applicable line to 3.15.3 or 4.3.3 or later.",
+      "risk": "Updating may change parsing behavior; test trusted configuration files."
+    }
+  ],
+  "verification": [
+    "Confirm resolved versions and parse normal configuration files."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-2xrw-5p2q-h55j",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-31",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-2xrw-5p2q-h55j",
+      "kind": "feed",
+      "seen": "2026-12-31"
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-6",
+    "reviewed": "2026-12-31",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-31",
+      "change": "Initial record from directly read primary sources; independent review pending."
+    }
+  ],
+  "cve": [
+    "CVE-2026-162278"
+  ],
+  "ghsa": [
+    "GHSA-2xrw-5p2q-h55j"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ]
+}

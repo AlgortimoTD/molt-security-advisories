@@ -1,0 +1,95 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2026-0288",
+  "title": "Kamal deployment proxy connections can exhaust service resources",
+  "summary": "kamal-proxy through 0.10.1 lacks client timeouts, allowing stalled or idle connections to exhaust resources and make applications unavailable.",
+  "status": "published",
+  "published": "2026-12-31",
+  "updated": "2026-12-31",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "An outside unauthenticated client can deny service to applications behind this deployment proxy. Availability-only impact warrants 30-day action."
+  },
+  "affected": [
+    {
+      "product": "kamal-proxy",
+      "ecosystem": "Go",
+      "fixed": "0.10.2",
+      "note": "Affected through 0.10.1. Kamal 2.0.0.beta1 through 2.12.0 defaults to a vulnerable proxy."
+    }
+  ],
+  "exposure": "Relevant to Kamal 2 deployments with reachable HTTP, HTTPS or optional metrics listeners.",
+  "detectors": [
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Check the running kamal-proxy version and client timeout settings; versions through 0.10.1 are affected."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Apply the documented security update",
+      "details": "Use kamal-proxy 0.10.2 or later. Kamal 2.10 or later can pin v0.10.2 under proxy: run: version, then reboot the proxy. Older Kamal releases require the version-specific upgrade procedure in the advisory.",
+      "risk": "Proxy reboot interrupts traffic; preserve existing boot options and test long uploads."
+    }
+  ],
+  "verification": [
+    "Confirm the running proxy version and enabled client timeouts."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/advisories/GHSA-g8jf-9mcc-x4f2",
+      "publisher": "GitHub Reviewed Advisory Database",
+      "tier": 1,
+      "retrieved": "2026-12-31",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "cve",
+        "ghsa",
+        "vendor_severity",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://github.com/advisories/GHSA-g8jf-9mcc-x4f2",
+      "kind": "feed",
+      "seen": "2026-12-31"
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-6",
+    "reviewed": "2026-12-31",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2026-12-31",
+      "change": "Initial record from directly read primary sources; independent review pending."
+    }
+  ],
+  "cve": [
+    "CVE-2026-162295"
+  ],
+  "ghsa": [
+    "GHSA-g8jf-9mcc-x4f2"
+  ],
+  "vendor_severity": [
+    {
+      "source": "GitHub Reviewed Advisory Database",
+      "value": "High"
+    }
+  ]
+}
