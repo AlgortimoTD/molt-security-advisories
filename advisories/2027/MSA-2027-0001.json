@@ -1,0 +1,103 @@
+{
+  "schema": "msa/1",
+  "id": "MSA-2027-0001",
+  "title": "Ubuntu Raspberry Pi kernel updates fix filesystem, networking and driver flaws",
+  "summary": "Ubuntu published Raspberry Pi kernel security updates for 22.04 LTS and 26.04 LTS. The notices cover filesystem, networking and driver vulnerabilities that could compromise systems.",
+  "status": "published",
+  "published": "2027-01-01",
+  "updated": "2027-01-01",
+  "severity": {
+    "level": "medium",
+    "urgency": "30d",
+    "rationale": "Developer and agent hosts using these kernel flavors need updates. The notices do not establish an unconditional remote execution path from agent content; documented local and hardware-dependent attacks support 30-day action."
+  },
+  "affected": [
+    {
+      "product": "Ubuntu linux-raspi",
+      "note": "26.04 LTS: USN-9940-2 lists linux-image-7.0.0-1028-raspi and linux-image-7.0.0-1028-raspi-realtime at 7.0.0-1028.28."
+    },
+    {
+      "product": "Ubuntu linux-raspi",
+      "note": "22.04 LTS: USN-9944-1 lists linux-image-5.15.0-1118-raspi at 5.15.0-1118.121; image metapackages use 5.15.0.1118.114."
+    }
+  ],
+  "exposure": "Applies to developer and agent workloads on the listed Ubuntu releases and Raspberry Pi kernel flavors. Individual CVEs and subsystem conditions are listed in the cited notices; this record does not extend the package fixes to other flavors.",
+  "detectors": [
+    {
+      "type": "manual",
+      "context": "any",
+      "params": {
+        "instructions": "Compare the Ubuntu release, installed Raspberry Pi kernel image package and running kernel with the matching notice."
+      }
+    }
+  ],
+  "remediation": [
+    {
+      "action": "Apply the matching Ubuntu security update",
+      "details": "Install the package revisions in the applicable notice and reboot. Recompile and reinstall third-party kernel modules after the ABI change.",
+      "risk": "Reboot interrupts workloads; third-party modules need compatibility checks."
+    }
+  ],
+  "verification": [
+    "After reboot, confirm that the running kernel matches the updated image package and required modules load."
+  ],
+  "sources": [
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9940-2",
+      "publisher": "Ubuntu",
+      "tier": 1,
+      "retrieved": "2027-01-01",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    },
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9944-1",
+      "publisher": "Ubuntu",
+      "tier": 1,
+      "retrieved": "2027-01-01",
+      "supports": [
+        "title",
+        "summary",
+        "affected",
+        "severity",
+        "exposure",
+        "detectors",
+        "remediation",
+        "verification"
+      ]
+    }
+  ],
+  "discovery": [
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9940-2",
+      "kind": "feed",
+      "seen": "2027-01-01"
+    },
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9944-1",
+      "kind": "feed",
+      "seen": "2027-01-01"
+    }
+  ],
+  "review": {
+    "author_model": "gpt-6",
+    "reviewer_model": "claude-opus-5-6",
+    "reviewed": "2027-01-01",
+    "verdict": "approve",
+    "notes": "Independent reviewer re-read every tier 1 source and checked every field. No open findings."
+  },
+  "history": [
+    {
+      "date": "2027-01-01",
+      "change": "Initial record from directly read Ubuntu notices; independent review pending."
+    }
+  ]
+}
